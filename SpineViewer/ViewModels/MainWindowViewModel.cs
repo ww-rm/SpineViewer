@@ -14,6 +14,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Shell;
+using System.Windows.Threading;
 
 namespace SpineViewer.ViewModels
 {
@@ -34,7 +35,105 @@ namespace SpineViewer.ViewModels
             _gitHubAssetsViewModel = new(this);
             _sfmlRendererViewModel = new(this);
             _preferenceViewModel = new(this);
+
+            _memoryTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _memoryTimer.Tick += (_, _) => UpdateMemoryUsage();
+            _memoryTimer.Start();
+            UpdateMemoryUsage();
         }
+
+        private readonly DispatcherTimer _memoryTimer;
+
+        private void UpdateMemoryUsage()
+        {
+            try
+            {
+                using var process = Process.GetCurrentProcess();
+                MemoryUsageText = $"{process.WorkingSet64 / 1024.0 / 1024.0:F1} MB";
+            }
+            catch { }
+        }
+
+        public string MemoryUsageText
+        {
+            get => _memoryUsageText;
+            private set => SetProperty(ref _memoryUsageText, value);
+        }
+        private string _memoryUsageText = "0.0 MB";
+
+        public bool IsFpsOverlayVisible
+        {
+            get => _isFpsOverlayVisible;
+            set
+            {
+                if (SetProperty(ref _isFpsOverlayVisible, value))
+                    OnPropertyChanged(nameof(IsPerfOverlayVisible));
+            }
+        }
+        private bool _isFpsOverlayVisible = false;
+
+        public bool IsMemoryOverlayVisible
+        {
+            get => _isMemoryOverlayVisible;
+            set
+            {
+                if (SetProperty(ref _isMemoryOverlayVisible, value))
+                    OnPropertyChanged(nameof(IsPerfOverlayVisible));
+            }
+        }
+        private bool _isMemoryOverlayVisible = false;
+
+        public bool IsPerfOverlayVisible => _isFpsOverlayVisible || _isMemoryOverlayVisible;
+
+        public bool IsHudOverlayVisible
+        {
+            get => _isHudOverlayVisible;
+            set => SetProperty(ref _isHudOverlayVisible, value);
+        }
+        private bool _isHudOverlayVisible = true;
+
+        public bool IsLogOverlayVisible
+        {
+            get => _isLogOverlayVisible;
+            set => SetProperty(ref _isLogOverlayVisible, value);
+        }
+        private bool _isLogOverlayVisible = false;
+
+        public RelayCommand Cmd_ToggleFpsOverlay => _cmd_ToggleFpsOverlay ??= new(() => IsFpsOverlayVisible = !IsFpsOverlayVisible);
+        private RelayCommand? _cmd_ToggleFpsOverlay;
+
+        public RelayCommand Cmd_ToggleMemoryOverlay => _cmd_ToggleMemoryOverlay ??= new(() => IsMemoryOverlayVisible = !IsMemoryOverlayVisible);
+        private RelayCommand? _cmd_ToggleMemoryOverlay;
+
+        public RelayCommand Cmd_ToggleHudOverlay => _cmd_ToggleHudOverlay ??= new(() => IsHudOverlayVisible = !IsHudOverlayVisible);
+        private RelayCommand? _cmd_ToggleHudOverlay;
+
+        public bool IsLangZh => _preferenceViewModel.AppLanguage == AppLanguage.ZH;
+        public bool IsLangZhTw => _preferenceViewModel.AppLanguage == AppLanguage.ZH_TW;
+        public bool IsLangEn => _preferenceViewModel.AppLanguage == AppLanguage.EN;
+
+        public RelayCommand<string> Cmd_SetLanguage => _cmd_SetLanguage ??= new(lang =>
+        {
+            if (Enum.TryParse<AppLanguage>(lang, true, out var parsed))
+            {
+                _preferenceViewModel.AppLanguage = parsed;
+                _preferenceViewModel.SavePreference();
+                OnPropertyChanged(nameof(IsLangZh));
+                OnPropertyChanged(nameof(IsLangZhTw));
+                OnPropertyChanged(nameof(IsLangEn));
+            }
+        });
+        private RelayCommand<string>? _cmd_SetLanguage;
+
+        public void RefreshLanguageFlags()
+        {
+            OnPropertyChanged(nameof(IsLangZh));
+            OnPropertyChanged(nameof(IsLangZhTw));
+            OnPropertyChanged(nameof(IsLangEn));
+        }
+
+        public RelayCommand Cmd_ToggleLogOverlay => _cmd_ToggleLogOverlay ??= new(() => IsLogOverlayVisible = !IsLogOverlayVisible);
+        private RelayCommand? _cmd_ToggleLogOverlay;
 
         public bool IsDebug => App.IsDebug;
 
@@ -141,6 +240,12 @@ namespace SpineViewer.ViewModels
         /// </summary>
         public SFMLRendererViewModel SFMLRendererViewModel => _sfmlRendererViewModel;
         private readonly SFMLRendererViewModel _sfmlRendererViewModel;
+
+        /// <summary>
+        /// 视觉与配色设置 ViewModel
+        /// </summary>
+        public VisualSettingsViewModel VisualSettingsViewModel => _visualSettingsViewModel;
+        private readonly VisualSettingsViewModel _visualSettingsViewModel = new();
 
         public RelayCommand Cmd_SwitchWallpaperView => _cmd_SwitchWallpaperView ??= new(() =>
         {

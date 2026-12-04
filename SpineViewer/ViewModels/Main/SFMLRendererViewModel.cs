@@ -76,6 +76,12 @@ namespace SpineViewer.ViewModels.Main
         private readonly object _bgLock = new();
 
         /// <summary>
+        /// 棋盘格背景纹理与精灵
+        /// </summary>
+        private readonly SFML.Graphics.Texture _checkerTexture;
+        private readonly SFML.Graphics.Sprite _checkerSprite;
+
+        /// <summary>
         /// 用于导出时可选包含背景, 不可长期持有或释放该对象
         /// </summary>
         internal SFML.Graphics.Sprite? BackgroundImageSprite { get => _backgroundImageSprite; }
@@ -84,6 +90,12 @@ namespace SpineViewer.ViewModels.Main
         /// 临时变量, 记录拖放世界源点
         /// </summary>
         private SFML.System.Vector2f? _draggingSrc = null;
+        private SFML.System.Vector2i? _rightClickStartPixel = null;
+
+        /// <summary>
+        /// 在画布上无拖动右键点击时请求弹出上下文菜单
+        /// </summary>
+        public event Action? RequestCanvasContextMenu;
 
         public SFMLRendererViewModel(MainWindowViewModel vmMain)
         {
@@ -97,6 +109,22 @@ namespace SpineViewer.ViewModels.Main
             _axisVertices[1] = new(new(1e9f, 0), _axisColor);
             _axisVertices[2] = new(new(0, -1e9f), _axisColor);
             _axisVertices[3] = new(new(0, 1e9f), _axisColor);
+
+            // 生成 32x32 棋盘格纹理（16x16 亮灰/纯白交替）
+            using var checkerImg = new SFML.Graphics.Image(32, 32);
+            var lightSq = new SFML.Graphics.Color(255, 255, 255);
+            var darkSq = new SFML.Graphics.Color(220, 220, 220);
+            for (uint y = 0; y < 32; y++)
+            {
+                for (uint x = 0; x < 32; x++)
+                {
+                    bool isLight = ((x / 16) + (y / 16)) % 2 == 0;
+                    checkerImg.SetPixel(x, y, isLight ? lightSq : darkSq);
+                }
+            }
+            _checkerTexture = new SFML.Graphics.Texture(checkerImg) { Repeated = true };
+            _checkerSprite = new SFML.Graphics.Sprite(_checkerTexture);
+            UpdateAxisColor();
         }
 
         /// <summary>
@@ -139,8 +167,16 @@ namespace SpineViewer.ViewModels.Main
         public float Zoom
         {
             get => _renderer.Zoom;
-            set => SetProperty(_renderer.Zoom, value, v => _renderer.Zoom = value);
+            set
+            {
+                if (SetProperty(_renderer.Zoom, value, v => _renderer.Zoom = v))
+                {
+                    OnPropertyChanged(nameof(ZoomPercentText));
+                }
+            }
         }
+
+        public string ZoomPercentText => $"{Zoom * 100f:F0}%";
 
         public float Rotation
         {
@@ -214,6 +250,36 @@ namespace SpineViewer.ViewModels.Main
         }
         private bool _showAxis = true;
 
+        public bool ShowCheckerboard
+        {
+            get => _showCheckerboard;
+            set
+            {
+                if (SetProperty(ref _showCheckerboard, value))
+                    UpdateAxisColor();
+            }
+        }
+        private bool _showCheckerboard = true;
+
+        private void UpdateAxisColor()
+        {
+            if (_showCheckerboard)
+            {
+                _axisColor = new SFML.Graphics.Color(120, 120, 120, 180);
+            }
+            else
+            {
+                var b = (0.299 * _backgroundColor.R + 0.587 * _backgroundColor.G + 0.114 * _backgroundColor.B) / 255.0;
+                _axisColor = b < 0.5 ? SFML.Graphics.Color.White : SFML.Graphics.Color.Black;
+            }
+            for (uint i = 0; i < 4; i++)
+            {
+                var v = _axisVertices[i];
+                v.Color = _axisColor;
+                _axisVertices[i] = v;
+            }
+        }
+
         public Color BackgroundColor
         {
             get => Color.FromRgb(_backgroundColor.R, _backgroundColor.G, _backgroundColor.B);
@@ -221,8 +287,7 @@ namespace SpineViewer.ViewModels.Main
             {
                 if (!SetProperty(BackgroundColor, value, v => _backgroundColor = new(value.R, value.G, value.B)))
                     return;
-                var b = (0.299 * value.R + 0.587 * value.G + 0.114 * value.B) / 255.0;
-                _axisColor = b < 0.5 ? SFML.Graphics.Color.White : SFML.Graphics.Color.Black;
+                UpdateAxisColor();
             }
         }
         private SFML.Graphics.Color _backgroundColor = new(105, 105, 105);
@@ -374,8 +439,14 @@ namespace SpineViewer.ViewModels.Main
         {
             CenterX = CenterY = 0;
             Zoom = 0.75f;
+            Rotation = 0f;
+            FlipX = false;
+            FlipY = true;
         });
         private RelayCommand? _cmd_ResetView;
+
+        public RelayCommand Cmd_ResetSpeed => _cmd_ResetSpeed ??= new(() => Speed = 1f);
+        private RelayCommand? _cmd_ResetSpeed;
 
         public void CanvasMouseWheelScrolled(object? s, SFML.Window.MouseWheelScrollEventArgs e)
         {
@@ -402,6 +473,7 @@ namespace SpineViewer.ViewModels.Main
             if (e.Button == SFML.Window.Mouse.Button.Right)
             {
                 _draggingSrc = _renderer.MapPixelToCoords(new(e.X, e.Y));
+                _rightClickStartPixel = new(e.X, e.Y);
             }
             else if (e.Button == SFML.Window.Mouse.Button.Left && !SFML.Window.Mouse.IsButtonPressed(SFML.Window.Mouse.Button.Right))
             {
@@ -440,21 +512,27 @@ namespace SpineViewer.ViewModels.Main
                                     RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
                                     RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, sp));
                                 }
+                                var hitSlot = sp.HitTestSlot(src.X, src.Y);
+                                Application.Current.Dispatcher.BeginInvoke(() => _vmMain.SpineObjectTabViewModel.SelectSlotByName(hitSlot, false));
                                 break;
                             }
 
-                            // 如果点了空白的地方, 就清空选中列表
-                            if (!hit) RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
+                            // 点空白处时保持当前模型选中（避免右侧/左侧面板消失），仅清空插槽选中
+                            if (!hit)
+                            {
+                                Application.Current.Dispatcher.BeginInvoke(() => _vmMain.SpineObjectTabViewModel.ClearSlotSelection());
+                            }
                         }
                         else
                         {
-                            // 按下 Ctrl 的情况就执行多选, 并且点空白处也不会清空选中, 如果点击了本来就是选中的则取消选中
+                            // 按下 Ctrl 时优先执行插槽（Texture）多选
                             if (_models.FirstOrDefault(m => m.IsShown && m.HitTest(src.X, src.Y), null) is SpineObjectModel sp)
                             {
-                                if (sp.IsSelected)
-                                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Remove, sp));
-                                else
+                                if (!sp.IsSelected)
                                     RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, sp));
+                                var hitSlot = sp.HitTestSlot(src.X, src.Y);
+                                if (hitSlot is not null)
+                                    Application.Current.Dispatcher.BeginInvoke(() => _vmMain.SpineObjectTabViewModel.SelectSlotByName(hitSlot, true));
                             }
                         }
                     }
@@ -464,7 +542,28 @@ namespace SpineViewer.ViewModels.Main
 
         public void CanvasMouseMove(object? s, SFML.Window.MouseMoveEventArgs e)
         {
-            if (_draggingSrc is null) return;
+            if (_draggingSrc is null)
+            {
+                var worldPt = _renderer.MapPixelToCoords(new(e.X, e.Y));
+                lock (_models.Lock)
+                {
+                    bool found = false;
+                    foreach (var sp in _models)
+                    {
+                        if (!found && sp.IsShown && (!_renderSelectedOnly || sp.IsSelected))
+                        {
+                            var hitSlot = sp.HitTestSlot(worldPt.X, worldPt.Y);
+                            sp.HoveredSlotName = hitSlot;
+                            if (hitSlot is not null) found = true;
+                        }
+                        else if (sp.HoveredSlotName is not null)
+                        {
+                            sp.HoveredSlotName = null;
+                        }
+                    }
+                }
+                return;
+            }
 
             var src = (SFML.System.Vector2f)_draggingSrc;
             var dst = _renderer.MapPixelToCoords(new(e.X, e.Y));
@@ -495,6 +594,37 @@ namespace SpineViewer.ViewModels.Main
             if (e.Button == SFML.Window.Mouse.Button.Right)
             {
                 _draggingSrc = null;
+                if (_rightClickStartPixel is SFML.System.Vector2i startPx)
+                {
+                    _rightClickStartPixel = null;
+                    int dx = e.X - startPx.X;
+                    int dy = e.Y - startPx.Y;
+                    if (dx * dx + dy * dy <= 25)
+                    {
+                        var worldPt = _renderer.MapPixelToCoords(new(e.X, e.Y));
+                        Application.Current.Dispatcher.BeginInvoke(() =>
+                        {
+                            var tabVm = _vmMain.SpineObjectTabViewModel;
+                            if (tabVm.GetSelectedSlots().Count == 0)
+                            {
+                                lock (_models.Lock)
+                                {
+                                    foreach (var sp in _models.Where(m => m.IsShown && (!_renderSelectedOnly || m.IsSelected)))
+                                    {
+                                        var hitSlot = sp.HitTestSlot(worldPt.X, worldPt.Y);
+                                        if (hitSlot is not null)
+                                        {
+                                            tabVm.SelectSlotByName(hitSlot, false);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (tabVm.GetSelectedSlots().Count > 0)
+                                RequestCanvasContextMenu?.Invoke();
+                        });
+                    }
+                }
             }
             else if (e.Button == SFML.Window.Mouse.Button.Left && !SFML.Window.Mouse.IsButtonPressed(SFML.Window.Mouse.Button.Right))
             {
@@ -664,6 +794,23 @@ namespace SpineViewer.ViewModels.Main
             // 清除背景
             _renderer.Clear(_backgroundColor);
 
+            // 渲染棋盘格背景（对齐当前视口坐标，不调用 SetView 避免干扰相机视图）
+            if (_showCheckerboard)
+            {
+                using var view = _renderer.GetView();
+                var res = _renderer.Resolution;
+                if (res.X > 0 && res.Y > 0)
+                {
+                    var viewSize = view.Size;
+                    _checkerSprite.Origin = new(res.X / 2f, res.Y / 2f);
+                    _checkerSprite.TextureRect = new SFML.Graphics.IntRect(0, 0, (int)res.X, (int)res.Y);
+                    _checkerSprite.Position = view.Center;
+                    _checkerSprite.Rotation = view.Rotation;
+                    _checkerSprite.Scale = new(viewSize.X / res.X, viewSize.Y / res.Y);
+                    _renderer.Draw(_checkerSprite);
+                }
+            }
+
             // 渲染背景
             lock (_bgLock)
             {
@@ -678,6 +825,10 @@ namespace SpineViewer.ViewModels.Main
             {
                 _renderer.Draw(_axisVertices);
             }
+
+            Spine.SpineObject.DebugDisplayScale = _vmMain.VisualSettingsViewModel.UseAbsoluteDebugSize
+                ? 1f / Math.Max(_renderer.Zoom, 0.001f)
+                : 1f;
 
             var rendererBounds = _renderer.GetAbsBounds();
 

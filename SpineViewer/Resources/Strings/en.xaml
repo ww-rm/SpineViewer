@@ -5,6 +5,42 @@
     <s:String x:Key="Str_File">File</s:String>
     <s:String x:Key="Str_Tool">Tools</s:String>
     <s:String x:Key="Str_Download">Download</s:String>
+    <s:String x:Key="Str_Info">Info</s:String>
+    <s:String x:Key="Str_LogWindow">Loaded Log Info</s:String>
+    <s:String x:Key="Str_ShowFps">Show FPS Overlay</s:String>
+    <s:String x:Key="Str_ShowMemory">Show Memory Overlay</s:String>
+    <s:String x:Key="Str_ShowHudOverlay">Show Canvas &amp; Zoom HUD</s:String>
+    <s:String x:Key="Str_Playback">Playback</s:String>
+    <s:String x:Key="Str_ResetSpeed">Reset Speed (1.00x)</s:String>
+    <s:String x:Key="Str_Mirror">Mirror</s:String>
+    <s:String x:Key="Str_VisualSettings">Setting</s:String>
+    <s:String x:Key="Str_MeshLineSettings">Mesh Lines</s:String>
+    <s:String x:Key="Str_MeshNodeSettings">Mesh Nodes (Circle)</s:String>
+    <s:String x:Key="Str_MeshHullSettings">MeshHulls (Above Meshes)</s:String>
+    <s:String x:Key="Str_SlotHighlightSettings">Slot Hover &amp; Selection</s:String>
+    <s:String x:Key="Str_Color">Color</s:String>
+    <s:String x:Key="Str_Opacity">Opacity</s:String>
+    <s:String x:Key="Str_Thickness">Thickness</s:String>
+    <s:String x:Key="Str_ShowNodes">Show Nodes</s:String>
+    <s:String x:Key="Str_NodeDiameter">Diameter</s:String>
+    <s:String x:Key="Str_OutlineThickness">Outline Width</s:String>
+    <s:String x:Key="Str_OutlineColor">Outline Color</s:String>
+    <s:String x:Key="Str_FillColor">Fill Color</s:String>
+    <s:String x:Key="Str_HoverOutlineColor">Hover Outline</s:String>
+    <s:String x:Key="Str_HoverOutlineThickness">Hover Width</s:String>
+    <s:String x:Key="Str_SelectedFillColor">Selected Fill</s:String>
+    <s:String x:Key="Str_SelectedOutlineColor">Selected Outline</s:String>
+    <s:String x:Key="Str_SelectedOutlineThickness">Selected Width</s:String>
+    <s:String x:Key="Str_ResetDefaults">Reset Defaults</s:String>
+    <s:String x:Key="Str_NewGroup">New Group</s:String>
+    <s:String x:Key="Str_DeleteGroup">Delete Group</s:String>
+    <s:String x:Key="Str_Rename">Rename</s:String>
+    <s:String x:Key="Str_Hide">Hide</s:String>
+    <s:String x:Key="Str_HideAllSlots">Hide All</s:String>
+    <s:String x:Key="Str_ShowAllSlots">Show All</s:String>
+    <s:String x:Key="Str_HiddenSlotsCount">Hidden {0} / {1}</s:String>
+    <s:String x:Key="Str_SelectedMeshSettings">Selected Layer Mesh Lines</s:String>
+    <s:String x:Key="Str_SelectedMeshNodeSettings">Selected Layer Mesh Nodes</s:String>
     <s:String x:Key="Str_Help">Help</s:String>
     <s:String x:Key="Str_Wiki">Wiki</s:String>
     <s:String x:Key="Str_DownloadFFmpeg">Go to download FFmpeg</s:String>
@@ -109,6 +145,9 @@
     <s:String x:Key="Str_TrackAlphaTooltip">Value range: 0–1. Similar to image blending, controls how animations from higher-index tracks mix into lower-index tracks.</s:String>
 
     <s:String x:Key="Str_Debug">Debug</s:String>
+    <s:String x:Key="Str_NearestShort">Nearest</s:String>
+    <s:String x:Key="Str_AbsSizeShort">Abs Size</s:String>
+    <s:String x:Key="Str_AbsoluteDebugSize">Absolute Screen Size</s:String>
     <s:String x:Key="Str_DebugTexture">Texture</s:String>
     <s:String x:Key="Str_DebugBounds">Bounds</s:String>
     <s:String x:Key="Str_DebugBones">Bones</s:String>
@@ -141,6 +180,7 @@
     <s:String x:Key="Str_LogHitSlots">Output Hit Test Slot Names</s:String>
     <s:String x:Key="Str_LogHitSlotsTooltip">When enabled, the log box will output the model and slot information for each click hit test.</s:String>
     <s:String x:Key="Str_ShowAxis">Show Axis</s:String>
+    <s:String x:Key="Str_ShowCheckerboard">Checkerboard Background</s:String>
     <s:String x:Key="Str_BackgroundColor">Background Color</s:String>
     <s:String x:Key="Str_BackgroundImagePath">Background Image Path</s:String>
     <s:String x:Key="Str_BackgroundImageMode">Background Image Mode</s:String>
@@ -193,6 +233,9 @@
     <s:String x:Key="Str_ResetViewTooltip">Reset view to default position and zoom; Ctrl+0</s:String>
 
     <!-- 日志框 -->
+    <s:String x:Key="Str_AnimationMix">Animation Mix</s:String>
+    <s:String x:Key="Str_MixPlay">Mix Play</s:String>
+    <s:String x:Key="Str_Clear">Clear</s:String>
     <s:String x:Key="Str_ClearLog">Clear Log</s:String>
 
     <!-- 日志框下方附加信息 -->

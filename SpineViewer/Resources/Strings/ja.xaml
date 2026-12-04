@@ -5,6 +5,42 @@
     <s:String x:Key="Str_File">ファイル</s:String>
     <s:String x:Key="Str_Tool">ツール</s:String>
     <s:String x:Key="Str_Download">ダウンロード</s:String>
+    <s:String x:Key="Str_Info">情報</s:String>
+    <s:String x:Key="Str_LogWindow">読み込みログ情報</s:String>
+    <s:String x:Key="Str_ShowFps">FPS オーバーレイ表示</s:String>
+    <s:String x:Key="Str_ShowMemory">メモリ使用量オーバーレイ表示</s:String>
+    <s:String x:Key="Str_ShowHudOverlay">キャンバス・ズーム HUD 表示</s:String>
+    <s:String x:Key="Str_Playback">再生</s:String>
+    <s:String x:Key="Str_ResetSpeed">速度リセット (1.00x)</s:String>
+    <s:String x:Key="Str_Mirror">反転</s:String>
+    <s:String x:Key="Str_VisualSettings">配色設定</s:String>
+    <s:String x:Key="Str_MeshLineSettings">メッシュ線 (Meshes)</s:String>
+    <s:String x:Key="Str_MeshNodeSettings">メッシュノード円 (Nodes)</s:String>
+    <s:String x:Key="Str_MeshHullSettings">メッシュ外枠 (MeshHulls)</s:String>
+    <s:String x:Key="Str_SlotHighlightSettings">スロットホバー・選択強調</s:String>
+    <s:String x:Key="Str_Color">色</s:String>
+    <s:String x:Key="Str_Opacity">不透明度</s:String>
+    <s:String x:Key="Str_Thickness">太さ</s:String>
+    <s:String x:Key="Str_ShowNodes">ノード表示</s:String>
+    <s:String x:Key="Str_NodeDiameter">直径</s:String>
+    <s:String x:Key="Str_OutlineThickness">枠線の太さ</s:String>
+    <s:String x:Key="Str_OutlineColor">枠線の色</s:String>
+    <s:String x:Key="Str_FillColor">塗りつぶし色</s:String>
+    <s:String x:Key="Str_HoverOutlineColor">ホバー枠線色</s:String>
+    <s:String x:Key="Str_HoverOutlineThickness">ホバー枠線太さ</s:String>
+    <s:String x:Key="Str_SelectedFillColor">選択塗りつぶし色</s:String>
+    <s:String x:Key="Str_SelectedOutlineColor">選択枠線色</s:String>
+    <s:String x:Key="Str_SelectedOutlineThickness">選択枠線太さ</s:String>
+    <s:String x:Key="Str_ResetDefaults">デフォルトに戻す</s:String>
+    <s:String x:Key="Str_NewGroup">新規グループ</s:String>
+    <s:String x:Key="Str_DeleteGroup">グループ削除</s:String>
+    <s:String x:Key="Str_Rename">名前変更</s:String>
+    <s:String x:Key="Str_Hide">非表示</s:String>
+    <s:String x:Key="Str_HideAllSlots">すべて非表示</s:String>
+    <s:String x:Key="Str_ShowAllSlots">すべて表示</s:String>
+    <s:String x:Key="Str_HiddenSlotsCount">非表示 {0} / {1}</s:String>
+    <s:String x:Key="Str_SelectedMeshSettings">選択レイヤーのメッシュ線</s:String>
+    <s:String x:Key="Str_SelectedMeshNodeSettings">選択レイヤーのメッシュノード</s:String>
     <s:String x:Key="Str_Help">ヘルプ</s:String>
     <s:String x:Key="Str_Wiki">Wiki</s:String>
     <s:String x:Key="Str_DownloadFFmpeg">FFmpeg をダウンロードしに行く</s:String>
@@ -141,6 +177,7 @@
     <s:String x:Key="Str_LogHitSlots">ヒットテスト結果のスロット名を出力</s:String>
     <s:String x:Key="Str_LogHitSlotsTooltip">有効にすると、ログボックスに各クリック操作で命中したモデルとスロットの情報が出力されます。</s:String>
     <s:String x:Key="Str_ShowAxis">座標軸を表示</s:String>
+    <s:String x:Key="Str_ShowCheckerboard">チェッカーボード背景</s:String>
     <s:String x:Key="Str_BackgroundColor">背景色</s:String>
     <s:String x:Key="Str_BackgroundImagePath">背景画像のパス</s:String>
     <s:String x:Key="Str_BackgroundImageMode">背景画像のモード</s:String>
@@ -193,6 +230,9 @@
     <s:String x:Key="Str_ResetViewTooltip">表示位置とズームを初期状態に戻す; Ctrl+0</s:String>
 
     <!-- 日志框 -->
+    <s:String x:Key="Str_AnimationMix">アニメーション混合</s:String>
+    <s:String x:Key="Str_MixPlay">混合再生</s:String>
+    <s:String x:Key="Str_Clear">クリア</s:String>
     <s:String x:Key="Str_ClearLog">ログをクリア</s:String>
 
     <!-- 日志框下方附加信息 -->
@@ -328,4 +368,7 @@
     <s:String x:Key="Str_AssociateFileSuffix">ファイル拡張子を関連付ける</s:String>
     <s:String x:Key="Str_AssetsDownloadDirectory">リソースのダウンロード先</s:String>
 
+    <s:String x:Key="Str_NearestShort">Nearest</s:String>
+    <s:String x:Key="Str_AbsSizeShort">絶対サイズ</s:String>
+    <s:String x:Key="Str_AbsoluteDebugSize">絶対サイズ (ズーム固定)</s:String>
 </ResourceDictionary>

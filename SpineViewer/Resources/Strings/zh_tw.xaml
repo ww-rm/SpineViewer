@@ -1,0 +1,374 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib">
+    <!-- 菜单 -->
+    <s:String x:Key="Str_File">檔案</s:String>
+    <s:String x:Key="Str_Tool">工具</s:String>
+    <s:String x:Key="Str_Download">下载</s:String>
+    <s:String x:Key="Str_Info">資訊</s:String>
+    <s:String x:Key="Str_LogWindow">載入日誌資訊</s:String>
+    <s:String x:Key="Str_ShowFps">懸浮顯示 FPS</s:String>
+    <s:String x:Key="Str_ShowMemory">懸浮顯示記憶體消耗</s:String>
+    <s:String x:Key="Str_ShowHudOverlay">懸浮顯示畫布與縮放資訊</s:String>
+    <s:String x:Key="Str_Playback">播放</s:String>
+    <s:String x:Key="Str_ResetSpeed">重設速度 (1.00x)</s:String>
+    <s:String x:Key="Str_Mirror">鏡像</s:String>
+    <s:String x:Key="Str_VisualSettings">配色設定</s:String>
+    <s:String x:Key="Str_MeshLineSettings">網格線條 (Meshes)</s:String>
+    <s:String x:Key="Str_MeshNodeSettings">網格節點圓 (Nodes)</s:String>
+    <s:String x:Key="Str_MeshHullSettings">網格輪廓 (MeshHulls - 頂層)</s:String>
+    <s:String x:Key="Str_SlotHighlightSettings">圖層懸停與選中高亮</s:String>
+    <s:String x:Key="Str_Color">顏色</s:String>
+    <s:String x:Key="Str_Opacity">透明度</s:String>
+    <s:String x:Key="Str_Thickness">粗度</s:String>
+    <s:String x:Key="Str_ShowNodes">顯示節點圓</s:String>
+    <s:String x:Key="Str_NodeDiameter">圓直径</s:String>
+    <s:String x:Key="Str_OutlineThickness">描邊粗度</s:String>
+    <s:String x:Key="Str_OutlineColor">描邊顏色</s:String>
+    <s:String x:Key="Str_FillColor">填充顏色</s:String>
+    <s:String x:Key="Str_HoverOutlineColor">懸停描邊顏色</s:String>
+    <s:String x:Key="Str_HoverOutlineThickness">懸停描邊粗度</s:String>
+    <s:String x:Key="Str_SelectedFillColor">選中填充顏色</s:String>
+    <s:String x:Key="Str_SelectedOutlineColor">選中描邊顏色</s:String>
+    <s:String x:Key="Str_SelectedOutlineThickness">選中描邊粗度</s:String>
+    <s:String x:Key="Str_ResetDefaults">恢復預設配色</s:String>
+    <s:String x:Key="Str_NewGroup">新增分組</s:String>
+    <s:String x:Key="Str_DeleteGroup">刪除分組</s:String>
+    <s:String x:Key="Str_Rename">重命名</s:String>
+    <s:String x:Key="Str_Hide">隱藏</s:String>
+    <s:String x:Key="Str_HideAllSlots">全部隱藏</s:String>
+    <s:String x:Key="Str_ShowAllSlots">全部顯示</s:String>
+    <s:String x:Key="Str_HiddenSlotsCount">已隱藏 {0} / {1}</s:String>
+    <s:String x:Key="Str_SelectedMeshSettings">選中圖層網格線條 (Selected Mesh)</s:String>
+    <s:String x:Key="Str_SelectedMeshNodeSettings">選中圖層網格節點 (Selected Nodes)</s:String>
+    <s:String x:Key="Str_Help">說明</s:String>
+    <s:String x:Key="Str_Wiki">使用文件</s:String>
+    <s:String x:Key="Str_DownloadFFmpeg">前往下载 FFmpeg</s:String>
+    <s:String x:Key="Str_DiagnosticsTools">診斷工具</s:String>
+    <s:String x:Key="Str_SystemInfo">系統資訊</s:String>
+    <s:String x:Key="Str_DebugWorkerW">WorkerW 除錯資訊</s:String>
+    <s:String x:Key="Str_GitHubAPIRateLimit">GitHub API 速率限制</s:String>
+    <s:String x:Key="Str_Abount">關於</s:String>
+    <s:String x:Key="Str_Experiment">實驗性功能</s:String>
+
+    <s:String x:Key="Str_Open">開啟...</s:String>
+    <s:String x:Key="Str_OpenWorkspace">開啟工作區...</s:String>
+    <s:String x:Key="Str_SaveWorkspace">儲存工作區...</s:String>
+    <s:String x:Key="Str_Preference">偏好設定</s:String>
+    <s:String x:Key="Str_PreferenceWithDots">偏好設定...</s:String>
+    <s:String x:Key="Str_Exit">結束</s:String>
+
+    <!-- 标签页 -->
+    <s:String x:Key="Str_Explorer">瀏覽</s:String>
+    <s:String x:Key="Str_SpineObject">模型</s:String>
+    <s:String x:Key="Str_Canvas">畫面</s:String>
+    <s:String x:Key="Str_LocalAssets">本機資源</s:String>
+    <s:String x:Key="Str_OnlineAssets">線上資源</s:String>
+    <s:String x:Key="Str_GitHubAssets">GitHub 资源</s:String>
+    
+    <s:String x:Key="Str_ModelAnimation">模型動畫</s:String>
+    <s:String x:Key="Str_ModelAnimationTooltip">在左侧模型列表中添加并設定模型動畫</s:String>
+    <s:String x:Key="Str_ModelPreviewImage">模型預覽圖</s:String>
+    <s:String x:Key="Str_ModelPreviewImageTooltip">在左侧资源列表中添加并選擇要查看的模型預覽圖</s:String>
+
+    <!-- 模型列表 -->
+    <s:String x:Key="Str_Name">名稱</s:String>
+    <s:String x:Key="Str_Show">顯示</s:String>
+    <s:String x:Key="Str_TotalCountStatusBar">共 {0} 項</s:String>
+    <s:String x:Key="Str_TotalAndSelectedCountStatusBar">共 {0} 項，已選擇 {1} 項</s:String>
+    <s:String x:Key="Str_AddSpineObject">添加...</s:String>
+    <s:String x:Key="Str_OpenSkelFileTitle">選擇骨骼檔案（skel）</s:String>
+    <s:String x:Key="Str_OpenAtlasFileTitle">選擇圖集檔案（atlas）</s:String>
+    <s:String x:Key="Str_AddSpineObjectFromClipboard">從剪貼簿添加</s:String>
+    <s:String x:Key="Str_AddSpineObjectsTitle">批次添加骨骼檔案</s:String>
+    <s:String x:Key="Str_RemoveSpineObject">移除</s:String>
+    <s:String x:Key="Str_RemoveAllSpineObject">移除全部</s:String>
+    <s:String x:Key="Str_Reload">重新載入</s:String>
+    <s:String x:Key="Str_ReloadSpineObjectsTitle">重新載入骨骼檔案</s:String>
+    <s:String x:Key="Str_MoveUpSpineObject">上移</s:String>
+    <s:String x:Key="Str_MoveDownSpineObject">下移</s:String>
+    <s:String x:Key="Str_FocusSpineObject">聚焦</s:String>
+    <s:String x:Key="Str_CenterSpineObject">居中</s:String>
+    <s:String x:Key="Str_SpineObjectConfig">模型參數</s:String>
+    <s:String x:Key="Str_CopySpineObjectConfig">複製參數</s:String>
+    <s:String x:Key="Str_CopySpineObjectSkinConfig">複製參數（僅皮膚）</s:String>
+    <s:String x:Key="Str_CopySpineObjectSlotAttachmentConfig">複製參數（僅插槽附件）</s:String>
+    <s:String x:Key="Str_CopySpineObjectSlotVisibilityConfig">複製參數（僅插槽可見性）</s:String>
+    <s:String x:Key="Str_ApplySpineObjectConfig">套用參數</s:String>
+    <s:String x:Key="Str_SaveSpineObjectConfigToFile">儲存參數檔案...</s:String>
+    <s:String x:Key="Str_ApplySpineObjectConfigFromFile">套用參數檔案...</s:String>
+    <s:String x:Key="Str_Export">匯出</s:String>
+    <s:String x:Key="Str_ExportFrame">單幀畫面...</s:String>
+    <s:String x:Key="Str_ExportPsd">PSD 多圖層檔案...</s:String>
+    <s:String x:Key="Str_ExportFrameSequence">帧序列...</s:String>
+    <s:String x:Key="Str_ExportVideo">動圖/影片...</s:String>
+    <s:String x:Key="Str_ExportCustom">自訂匯出...</s:String>
+
+    <!-- 模型參數面板 -->
+    <s:String x:Key="Str_BaseInfo">基本</s:String>
+    <s:String x:Key="Str_Version">版本</s:String>
+    <s:String x:Key="Str_FileVersion">檔案版本</s:String>
+    <s:String x:Key="Str_AssetsDir">资源目录</s:String>
+    <s:String x:Key="Str_SkelPath">skel 路徑</s:String>
+    <s:String x:Key="Str_AtlasPath">atlas 路徑</s:String>
+
+    <s:String x:Key="Str_Render">渲染</s:String>
+    <s:String x:Key="Str_IsShown">顯示</s:String>
+    <s:String x:Key="Str_UsePma">預乘Alpha通道</s:String>
+    <s:String x:Key="Str_Physics">物理</s:String>
+    <s:String x:Key="Str_TimeScale">時間因子</s:String>
+    <s:String x:Key="Str_TimeScaleTootltip">单個模型的時間因子，只能取正数</s:String>
+
+    <s:String x:Key="Str_Transform">變換</s:String>
+    <s:String x:Key="Str_Scale">縮放</s:String>
+    <s:String x:Key="Str_FlipX">水平翻轉</s:String>
+    <s:String x:Key="Str_FlipY">垂直翻轉</s:String>
+    <s:String x:Key="Str_X">横座標</s:String>
+    <s:String x:Key="Str_Y">纵座標</s:String>
+
+    <s:String x:Key="Str_Skin">皮膚</s:String>
+    <s:String x:Key="Str_Enable">啟用</s:String>
+    <s:String x:Key="Str_Disable">停用</s:String>
+    <s:String x:Key="Str_EnableAll">全部啟用</s:String>
+    <s:String x:Key="Str_DisableAll">全部停用</s:String>
+
+    <s:String x:Key="Str_Slot">插槽</s:String>
+    <s:String x:Key="Str_ClearSlotsAttachment">清除附件</s:String>
+
+    <s:String x:Key="Str_Animation">動畫</s:String>
+    <s:String x:Key="Str_AppendTrack">添加</s:String>
+    <s:String x:Key="Str_InsertTrack">插入</s:String>
+    <s:String x:Key="Str_ClearTrack">刪除</s:String>
+    <s:String x:Key="Str_TrackTimeScale">時間因子</s:String>
+    <s:String x:Key="Str_TrackTimeScaleTooltip">单個轨道的時間因子，只能取正数</s:String>
+    <s:String x:Key="Str_TrackAlpha">Alpha 混合</s:String>
+    <s:String x:Key="Str_TrackAlphaTooltip">取值范围 0-1，與图像混合类似，可以控制高索引轨道在低索引轨道中的動畫混合比例</s:String>
+
+    <s:String x:Key="Str_Debug">除錯</s:String>
+    <s:String x:Key="Str_NearestShort">像素採樣</s:String>
+    <s:String x:Key="Str_AbsSizeShort">絕對大小</s:String>
+    <s:String x:Key="Str_AbsoluteDebugSize">絕對大小 (不隨縮放)</s:String>
+    <s:String x:Key="Str_DebugTexture">Texture</s:String>
+    <s:String x:Key="Str_DebugBounds">Bounds</s:String>
+    <s:String x:Key="Str_DebugBones">Bones</s:String>
+    <s:String x:Key="Str_DebugRegions">Regions</s:String>
+    <s:String x:Key="Str_DebugMeshHulls">MeshHulls</s:String>
+    <s:String x:Key="Str_DebugMeshes">Meshes</s:String>
+    <s:String x:Key="Str_DebugBoundingBoxes">BoundingBoxes</s:String>
+    <s:String x:Key="Str_DebugPaths">Paths</s:String>
+    <s:String x:Key="Str_DebugPoints">Points</s:String>
+    <s:String x:Key="Str_DebugClippings">Clippings</s:String>
+
+    <!-- 渲染畫面參數面板 -->
+    <s:String x:Key="Str_RenderStopped">渲染已停止</s:String>
+    <s:String x:Key="Str_ResolutionX">宽（像素）</s:String>
+    <s:String x:Key="Str_ResolutionY">高（像素）</s:String>
+    <s:String x:Key="Str_CenterX">中心點横座標</s:String>
+    <s:String x:Key="Str_CenterY">中心點纵座標</s:String>
+    <s:String x:Key="Str_Zoom">縮放</s:String>
+    <s:String x:Key="Str_Rotation">旋轉（角度）</s:String>
+    <s:String x:Key="Str_MaxFps">最大幀率</s:String>
+    <s:String x:Key="Str_MaxFpsTooltip">预览畫面的最大幀率，設定為 0 時则無幀率限制</s:String>
+    <s:String x:Key="Str_PlaySpeed">播放速度</s:String>
+    <s:String x:Key="Str_WallpaperView">桌面投影</s:String>
+    <s:String x:Key="Str_WallpaperMaxFps">桌面投影最大幀率</s:String>
+    <s:String x:Key="Str_WallpaperMaxFpsTooltip">桌面投影的最大幀率，設定為 0 時则無幀率限制</s:String>
+    <s:String x:Key="Str_RenderSelectedOnly">僅渲染選中</s:String>
+    <s:String x:Key="Str_HighlightSelectedModel">突出顯示選中模型</s:String>
+    <s:String x:Key="Str_HighlightSelectedModelTooltip">為選中模型绘制一個半透明背景</s:String>
+    <s:String x:Key="Str_HitTestLevel">命中检测准确度等级</s:String>
+    <s:String x:Key="Str_LogHitSlots">输出命中检测结果的插槽名稱</s:String>
+    <s:String x:Key="Str_LogHitSlotsTooltip">啟用后将会在日誌框内输出每一次點击操作命中的模型和插槽情况</s:String>
+    <s:String x:Key="Str_ShowAxis">顯示座標轴</s:String>
+    <s:String x:Key="Str_ShowCheckerboard">棋盤格背景</s:String>
+    <s:String x:Key="Str_BackgroundColor">背景顏色</s:String>
+    <s:String x:Key="Str_BackgroundImagePath">背景圖片路徑</s:String>
+    <s:String x:Key="Str_BackgroundImageMode">背景圖片模式</s:String>
+
+    <!-- 本機資源标签页 -->
+    <s:String x:Key="Str_Filter">篩選</s:String>
+    <s:String x:Key="Str_LocalDirectory">完整路徑</s:String>
+    <s:String x:Key="Str_AddAssetsRepos">添加...</s:String>
+    <s:String x:Key="Str_RemoveAssetsRepo">移除</s:String>
+    <s:String x:Key="Str_MoveUpAssetsRepo">上移</s:String>
+    <s:String x:Key="Str_MoveDownAssetsRepo">下移</s:String>
+    <s:String x:Key="Str_RefreshRepoItems">刷新列表項</s:String>
+    <s:String x:Key="Str_OpenAssetsInExplorer">在资源管理器中開啟...</s:String>
+    <s:String x:Key="Str_OpenAssetsInBrowser">在瀏覽器中開啟...</s:String>
+    <s:String x:Key="Str_EditAssetsRepo">编辑...</s:String>
+    <s:String x:Key="Str_EditLocalAssetsRepoTitle">编辑本機資源库資訊</s:String>
+    <s:String x:Key="Str_GeneratePreviews">生成預覽圖...</s:String>
+    <s:String x:Key="Str_DeletePreviews">刪除預覽圖</s:String>
+    <s:String x:Key="Str_DeletePreviewsTitle">刪除預覽圖</s:String>
+    <s:String x:Key="Str_ImportSelectedAssets">导入選中項</s:String>
+    
+    <!-- GitHub 资源标签页 -->
+    <s:String x:Key="Str_Owner">所有者</s:String>
+    <s:String x:Key="Str_Repository">仓库</s:String>
+    <s:String x:Key="Str_CommitSha">SHA</s:String>
+    <s:String x:Key="Str_AddGitHubAssetsReposTitle">添加资源库</s:String>
+    <s:String x:Key="Str_AddGitHubAssetsReposHint">每行一個仓库地址，支持指定分支、标签、SHA，缺省则使用預設分支的最新提交</s:String>
+    <s:String x:Key="Str_AddGitHubAssetsReposPlaceholder" xml:space="preserve">例：&#x0A;owner/repository&#x0A;owner/repository@branch&#x0A;owner/repository@tag&#x0A;owner/repository@da39a3ee5e6b4b0d3255bfef95601890afd80709</s:String>
+    <s:String x:Key="Str_GetGitHubAssetsReposTitle">获取资源库</s:String>
+    <s:String x:Key="Str_CopyGitHubAssetsRepos">複製到剪貼簿</s:String>
+    <s:String x:Key="Str_EditGitHubAssetsRepoTitle">编辑 GitHub 资源库資訊</s:String>
+    <s:String x:Key="Str_DownloadGitHubAssets">下载资源</s:String>
+    <s:String x:Key="Str_DownloadGitHubAssetsTitle">下载资源</s:String>
+    
+    <!-- 生成預覽圖弹窗文本 -->
+    <s:String x:Key="Str_GeneratePreviewsTitle">生成預覽圖</s:String>
+    <s:String x:Key="Str_PreviewUsePma">預乘Alpha通道</s:String>
+    <s:String x:Key="Str_PreviewMaxResolution">最大分辨率</s:String>
+    <s:String x:Key="Str_PreviewMaxResolutionTooltip">控制水平和垂直方向的最大分辨率，取值范围 16-4096</s:String>
+    <s:String x:Key="Str_PreviewQuality">图像品質</s:String>
+    <s:String x:Key="Str_PreviewQualityTooltip">取值范围 0-100</s:String>
+
+    <!-- 渲染畫面按钮组 -->
+    <s:String x:Key="Str_StopTooltip">停止</s:String>
+    <s:String x:Key="Str_RestartTooltip">重头開始播放</s:String>
+    <s:String x:Key="Str_PlayPauseTooltip">播放/暂停</s:String>
+    <s:String x:Key="Str_ForwardStepTooltip">快进 1 帧</s:String>
+    <s:String x:Key="Str_ForwardFastTooltip">快进 10 帧</s:String>
+    <s:String x:Key="Str_FullScreenTooltip">窗口/全屏; F11</s:String>
+    <s:String x:Key="Str_ResetViewTooltip">重設视区位置與縮放; Ctrl+0</s:String>
+    
+    <!-- 日誌框 -->
+    <s:String x:Key="Str_AnimationMix">動畫混合</s:String>
+    <s:String x:Key="Str_MixPlay">混合播放</s:String>
+    <s:String x:Key="Str_Clear">清除</s:String>
+    <s:String x:Key="Str_ClearLog">清除日誌</s:String>
+
+    <!-- 日誌框下方附加資訊 -->
+    <s:String x:Key="Str_RealTimeFps">即時幀率：{0:F1}/{1:F1}</s:String>
+
+    <!-- 弹窗文本 -->
+    <s:String x:Key="Str_OK">確認</s:String>
+    <s:String x:Key="Str_Cancel">取消</s:String>
+
+    <s:String x:Key="Str_InfoPopup">提示資訊</s:String>
+    <s:String x:Key="Str_WarnPopup">警告資訊</s:String>
+    <s:String x:Key="Str_ErrorPopup">錯誤資訊</s:String>
+    <s:String x:Key="Str_QuestPopup">操作確認</s:String>
+    <s:String x:Key="Str_CancelQuest">確認取消？</s:String>
+    <s:String x:Key="Str_TooManyItemsToAddQuest">共 {0} 項，是否一次性添加？</s:String>
+    <s:String x:Key="Str_RemoveItemsQuest">确定移除 {0} 項？</s:String>
+    <s:String x:Key="Str_DeleteItemsQuest">确定刪除 {0} 項？</s:String>
+    <s:String x:Key="Str_CloseToTrayQuest" xml:space="preserve">您點击了關闭按钮，是否需要最小化至托盘图标而不是直接關闭？&#x0A;（选是则最小化至托盘图标，可以通过双击图标还原窗口，以后也可以在程序偏好設定中重新設定该选項）</s:String>
+
+    <!-- 匯出對话框弹窗文本 -->
+    <s:String x:Key="Str_FrameExporterTitle">匯出單幀</s:String>
+    <s:String x:Key="Str_PsdExporterTitle">匯出 PSD 檔案</s:String>
+    <s:String x:Key="Str_FrameSequenceExporterTitle">匯出帧序列</s:String>
+    <s:String x:Key="Str_FFmpegVideoExporterTitle">匯出動圖/影片</s:String>
+    <s:String x:Key="Str_CustomFFmpegExporterTitle">自訂 FFmpeg 匯出</s:String>
+
+    <s:String x:Key="Str_InvalidOutputDir">输出檔案夹無效</s:String>
+    <s:String x:Key="Str_OutputDirNotFound">输出檔案夹不存在</s:String>
+    <s:String x:Key="Str_OutputDirRequired">匯出单個時必须提供输出檔案夹</s:String>
+    <s:String x:Key="Str_InvalidMaxResolution">使用自动分辨率時需要提供有效的最大分辨率</s:String>
+    <s:String x:Key="Str_FFmpegFormatRequired">必须指定 FFmpeg 匯出格式</s:String>
+
+    <s:String x:Key="Str_ExportBaseArgs">基本參數</s:String>
+    <s:String x:Key="Str_ExportVideoArgs">影片參數</s:String>
+    <s:String x:Key="Str_ExportOtherArgs">其他參數</s:String>
+
+    <s:String x:Key="Str_ResolutionTooltip">畫面分辨率，相關參數请在畫面參數面板进行调整</s:String>
+    <s:String x:Key="Str_ExportSingle">匯出单個</s:String>
+    <s:String x:Key="Str_ExportSingleTooltip">勾选后将所选模型在同一個畫面上进行匯出，且必须提供输出檔案夹</s:String>
+    <s:String x:Key="Str_OutputDir">输出檔案夹</s:String>
+    <s:String x:Key="Str_OutputDirTooltip">可选參數输出檔案夹，如填写则将所有产物匯出到输出檔案夹，否则匯出到各自的目录下，匯出单個時必须提供输出檔案夹</s:String>
+    <s:String x:Key="Str_ExportBackgroundImage">匯出背景</s:String>
+    <s:String x:Key="Str_ExportBackgroundImageTooltip" xml:space="preserve">在匯出结果中包含所选背景&#x0A;開启后無法使用自动分辨率，且無法匯出半透明背景色</s:String>
+    <s:String x:Key="Str_Margin">四周边距</s:String>
+    <s:String x:Key="Str_MarginTooltip">在分辨率的基础上，增加四周距离，如果有溢出的内容会顯示在这部分区域</s:String>
+    <s:String x:Key="Str_AutoResolution">自动分辨率</s:String>
+    <s:String x:Key="Str_AutoResolutionTooltip" xml:space="preserve">勾选后将会基于匯出模型的包围盒计算应该使用的分辨率，忽略预览畫面中的縮放等參數項&#x0A;開启后無法同時匯出背景</s:String>
+    <s:String x:Key="Str_MaxResolution">最大分辨率</s:String>
+    <s:String x:Key="Str_MaxResolutionTooltip">僅在使用自动分辨率時有效，限制两個方向上的分辨率最大值</s:String>
+
+    <s:String x:Key="Str_ImageFormat">图像格式</s:String>
+    <s:String x:Key="Str_ImageQuality">图像品質</s:String>
+    <s:String x:Key="Str_ImageQualityTooltip">取值范围 0-100，僅對部分图像格式生效</s:String>
+
+    <s:String x:Key="Str_Duration">時長</s:String>
+    <s:String x:Key="Str_ExportDurationTooltip">匯出時長，如果小于 0，则在匯出時使用所有模型所有動畫的最大時長</s:String>
+
+    <s:String x:Key="Str_Fps">幀率</s:String>
+    <s:String x:Key="Str_ExportSpeed">匯出速度</s:String>
+    <s:String x:Key="Str_ExportSpeedTooltip">匯出速度因子，僅影响模型的动作速度，不影响匯出時長和幀率等參數</s:String>
+    <s:String x:Key="Str_KeepLastFrame">保留最后一帧</s:String>
+    <s:String x:Key="Str_KeepLastFrameTooltip">当設定保留最后一帧時，動圖会更為连贯，但是帧数可能比预期帧数多 1</s:String>
+    <s:String x:Key="Str_DisableTrackLoop">停用轨道動畫循环</s:String>
+    <s:String x:Key="Str_DisableTrackLoopTooltip">停用后在匯出時所有轨道上的動畫只播放一次</s:String>
+
+    <s:String x:Key="Str_VideoFormat">影片格式</s:String>
+    <s:String x:Key="Str_LoopPlay">循环播放</s:String>
+    <s:String x:Key="Str_LoopPlayTooltip" xml:space="preserve">[Gif/Webp/Apng]&#x0A;動圖是否循环播放</s:String>
+    <s:String x:Key="Str_QualityParameter">品質參數</s:String>
+    <s:String x:Key="Str_QualityParameterTooltip" xml:space="preserve">[Webp]&#x0A;品質參數，取值范围 0-100，越高品質越好</s:String>
+    <s:String x:Key="Str_LosslessParam">無损压缩</s:String>
+    <s:String x:Key="Str_LosslessParamTooltip" xml:space="preserve">[Webp]&#x0A;無损压缩，会忽略品質參數</s:String>
+    <s:String x:Key="Str_PredMethod">预测器方法</s:String>
+    <s:String x:Key="Str_PredMethodTooltip" xml:space="preserve">[Apng]&#x0A;Pred 參數，取值范围 0-5，分别對应 none、sub、up、avg、paeth、mixed 几种不同的编码策略，&#x0A;影响编码時間和檔案大小</s:String>
+    <s:String x:Key="Str_CrfParameter">CRF 參數</s:String>
+    <s:String x:Key="Str_CrfParameterTooltip" xml:space="preserve">[Mp4/Webm/Mkv]&#x0A;CRF 參數，取值范围 0-63，越小品質越高</s:String>
+    <s:String x:Key="Str_ProfileParameter">Profile 參數</s:String>
+    <s:String x:Key="Str_ProfileParameterTooltip" xml:space="preserve">[Mov]&#x0A;Profile 參數，取值范围為 -1 到 5 之间的整数，&#x0A;分别對应 auto、proxy、lt、standard、hq、4444、4444xq 几种配置，&#x0A;僅在取值大于等于 4 時可以编码透明度通道</s:String>
+
+    <s:String x:Key="Str_FFmpegFormat">匯出格式</s:String>
+    <s:String x:Key="Str_FFmpegFormatTooltip">FFmpeg 匯出格式，等价于參數 “-f”，例如 “mp4”、“webm”</s:String>
+    <s:String x:Key="Str_FFmpegCodec">编码器</s:String>
+    <s:String x:Key="Str_FFmpegCodecTooltip">FFmpeg 编码器，等价于參數 “-c:v”，例如 “libx264”、“libx265”</s:String>
+    <s:String x:Key="Str_FFmpegPixelFormat">像素格式</s:String>
+    <s:String x:Key="Str_FFmpegPixelFormatTooltip">FFmpeg 像素格式，等价于參數 “-pix_fmt”，例如 “yuv420p”、“yuv444p”</s:String>
+    <s:String x:Key="Str_FFmpegBitrate">比特率</s:String>
+    <s:String x:Key="Str_FFmpegBitrateTooltip">FFmpeg 比特率，等价于參數 “-b:v”，例如 “6K”、“2M”</s:String>
+    <s:String x:Key="Str_FFmpegFilter">滤镜</s:String>
+    <s:String x:Key="Str_FFmpegFilterTooltip">FFmpeg 滤镜，等价于參數 “-vf”</s:String>
+    <s:String x:Key="Str_FFmpegCustomArgs">自訂參數</s:String>
+    <s:String x:Key="Str_FFmpegCustomArgsTooltip">FFmpeg 自訂參數，與命令行提供方式相同，例如 “-crf 23”</s:String>
+
+    <!-- 診斷資訊對话框 -->
+    <s:String x:Key="Str_CopyDiagnosticsInfo">複製到剪貼簿</s:String>
+    <s:String x:Key="Str_Copied">已複製</s:String>
+
+    <!-- 關於對话框 -->
+    <s:String x:Key="Str_ProgremVersion">程序版本</s:String>
+    <s:String x:Key="Str_ProjectUrl">項目地址</s:String>
+    <s:String x:Key="Str_CheckUpdates">检查更新</s:String>
+
+    <!-- 偏好設定對话框 -->
+    <s:String x:Key="Str_TextureLoadPreference">纹理載入选項</s:String>
+    <s:String x:Key="Str_DisableAtlasLoading">停用 atlas 載入</s:String>
+    <s:String x:Key="Str_DisableAtlasLoadingTooltip">開启后, 将忽略 atlas 檔案, 不載入纹理资源</s:String>
+    <s:String x:Key="Str_ForcePremul">强制預乘通道</s:String>
+    <s:String x:Key="Str_ForcePremulTooltip">開启后，会在載入纹理時對像素进行預乘操作，有助于解决某些情况下的连接处黑边问题</s:String>
+    <s:String x:Key="Str_ForceNearest">强制使用 Nearest 插值</s:String>
+    <s:String x:Key="Str_ForceMipmap">强制使用 Mipmap</s:String>
+    <s:String x:Key="Str_ForceMipmapTooltip">開启后有助于改善纹理缩小時的锯齿现象，但是会略微增加显存占用</s:String>
+
+    <s:String x:Key="Str_SpineLoadPreference">模型載入选項</s:String>
+    <s:String x:Key="Str_AvoidOverlapWhenAdding">添加時避免重叠</s:String>
+
+    <s:String x:Key="Str_RendererPreference">预览畫面选項</s:String>
+
+    <s:String x:Key="Str_NetworkPreference">网络连接选項</s:String>
+    <s:String x:Key="Str_Proxy">网络代理</s:String>
+    <s:String x:Key="Str_ProxyTooltip">可选指定代理服务器地址，留空则跟随系統代理</s:String>
+    <s:String x:Key="Str_ProxyPlaceholder">例：http://127.0.0.1:10809</s:String>
+    <s:String x:Key="Str_GitHubToken">GitHub 令牌</s:String>
+    <s:String x:Key="Str_GitHubTokenPlaceholder">使用 GitHub 令牌可以有效改善访问速率限制</s:String>
+
+    <s:String x:Key="Str_AppPreference">套用程序选項</s:String>
+    <s:String x:Key="Str_Language">語言</s:String>
+    <s:String x:Key="Str_AppSkin">皮膚</s:String>
+    <s:String x:Key="Str_MaxParallelism">最大并行数</s:String>
+    <s:String x:Key="Str_MaxParallelismTooltip">更新模型時使用的最大并行任务数。0 表示停用并行计算，-1 表示使用可用逻辑处理器数减一。</s:String>
+    <s:String x:Key="Str_CloseToTray">關闭時最小化至托盘图标</s:String>
+    <s:String x:Key="Str_AutoRun">開机自启</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPath">自启动載入工作區檔案</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPathTooltip">設定程序開机自启后自动載入的工作區配置檔案，僅在啟用開机自启時生效</s:String>
+    <s:String x:Key="Str_AssociateFileSuffix">關联檔案后缀</s:String>
+    <s:String x:Key="Str_AssetsDownloadDirectory">资源下载目录</s:String>
+
+</ResourceDictionary>

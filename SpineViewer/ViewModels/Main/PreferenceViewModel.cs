@@ -206,10 +206,21 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(TextureLoader.DefaultLoader.ForcePremul, value, v => TextureLoader.DefaultLoader.ForcePremul = v);
         }
 
-        public bool ForceNearest 
+        public bool ForceNearest
         {
             get => TextureLoader.DefaultLoader.ForceNearest;
-            set => SetProperty(TextureLoader.DefaultLoader.ForceNearest, value, v => TextureLoader.DefaultLoader.ForceNearest = v);
+            set
+            {
+                if (SetProperty(TextureLoader.DefaultLoader.ForceNearest, value, v => TextureLoader.DefaultLoader.ForceNearest = v))
+                {
+                    lock (_vmMain.SpineObjects.Lock)
+                    {
+                        foreach (var sp in _vmMain.SpineObjects)
+                            sp.SetTextureSmooth(!value);
+                    }
+                    SavePreference();
+                }
+            }
         }
 
         public bool ForceMipmap 

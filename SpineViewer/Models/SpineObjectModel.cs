@@ -254,11 +254,11 @@ namespace SpineViewer.Models
                     entry.TimeScale = lastTimeScale;
                     entry.Alpha = lastAlpha;
 
-                    // XXX(#105): 部分 3.4.02 版本模型在设置动画后出现附件残留, 因此强制进行一次 Setup
                     if (_spineObject.Version == SpineVersion.V34)
                     {
                         _spineObject.Skeleton.SetSlotsToSetupPose();
                     }
+                    _spineObject.Update(0);
                 }
             }
         }
@@ -388,6 +388,11 @@ namespace SpineViewer.Models
 
         #endregion
 
+        public void SetTextureSmooth(bool smooth)
+        {
+            lock (_lock) _spineObject.SetTextureSmooth(smooth);
+        }
+
         public void Update(float delta)
         {
             lock (_lock) _spineObject.Update(delta);
@@ -410,11 +415,37 @@ namespace SpineViewer.Models
         }
 
         /// <summary>
+        /// 当前悬停高亮的插槽名称
+        /// </summary>
+        public string? HoveredSlotName
+        {
+            get { lock (_lock) return _spineObject.HoveredSlotName; }
+            set { lock (_lock) _spineObject.HoveredSlotName = value; }
+        }
+
+        /// <summary>
+        /// 当前选中高亮的插槽名称集合
+        /// </summary>
+        public string[] SelectedSlotNames
+        {
+            get { lock (_lock) return _spineObject.SelectedSlotNames; }
+            set { lock (_lock) _spineObject.SelectedSlotNames = value ?? []; }
+        }
+
+        /// <summary>
         /// 命中检测
         /// </summary>
         public bool HitTest(float x, float y)
         {
             lock (_lock) return _spineObject.Skeleton.HitTest(x, y);
+        }
+
+        /// <summary>
+        /// 快速命中检测，返回最顶层命中的插槽名称
+        /// </summary>
+        public string? HitTestSlot(float x, float y)
+        {
+            lock (_lock) return _spineObject.Skeleton.HitTestSlot(x, y);
         }
 
         public SpineObjectConfigModel ObjectConfig
@@ -617,7 +648,7 @@ namespace SpineViewer.Models
         public bool DebugBones { get; set; }
         public bool DebugRegions { get; set; }
         public bool DebugMeshHulls { get; set; }
-        public bool DebugMeshes { get; set; }
+        public bool DebugMeshes { get; set; } = true;
         public bool DebugBoundingBoxes { get; set; }
         public bool DebugPaths { get; set; }
         public bool DebugPoints { get; set; }

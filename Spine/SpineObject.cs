@@ -135,8 +135,14 @@ namespace Spine
             // 挂载一个空皮肤
             _skeleton.Skin = _data.CreateSkin(Guid.NewGuid().ToString());
 
-            // 初始化皮肤加载情况, 不需要记录 default 的值
+            // 初始化皮肤加载情况, 不需要记录 default 的值；若有皮肤则默认打开第一个
             _skinLoadStatus = _data.Skins.Select(it => it.Name).Where(it => it != "default").ToDictionary(it => it, it => false);
+            if (_skinLoadStatus.Count > 0)
+            {
+                var firstSkin = _skinLoadStatus.Keys.First();
+                _skinLoadStatus[firstSkin] = true;
+                ReloadSkins();
+            }
 
             // 必须更新一次, 否则部分内部参数还未生成
             Update(0);
@@ -300,7 +306,7 @@ namespace Spine
         /// <summary>
         /// 显示网格附件网格线
         /// </summary>
-        public bool DebugMeshes { get; set; }
+        public bool DebugMeshes { get; set; } = true;
 
         /// <summary>
         /// 显示碰撞盒附件边框线
@@ -366,6 +372,25 @@ namespace Spine
         /// <summary>
         /// 刷新已加载皮肤
         /// </summary>
+        /// <summary>
+        /// 即时切换当前模型所有已加载纹理的平滑采样（true=Bilinear，false=Nearest 像素风）
+        /// </summary>
+        public void SetTextureSmooth(bool smooth)
+        {
+            foreach (var slot in _skeleton.Slots)
+            {
+                switch (slot.Attachment)
+                {
+                    case IRegionAttachment ra when ra.RendererObject is SFML.Graphics.Texture rt:
+                        rt.Smooth = smooth;
+                        break;
+                    case IMeshAttachment ma when ma.RendererObject is SFML.Graphics.Texture mt:
+                        mt.Smooth = smooth;
+                        break;
+                }
+            }
+        }
+
         public void ReloadSkins()
         {
             var skin = _skeleton.Skin ??= _data.CreateSkin(Guid.NewGuid().ToString());
@@ -407,7 +432,117 @@ namespace Spine
         /// <summary>
         /// 网格线颜色
         /// </summary>
-        public static SFML.Graphics.Color MeshLineColor { get; set; } = new(255, 163, 0, 128);
+        public static SFML.Graphics.Color MeshLineColor { get; set; } = new(255, 163, 0, 200);
+
+        /// <summary>
+        /// 调试线与节点缩放倍率（用于屏幕绝对大小模式，1.0 表示跟随世界缩放）
+        /// </summary>
+        public static float DebugDisplayScale { get; set; } = 1.0f;
+
+        /// <summary>
+        /// 网格线粗度
+        /// </summary>
+        public static float MeshLineThickness { get; set; } = 1.5f;
+
+        /// <summary>
+        /// 是否显示网格节点圆
+        /// </summary>
+        public static bool ShowMeshNodes { get; set; } = true;
+
+        /// <summary>
+        /// 网格节点圆直径
+        /// </summary>
+        public static float MeshNodeDiameter { get; set; } = 6.0f;
+
+        /// <summary>
+        /// 网格节点描边厚度
+        /// </summary>
+        public static float MeshNodeOutlineThickness { get; set; } = 1.5f;
+
+        /// <summary>
+        /// 网格节点描边颜色（支持透明度）
+        /// </summary>
+        public static SFML.Graphics.Color MeshNodeOutlineColor { get; set; } = new(255, 255, 255, 220);
+
+        /// <summary>
+        /// 网格节点填充颜色（支持透明度）
+        /// </summary>
+        public static SFML.Graphics.Color MeshNodeFillColor { get; set; } = new(0, 180, 255, 180);
+
+        /// <summary>
+        /// MeshHull 轮廓线颜色（渲染层级高于 Meshes）
+        /// </summary>
+        public static SFML.Graphics.Color MeshHullLineColor { get; set; } = new(0, 220, 255, 220);
+
+        /// <summary>
+        /// MeshHull 轮廓线粗度
+        /// </summary>
+        public static float MeshHullLineThickness { get; set; } = 2.0f;
+
+        /// <summary>
+        /// 鼠标悬停插槽描边颜色
+        /// </summary>
+        public static SFML.Graphics.Color HoverSlotOutlineColor { get; set; } = new(0, 255, 0, 230);
+
+        /// <summary>
+        /// 鼠标悬停插槽描边粗度
+        /// </summary>
+        public static float HoverSlotOutlineThickness { get; set; } = 3.0f;
+
+        /// <summary>
+        /// 选中插槽填充颜色（支持透明度）
+        /// </summary>
+        public static SFML.Graphics.Color SelectedSlotFillColor { get; set; } = new(0, 160, 255, 90);
+
+        /// <summary>
+        /// 选中插槽描边颜色（支持透明度）
+        /// </summary>
+        public static SFML.Graphics.Color SelectedSlotOutlineColor { get; set; } = new(0, 160, 255, 240);
+
+        /// <summary>
+        /// 选中插槽描边粗度
+        /// </summary>
+        public static float SelectedSlotOutlineThickness { get; set; } = 2.5f;
+
+        /// <summary>
+        /// 选中图层的网格线颜色
+        /// </summary>
+        public static SFML.Graphics.Color SelectedMeshLineColor { get; set; } = new(255, 80, 120, 230);
+
+        /// <summary>
+        /// 选中图层的网格线粗度
+        /// </summary>
+        public static float SelectedMeshLineThickness { get; set; } = 2.0f;
+
+        /// <summary>
+        /// 选中图层的网格节点圆直径
+        /// </summary>
+        public static float SelectedMeshNodeDiameter { get; set; } = 7.0f;
+
+        /// <summary>
+        /// 选中图层的网格节点描边厚度
+        /// </summary>
+        public static float SelectedMeshNodeOutlineThickness { get; set; } = 1.5f;
+
+        /// <summary>
+        /// 选中图层的网格节点描边颜色
+        /// </summary>
+        public static SFML.Graphics.Color SelectedMeshNodeOutlineColor { get; set; } = new(255, 255, 255, 240);
+
+        /// <summary>
+        /// 选中图层的网格节点填充颜色
+        /// </summary>
+        public static SFML.Graphics.Color SelectedMeshNodeFillColor { get; set; } = new(255, 60, 100, 220);
+
+        /// <summary>
+        /// 当前悬停高亮的插槽名称
+        /// </summary>
+        public string? HoveredSlotName { get; set; }
+
+        /// <summary>
+        /// 当前选中的插槽名称集合
+        /// </summary>
+        public string[] SelectedSlotNames { get; set; } = [];
 
         /// <summary>
         /// 附件边框线颜色
@@ -452,6 +587,15 @@ namespace Spine
         );
 
         /// <summary>
+        /// 选中插槽填充三角形缓冲区
+        /// </summary>
+        protected readonly SFMLVertexBuffer _highlightFillVertices = new(
+            512,
+            SFML.Graphics.PrimitiveType.Triangles,
+            SFML.Graphics.VertexBuffer.UsageSpecifier.Dynamic
+        );
+
+        /// <summary>
         /// 有半径圆点临时缓存对象
         /// </summary>
         private readonly SFML.Graphics.CircleShape _circlePointShape = new();
@@ -464,8 +608,166 @@ namespace Spine
             _circlePointShape.Origin = new(radius, radius);
             _circlePointShape.Position = p;
             _circlePointShape.FillColor = color;
+            _circlePointShape.OutlineThickness = 0;
             _circlePointShape.Radius = radius;
             target.Draw(_circlePointShape);
+        }
+
+        protected void DrawStyledCircleNode(SFML.Graphics.RenderTarget target, SFML.System.Vector2f p, float diameter, SFML.Graphics.Color fillColor, SFML.Graphics.Color outlineColor, float outlineThickness)
+        {
+            float radius = Math.Max(0.5f, diameter / 2f);
+            _circlePointShape.Origin = new(radius, radius);
+            _circlePointShape.Position = p;
+            _circlePointShape.Radius = radius;
+            _circlePointShape.FillColor = fillColor;
+            _circlePointShape.OutlineColor = outlineColor;
+            _circlePointShape.OutlineThickness = Math.Max(0f, outlineThickness);
+            target.Draw(_circlePointShape);
+        }
+
+        protected void AddStyledSegment(SFML.System.Vector2f p1, SFML.System.Vector2f p2, SFML.Graphics.Color color, float thickness)
+        {
+            if (thickness <= 1.05f)
+            {
+                _lineVertices.AddVertex(new SFML.Graphics.Vertex(p1, color));
+                _lineVertices.AddVertex(new SFML.Graphics.Vertex(p2, color));
+            }
+            else
+            {
+                AddRectLine(p1, p2, color, thickness);
+            }
+        }
+
+        protected void DrawSlotHighlight(SFML.Graphics.RenderTarget target, ISlot slot, SFML.Graphics.Color? fillColor, SFML.Graphics.Color outlineColor, float outlineThickness)
+        {
+            if (slot.Disabled || slot.A <= 0 || !slot.Bone.Active) return;
+
+            // 优先使用基于纹理透明度的精细轮廓着色器（贴合非透明像素边缘，不遮挡背后图层）
+            var shader = SFMLShader.SlotHighlight;
+            if (shader is not null)
+            {
+                float[]? uvs = null;
+                int[]? tris = null;
+                SFML.Graphics.Texture? tex = null;
+
+                switch (slot.Attachment)
+                {
+                    case IRegionAttachment ra:
+                        ra.ComputeWorldVertices(slot, ref _worldVertices);
+                        tris = ra.Triangles;
+                        uvs = ra.UVs;
+                        tex = ra.RendererObject;
+                        break;
+                    case IMeshAttachment ma:
+                        ma.ComputeWorldVertices(slot, ref _worldVertices);
+                        tris = ma.Triangles;
+                        uvs = ma.UVs;
+                        tex = ma.RendererObject;
+                        break;
+                }
+
+                if (tex is not null && tris is not null && uvs is not null)
+                {
+                    uint texW = tex.Size.X;
+                    uint texH = tex.Size.Y;
+                    _highlightFillVertices.Clear();
+                    SFML.Graphics.Vertex v = new() { Color = SFML.Graphics.Color.White };
+                    for (int i = 0; i < tris.Length; i++)
+                    {
+                        int idx = tris[i] << 1;
+                        v.Position.X = _worldVertices[idx];
+                        v.Position.Y = _worldVertices[idx + 1];
+                        v.TexCoords.X = uvs[idx] * texW;
+                        v.TexCoords.Y = uvs[idx + 1] * texH;
+                        _highlightFillVertices.AddVertex(v);
+                    }
+
+                    var fc = fillColor ?? SFML.Graphics.Color.Transparent;
+                    shader.SetUniform("t", SFML.Graphics.Shader.CurrentTexture);
+                    shader.SetUniform("texSize", new SFML.Graphics.Glsl.Vec2(texW, texH));
+                    shader.SetUniform("outlinePx", Math.Max(0f, outlineThickness));
+                    shader.SetUniform("outlineColor", new SFML.Graphics.Glsl.Vec4(outlineColor.R / 255f, outlineColor.G / 255f, outlineColor.B / 255f, outlineColor.A / 255f));
+                    shader.SetUniform("fillColor", new SFML.Graphics.Glsl.Vec4(fc.R / 255f, fc.G / 255f, fc.B / 255f, fc.A / 255f));
+                    shader.SetUniform("alphaThreshold", 0.08f);
+
+                    var st = new SFML.Graphics.RenderStates(SFMLBlendMode.NormalPma, SFML.Graphics.Transform.Identity, tex, shader);
+                    target.Draw(_highlightFillVertices, st);
+                    return;
+                }
+            }
+
+            // 无纹理或着色器不可用时回退至多边形轮廓绘制
+            _highlightFillVertices.Clear();
+            _lineVertices.Clear();
+            _rectLineVertices.Clear();
+
+            switch (slot.Attachment)
+            {
+                case IRegionAttachment regionAttachment:
+                    regionAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                    if (fillColor is SFML.Graphics.Color fc)
+                    {
+                        var tris = regionAttachment.Triangles;
+                        for (int i = 0; i < tris.Length; i++)
+                        {
+                            int idx = tris[i] << 1;
+                            _highlightFillVertices.AddVertex(new SFML.Graphics.Vertex(new(_worldVertices[idx], _worldVertices[idx + 1]), fc));
+                        }
+                    }
+                    AddStyledSegment(new(_worldVertices[0], _worldVertices[1]), new(_worldVertices[2], _worldVertices[3]), outlineColor, outlineThickness);
+                    AddStyledSegment(new(_worldVertices[2], _worldVertices[3]), new(_worldVertices[4], _worldVertices[5]), outlineColor, outlineThickness);
+                    AddStyledSegment(new(_worldVertices[4], _worldVertices[5]), new(_worldVertices[6], _worldVertices[7]), outlineColor, outlineThickness);
+                    AddStyledSegment(new(_worldVertices[6], _worldVertices[7]), new(_worldVertices[0], _worldVertices[1]), outlineColor, outlineThickness);
+                    break;
+
+                case IMeshAttachment meshAttachment:
+                    int vLen = meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                    if (fillColor is SFML.Graphics.Color mfc)
+                    {
+                        var tris = meshAttachment.Triangles;
+                        for (int i = 0; i < tris.Length; i++)
+                        {
+                            int idx = tris[i] << 1;
+                            _highlightFillVertices.AddVertex(new SFML.Graphics.Vertex(new(_worldVertices[idx], _worldVertices[idx + 1]), mfc));
+                        }
+                    }
+                    int hullLen = meshAttachment.HullLength;
+                    if (hullLen >= 4)
+                    {
+                        for (int i = 0; i < hullLen - 2; i += 2)
+                        {
+                            AddStyledSegment(
+                                new(_worldVertices[i], _worldVertices[i + 1]),
+                                new(_worldVertices[i + 2], _worldVertices[i + 3]),
+                                outlineColor,
+                                outlineThickness);
+                        }
+                        AddStyledSegment(
+                            new(_worldVertices[hullLen - 2], _worldVertices[hullLen - 1]),
+                            new(_worldVertices[0], _worldVertices[1]),
+                            outlineColor,
+                            outlineThickness);
+                    }
+                    else if (vLen >= 4)
+                    {
+                        var tris = meshAttachment.Triangles;
+                        for (int i = 0; i + 2 < tris.Length; i += 3)
+                        {
+                            int idx0 = tris[i] << 1;
+                            int idx1 = tris[i + 1] << 1;
+                            int idx2 = tris[i + 2] << 1;
+                            AddStyledSegment(new(_worldVertices[idx0], _worldVertices[idx0 + 1]), new(_worldVertices[idx1], _worldVertices[idx1 + 1]), outlineColor, outlineThickness);
+                            AddStyledSegment(new(_worldVertices[idx1], _worldVertices[idx1 + 1]), new(_worldVertices[idx2], _worldVertices[idx2 + 1]), outlineColor, outlineThickness);
+                            AddStyledSegment(new(_worldVertices[idx2], _worldVertices[idx2 + 1]), new(_worldVertices[idx0], _worldVertices[idx0 + 1]), outlineColor, outlineThickness);
+                        }
+                    }
+                    break;
+            }
+
+            if (fillColor.HasValue)
+                target.Draw(_highlightFillVertices);
+            target.Draw(_lineVertices);
+            target.Draw(_rectLineVertices);
         }
 
         /// <summary>
@@ -662,45 +964,148 @@ namespace Spine
                 }
             }
 
+            // 先输出 DebugRegions
+            target.Draw(_lineVertices);
+            target.Draw(_rectLineVertices);
+            _lineVertices.Clear();
+            _rectLineVertices.Clear();
+
+            var selectedSlotSet = SelectedSlotNames is { Length: > 0 }
+                ? new HashSet<string>(SelectedSlotNames)
+                : null;
+
+            // 1) Meshes 线条 + 节点圆（渲染在 MeshHulls 之下；被隐藏的插槽不渲染；选中插槽使用独立配色且置顶）
             if (DebugMeshes)
             {
-                vt.Color = MeshLineColor;
-                foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled))
+                var dScale = Math.Max(0.01f, DebugDisplayScale);
+                var meshLineColor = MeshLineColor;
+                var meshLineThickness = MeshLineThickness * dScale;
+                var showNodes = ShowMeshNodes;
+                var nodeDiameter = MeshNodeDiameter * dScale;
+                var nodeFill = MeshNodeFillColor;
+                var nodeOutline = MeshNodeOutlineColor;
+                var nodeOutlineThick = MeshNodeOutlineThickness * dScale;
+
+                // 1a) 未选中可见插槽的网格线
+                if (meshLineThickness > 0f)
                 {
-                    if (slot.Attachment is IMeshAttachment meshAttachment)
+                    foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled))
                     {
-                        meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
-
-                        var triangles = meshAttachment.Triangles;
-                        for (int i = 0; i < triangles.Length - 2; i += 3)
+                        if (selectedSlotSet is not null && selectedSlotSet.Contains(slot.Name)) continue;
+                        if (slot.Attachment is IMeshAttachment meshAttachment)
                         {
-                            var idx0 = triangles[i] << 1;
-                            var idx1 = triangles[i + 1] << 1;
-                            var idx2 = triangles[i + 2] << 1;
+                            meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                            var triangles = meshAttachment.Triangles;
+                            for (int i = 0; i < triangles.Length - 2; i += 3)
+                            {
+                                var idx0 = triangles[i] << 1;
+                                var idx1 = triangles[i + 1] << 1;
+                                var idx2 = triangles[i + 2] << 1;
+                                var p0 = new SFML.System.Vector2f(_worldVertices[idx0], _worldVertices[idx0 + 1]);
+                                var p1 = new SFML.System.Vector2f(_worldVertices[idx1], _worldVertices[idx1 + 1]);
+                                var p2 = new SFML.System.Vector2f(_worldVertices[idx2], _worldVertices[idx2 + 1]);
+                                AddStyledSegment(p0, p1, meshLineColor, meshLineThickness);
+                                AddStyledSegment(p1, p2, meshLineColor, meshLineThickness);
+                                AddStyledSegment(p2, p0, meshLineColor, meshLineThickness);
+                            }
+                        }
+                    }
 
-                            vt.Position.X = _worldVertices[idx0];
-                            vt.Position.Y = _worldVertices[idx0 + 1];
-                            _lineVertices.AddVertex(vt);
+                    target.Draw(_lineVertices);
+                    target.Draw(_rectLineVertices);
+                    _lineVertices.Clear();
+                    _rectLineVertices.Clear();
+                }
 
-                            vt.Position.X = _worldVertices[idx1];
-                            vt.Position.Y = _worldVertices[idx1 + 1];
-                            _lineVertices.AddVertex(vt); _lineVertices.AddVertex(vt);
+                // 1b) 未选中可见插槽的节点圆
+                if (showNodes && nodeDiameter > 0f)
+                {
+                    foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled))
+                    {
+                        if (selectedSlotSet is not null && selectedSlotSet.Contains(slot.Name)) continue;
+                        if (slot.Attachment is IMeshAttachment meshAttachment)
+                        {
+                            int vLen = meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                            for (int i = 0; i + 1 < vLen; i += 2)
+                            {
+                                DrawStyledCircleNode(
+                                    target,
+                                    new(_worldVertices[i], _worldVertices[i + 1]),
+                                    nodeDiameter,
+                                    nodeFill,
+                                    nodeOutline,
+                                    nodeOutlineThick);
+                            }
+                        }
+                    }
+                }
 
-                            vt.Position.X = _worldVertices[idx2];
-                            vt.Position.Y = _worldVertices[idx2 + 1];
-                            _lineVertices.AddVertex(vt); _lineVertices.AddVertex(vt);
+                // 1c) 选中可见插槽的网格线与节点圆（独立配色，渲染在未选中网格之上）
+                if (selectedSlotSet is not null)
+                {
+                    var selLineColor = SelectedMeshLineColor;
+                    var selLineThick = SelectedMeshLineThickness * dScale;
+                    if (selLineThick > 0f)
+                    {
+                        foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled && selectedSlotSet.Contains(s.Name)))
+                        {
+                            if (slot.Attachment is IMeshAttachment meshAttachment)
+                            {
+                                meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                                var triangles = meshAttachment.Triangles;
+                                for (int i = 0; i < triangles.Length - 2; i += 3)
+                                {
+                                    var idx0 = triangles[i] << 1;
+                                    var idx1 = triangles[i + 1] << 1;
+                                    var idx2 = triangles[i + 2] << 1;
+                                    var p0 = new SFML.System.Vector2f(_worldVertices[idx0], _worldVertices[idx0 + 1]);
+                                    var p1 = new SFML.System.Vector2f(_worldVertices[idx1], _worldVertices[idx1 + 1]);
+                                    var p2 = new SFML.System.Vector2f(_worldVertices[idx2], _worldVertices[idx2 + 1]);
+                                    AddStyledSegment(p0, p1, selLineColor, selLineThick);
+                                    AddStyledSegment(p1, p2, selLineColor, selLineThick);
+                                    AddStyledSegment(p2, p0, selLineColor, selLineThick);
+                                }
+                            }
+                        }
 
-                            vt.Position.X = _worldVertices[idx0];
-                            vt.Position.Y = _worldVertices[idx0 + 1];
-                            _lineVertices.AddVertex(vt);
+                        target.Draw(_lineVertices);
+                        target.Draw(_rectLineVertices);
+                        _lineVertices.Clear();
+                        _rectLineVertices.Clear();
+                    }
+
+                    if (showNodes && SelectedMeshNodeDiameter > 0f)
+                    {
+                        var selNodeDiam = SelectedMeshNodeDiameter * dScale;
+                        var selNodeFill = SelectedMeshNodeFillColor;
+                        var selNodeOutline = SelectedMeshNodeOutlineColor;
+                        var selNodeOutlineThick = SelectedMeshNodeOutlineThickness * dScale;
+                        foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled && selectedSlotSet.Contains(s.Name)))
+                        {
+                            if (slot.Attachment is IMeshAttachment meshAttachment)
+                            {
+                                int vLen = meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
+                                for (int i = 0; i + 1 < vLen; i += 2)
+                                {
+                                    DrawStyledCircleNode(
+                                        target,
+                                        new(_worldVertices[i], _worldVertices[i + 1]),
+                                        selNodeDiam,
+                                        selNodeFill,
+                                        selNodeOutline,
+                                        selNodeOutlineThick);
+                                }
+                            }
                         }
                     }
                 }
             }
 
-            if (DebugMeshHulls)
+            // 2) MeshHulls 轮廓线（渲染层级高于 Meshes 线条与节点圆）
+            if (DebugMeshHulls && MeshHullLineThickness > 0f)
             {
-                vt.Color = AttachmentLineColor;
+                var hullColor = MeshHullLineColor;
+                var hullThickness = MeshHullLineThickness * Math.Max(0.01f, DebugDisplayScale);
                 foreach (var slot in _skeleton.IterDrawOrder().Where(s => s.A > 0 && s.Bone.Active && !s.Disabled))
                 {
                     if (slot.Attachment is IMeshAttachment meshAttachment)
@@ -710,23 +1115,26 @@ namespace Spine
                         var hullLength = meshAttachment.HullLength;
                         if (hullLength < 4) continue;
 
-                        vt.Position.X = _worldVertices[0];
-                        vt.Position.Y = _worldVertices[1];
-                        _lineVertices.AddVertex(vt);
-
-                        for (int i = 2; i < hullLength - 1; i += 2)
+                        for (int i = 0; i < hullLength - 2; i += 2)
                         {
-                            vt.Position.X = _worldVertices[i];
-                            vt.Position.Y = _worldVertices[i + 1];
-                            _lineVertices.AddVertex(vt);
-                            _lineVertices.AddVertex(vt);
+                            AddStyledSegment(
+                                new(_worldVertices[i], _worldVertices[i + 1]),
+                                new(_worldVertices[i + 2], _worldVertices[i + 3]),
+                                hullColor,
+                                hullThickness);
                         }
-
-                        vt.Position.X = _worldVertices[0];
-                        vt.Position.Y = _worldVertices[1];
-                        _lineVertices.AddVertex(vt);
+                        AddStyledSegment(
+                            new(_worldVertices[hullLength - 2], _worldVertices[hullLength - 1]),
+                            new(_worldVertices[0], _worldVertices[1]),
+                            hullColor,
+                            hullThickness);
                     }
                 }
+
+                target.Draw(_lineVertices);
+                target.Draw(_rectLineVertices);
+                _lineVertices.Clear();
+                _rectLineVertices.Clear();
             }
 
             if (DebugBoundingBoxes)
@@ -824,6 +1232,26 @@ namespace Spine
                 {
                     DrawCirclePoint(target, new(bone.WorldX, bone.WorldY), BonePointColor, radius);
                 }
+            }
+
+            // 选中插槽高亮（填充 + 描边）
+            var selectedSlots = SelectedSlotNames;
+            if (selectedSlots is { Length: > 0 })
+            {
+                foreach (var name in selectedSlots)
+                {
+                    if (_skeleton.SlotsByName.TryGetValue(name, out var slot))
+                    {
+                        DrawSlotHighlight(target, slot, SelectedSlotFillColor, SelectedSlotOutlineColor, SelectedSlotOutlineThickness);
+                    }
+                }
+            }
+
+            // 鼠标悬停插槽高亮（描边）
+            var hoveredName = HoveredSlotName;
+            if (!string.IsNullOrEmpty(hoveredName) && _skeleton.SlotsByName.TryGetValue(hoveredName, out var hoveredSlot))
+            {
+                DrawSlotHighlight(target, hoveredSlot, null, HoverSlotOutlineColor, HoverSlotOutlineThickness);
             }
         }
 
@@ -1019,6 +1447,7 @@ namespace Spine
                 _triangleVertices.Dispose();
                 _lineVertices.Dispose();
                 _rectLineVertices.Dispose();
+                _highlightFillVertices.Dispose();
                 _circlePointShape.Dispose();
             }
             _disposed = true;

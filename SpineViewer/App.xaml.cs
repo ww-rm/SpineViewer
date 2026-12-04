@@ -217,9 +217,8 @@ namespace SpineViewer
             base.OnStartup(e);
             var uiCulture = CultureInfo.CurrentUICulture.Name.ToLowerInvariant();
             _logger.Info("Current UI Culture: {0}", uiCulture);
-            if (uiCulture.StartsWith("zh")) { } // 默认就是中文, 无需操作
-            else if (uiCulture.StartsWith("ja")) Language = AppLanguage.JA;
-            else Language = AppLanguage.EN;
+            // 默认使用简体中文 (AppLanguage.ZH)
+            Language = AppLanguage.ZH;
         }
 
         private void App_DispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
@@ -417,6 +416,7 @@ namespace SpineViewer
     public enum AppLanguage
     {
         ZH,
+        ZH_TW,
         EN,
         JA
     }

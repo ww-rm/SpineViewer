@@ -62,7 +62,7 @@ namespace SpineViewer.Models
         private bool _debugMeshHulls;
 
         [ObservableProperty]
-        private bool _debugMeshes;
+        private bool _debugMeshes = true;
 
         [ObservableProperty]
         private bool _debugBoundingBoxes;

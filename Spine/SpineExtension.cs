@@ -161,6 +161,55 @@ namespace Spine
         }
 
         /// <summary>
+        /// 快速插槽命中检测（按绘制顺序从上到下返回最顶层命中的插槽名称）
+        /// </summary>
+        public static string? HitTestSlot(this ISkeleton self, float x, float y)
+        {
+            float[] vertices = new float[64];
+            foreach (var slot in self.IterDrawOrder().Reverse())
+            {
+                if (slot.A <= 0 || !slot.Bone.Active || slot.Disabled)
+                    continue;
+
+                int[] triangles;
+                switch (slot.Attachment)
+                {
+                    case IRegionAttachment regionAttachment:
+                        _ = regionAttachment.ComputeWorldVertices(slot, ref vertices);
+                        triangles = regionAttachment.Triangles;
+                        break;
+                    case IMeshAttachment meshAttachment:
+                        _ = meshAttachment.ComputeWorldVertices(slot, ref vertices);
+                        triangles = meshAttachment.Triangles;
+                        break;
+                    default:
+                        continue;
+                }
+
+                for (int i = 0; i + 2 < triangles.Length; i += 3)
+                {
+                    var idx0 = triangles[i] << 1;
+                    var idx1 = triangles[i + 1] << 1;
+                    var idx2 = triangles[i + 2] << 1;
+
+                    float x0 = vertices[idx0] - x, y0 = vertices[idx0 + 1] - y;
+                    float x1 = vertices[idx1] - x, y1 = vertices[idx1 + 1] - y;
+                    float x2 = vertices[idx2] - x, y2 = vertices[idx2 + 1] - y;
+
+                    float c0 = Cross(x0, y0, x1, y1);
+                    float c1 = Cross(x1, y1, x2, y2);
+                    float c2 = Cross(x2, y2, x0, y0);
+
+                    if ((c0 >= 0 && c1 >= 0 && c2 >= 0) || (c0 <= 0 && c1 <= 0 && c2 <= 0))
+                    {
+                        return slot.Name;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
         /// 命中测试, 当插槽全透明或者处于禁用或者骨骼处于未激活则无法命中
         /// </summary>
         public static bool HitTest(this ISlot self, float x, float y)

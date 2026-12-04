@@ -123,6 +123,15 @@ public partial class MainWindow : Window
         _vm.SFMLRendererViewModel.RequestSelectionChanging += SpinesListView_RequestSelectionChanging;
 
         _vm.SFMLRendererViewModel.PropertyChanged += SFMLRendererViewModel_PropertyChanged;
+        _vm.SFMLRendererViewModel.RequestCanvasContextMenu += () =>
+        {
+            _canvasSlotContextMenu.DataContext = _vm.SpineObjectTabViewModel;
+            _canvasSlotContextMenu.PlacementTarget = _renderPanel;
+            _canvasSlotContextMenu.Placement = PlacementMode.MousePoint;
+            _canvasSlotContextMenu.IsOpen = true;
+        };
+        _vm.PropertyChanged += MainViewModel_PropertyChanged;
+        IsVisibleChanged += (_, _) => UpdateOverlayPopups();
     }
 
     /// <summary>
@@ -188,14 +197,14 @@ public partial class MainWindow : Window
 
         // 加载首选项
         _vm.PreferenceViewModel.LoadPreference();
-
-        // 加载资源列表
-        _vm.LocalAssetsViewModel.LoadAssetsRepos();
-        _vm.GitHubAssetsViewModel.LoadAssetsRepos();
+        _vm.RefreshLanguageFlags();
 
         // 还原上一次用户历史状态并开启监听器
         LoadUserState();
         AddUserStateListeners();
+
+        // 初始化悬浮 HUD 位置
+        Dispatcher.BeginInvoke(UpdateOverlayPopups, DispatcherPriority.Loaded);
     }
 
     private void MainWindow_ContentRendered(object? sender, EventArgs e)
@@ -277,17 +286,7 @@ public partial class MainWindow : Window
                 _rootGrid.ColumnDefinitions[2].Width = new(m.RootGridCol2Width, GridUnitType.Star);
             }
 
-            _modelListGrid.RowDefinitions[0].Height = new(m.ModelListRow0Height, GridUnitType.Star);
-            _modelListGrid.RowDefinitions[2].Height = new(m.ModelListRow2Height, GridUnitType.Star);
 
-            _localAssetsGrid.RowDefinitions[0].Height = new(m.LocalAssetsGridRow0Height, GridUnitType.Star);
-            _localAssetsGrid.RowDefinitions[2].Height = new(m.LocalAssetsGridRow2Height, GridUnitType.Star);
-
-            _gitHubAssetsGrid.RowDefinitions[0].Height = new(m.GitHubAssetsGridRow0Height, GridUnitType.Star);
-            _gitHubAssetsGrid.RowDefinitions[2].Height = new(m.GitHubAssetsGridRow2Height, GridUnitType.Star);
-
-            _rightPanelGrid.RowDefinitions[0].Height = new(m.RightPanelGridRow0Height, GridUnitType.Star);
-            _rightPanelGrid.RowDefinitions[2].Height = new(m.RightPanelGridRow2Height, GridUnitType.Star);
 
             _vm.SFMLRendererViewModel.SetResolution(m.ResolutionX, m.ResolutionY);
             _vm.SFMLRendererViewModel.Speed = m.Speed;
@@ -312,17 +311,7 @@ public partial class MainWindow : Window
             RootGridCol0Width = _rootGrid.ColumnDefinitions[0].Width.Value,
             RootGridCol2Width = _rootGrid.ColumnDefinitions[2].Width.Value,
 
-            ModelListRow0Height = _modelListGrid.RowDefinitions[0].Height.Value,
-            ModelListRow2Height = _modelListGrid.RowDefinitions[2].Height.Value,
 
-            LocalAssetsGridRow0Height = _localAssetsGrid.RowDefinitions[0].Height.Value,
-            LocalAssetsGridRow2Height = _localAssetsGrid.RowDefinitions[2].Height.Value,
-
-            GitHubAssetsGridRow0Height = _gitHubAssetsGrid.RowDefinitions[0].Height.Value,
-            GitHubAssetsGridRow2Height = _gitHubAssetsGrid.RowDefinitions[2].Height.Value,
-
-            RightPanelGridRow0Height = _rightPanelGrid.RowDefinitions[0].Height.Value,
-            RightPanelGridRow2Height = _rightPanelGrid.RowDefinitions[2].Height.Value,
 
             ResolutionX = _vm.SFMLRendererViewModel.ResolutionX,
             ResolutionY = _vm.SFMLRendererViewModel.ResolutionY,
@@ -374,14 +363,7 @@ public partial class MainWindow : Window
         _userStateWatchers.Add(PropertyWatcher.Watch(_rootGrid.ColumnDefinitions[0], ColumnDefinition.WidthProperty, DelayedSaveUserState));
         _userStateWatchers.Add(PropertyWatcher.Watch(_rootGrid.ColumnDefinitions[2], ColumnDefinition.WidthProperty, DelayedSaveUserState));
 
-        _userStateWatchers.Add(PropertyWatcher.Watch(_modelListGrid.RowDefinitions[0], RowDefinition.HeightProperty, DelayedSaveUserState));
-        _userStateWatchers.Add(PropertyWatcher.Watch(_modelListGrid.RowDefinitions[2], RowDefinition.HeightProperty, DelayedSaveUserState));
 
-        _userStateWatchers.Add(PropertyWatcher.Watch(_localAssetsGrid.RowDefinitions[0], RowDefinition.HeightProperty, DelayedSaveUserState));
-        _userStateWatchers.Add(PropertyWatcher.Watch(_localAssetsGrid.RowDefinitions[2], RowDefinition.HeightProperty, DelayedSaveUserState));
-
-        _userStateWatchers.Add(PropertyWatcher.Watch(_rightPanelGrid.RowDefinitions[0], RowDefinition.HeightProperty, DelayedSaveUserState));
-        _userStateWatchers.Add(PropertyWatcher.Watch(_rightPanelGrid.RowDefinitions[2], RowDefinition.HeightProperty, DelayedSaveUserState));
 
         _vm.SFMLRendererViewModel.PropertyChanged += SFMLRendererUserStateChanged;
     }
@@ -701,11 +683,9 @@ public partial class MainWindow : Window
         _renderPanelButtonsContainer.Child = null;
         _renderPanelButtonsPopupContainer.Child = _renderPanelButtonsPanel;
 
-        _loggerBoxContainer.Child = null;
-        _loggerBoxPopupContainer.Child = _loggerBoxPanel;
-
         // 还原已选择的对象
         foreach (var sp in selectedSpines) _spinesListView.SelectedItems.Add(sp);
+        Dispatcher.BeginInvoke(UpdateOverlayPopups, DispatcherPriority.Loaded);
     }
 
     private void SwitchToNormalLayout()
@@ -716,9 +696,6 @@ public partial class MainWindow : Window
         var selectedSpines = _spinesListView.SelectedItems.Cast<object>().ToArray();
 
         HandyControl.Controls.IconElement.SetGeometry(_fullScreenButton, AppResource.Geo_ArrowsMaximize);
-
-        _loggerBoxPopupContainer.Child = null;
-        _loggerBoxContainer.Child = _loggerBoxPanel;
 
         _renderPanelButtonsPopupContainer.Child = null;
         _renderPanelButtonsContainer.Child = _renderPanelButtonsPanel;
@@ -745,6 +722,7 @@ public partial class MainWindow : Window
 
         // 还原已选择的对象
         foreach (var sp in selectedSpines) _spinesListView.SelectedItems.Add(sp);
+        Dispatcher.BeginInvoke(UpdateOverlayPopups, DispatcherPriority.Loaded);
     }
 
     private void ButtonFullScreen_Click(object sender, RoutedEventArgs e)
@@ -777,6 +755,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_LocationChanged(object sender, EventArgs e)
     {
+        UpdateOverlayPopups();
         if (_fullScreenLayout.Visibility != Visibility.Visible) return;
 
         var source = PresentationSource.FromVisual(this);
@@ -802,6 +781,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        UpdateOverlayPopups();
         if (_fullScreenLayout.Visibility != Visibility.Visible) return;
 
         var source = PresentationSource.FromVisual(this);
@@ -910,16 +890,7 @@ public partial class MainWindow : Window
 
     private void BottomEdgePopup_MouseEnter(object sender, MouseEventArgs e)
     {
-        var pos = e.GetPosition(_fullScreenLayout);
-        var width = _fullScreenLayout.ActualWidth;
-        if (pos.X < width * 0.8)
-        {
-            _renderPanelButtonsPopupContainer.IsOpen = true;
-        }
-        else
-        {
-            _loggerBoxPopupContainer.IsOpen = true;
-        }
+        _renderPanelButtonsPopupContainer.IsOpen = true;
     }
 
     private void PopupContainer_MouseLeave(object sender, MouseEventArgs e)
@@ -929,6 +900,377 @@ public partial class MainWindow : Window
 
     #endregion
 
+
+    #region 悬浮 HUD Popup 定位与生命周期管理
+
+    private void MainViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        switch (e.PropertyName)
+        {
+            case nameof(MainWindowViewModel.IsFpsOverlayVisible):
+            case nameof(MainWindowViewModel.IsMemoryOverlayVisible):
+            case nameof(MainWindowViewModel.IsPerfOverlayVisible):
+            case nameof(MainWindowViewModel.IsHudOverlayVisible):
+            case nameof(MainWindowViewModel.IsLogOverlayVisible):
+                UpdateOverlayPopups();
+                break;
+        }
+    }
+
+    private void MainWindow_StateChanged(object? sender, EventArgs e) => UpdateOverlayPopups();
+    private void MainWindow_Activated(object? sender, EventArgs e) => UpdateOverlayPopups();
+    private void MainWindow_Deactivated(object? sender, EventArgs e) => UpdateOverlayPopups();
+    private void RenderPanelContainer_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateOverlayPopups();
+    private void HudBorder_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateOverlayPopups();
+
+    private void UpdateOverlayPopups()
+    {
+        if (_vm is null) return;
+
+        bool canShow = IsVisible && WindowState != WindowState.Minimized && IsActive;
+        if (!canShow)
+        {
+            _perfHudPopup.IsOpen = false;
+            _canvasInfoHudPopup.IsOpen = false;
+            _logOverlayPopup.IsOpen = false;
+            return;
+        }
+
+        var container = _fullScreenLayout.Visibility == Visibility.Visible
+            ? (FrameworkElement)_renderPanelContainerFull
+            : _renderPanelContainer;
+
+        if (container.ActualWidth <= 0 || container.ActualHeight <= 0)
+            return;
+
+        var source = PresentationSource.FromVisual(container);
+        if (source?.CompositionTarget is null)
+            return;
+
+        var toDip = source.CompositionTarget.TransformFromDevice;
+        var leftTop = toDip.Transform(container.PointToScreen(new Point(0, 0)));
+        var rightBottom = toDip.Transform(container.PointToScreen(new Point(container.ActualWidth, container.ActualHeight)));
+
+        const double margin = 12;
+
+        // 1. 左上角性能 HUD (FPS / 内存)
+        _perfHudPopup.HorizontalOffset = leftTop.X + margin;
+        _perfHudPopup.VerticalOffset = leftTop.Y + margin;
+        _perfHudPopup.IsOpen = _vm.IsPerfOverlayVisible;
+
+        // 2. 右上角模型与缩放信息 HUD
+        double hudWidth = _canvasInfoHudBorder.ActualWidth > 0 ? _canvasInfoHudBorder.ActualWidth : 230;
+        _canvasInfoHudPopup.HorizontalOffset = Math.Max(leftTop.X + margin, rightBottom.X - hudWidth - margin);
+        _canvasInfoHudPopup.VerticalOffset = leftTop.Y + margin;
+        _canvasInfoHudPopup.IsOpen = _vm.IsHudOverlayVisible;
+
+        // 3. 右下角悬浮日志面板
+        _logOverlayPopup.HorizontalOffset = Math.Max(leftTop.X + margin, rightBottom.X - _logOverlayPopup.Width - margin);
+        _logOverlayPopup.VerticalOffset = Math.Max(leftTop.Y + margin, rightBottom.Y - _logOverlayPopup.Height - margin);
+        _logOverlayPopup.IsOpen = _vm.IsLogOverlayVisible;
+    }
+
+    #endregion
+
+    #region 配色选择器与 Slot TreeView 交互（重命名、分组拖拽、悬停同步）
+
+    private string? _activeVisualColorProperty;
+    private Color? _originalVisualColor;
+    private bool _visualColorConfirmed;
+    private object? _slotDragSourceData;
+    private SlotViewModel? _pendingReselectSlot;
+    private bool _didSlotDrag;
+    private Point _slotDragStartPoint;
+
+    private void VisualColorButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string propName) return;
+        _activeVisualColorProperty = propName;
+        _visualColorConfirmed = false;
+        var prop = typeof(VisualSettingsViewModel).GetProperty(propName);
+        if (prop?.GetValue(_vm.VisualSettingsViewModel) is Color currentColor)
+        {
+            _originalVisualColor = currentColor;
+            _visualColorPicker.SelectedBrush = new SolidColorBrush(currentColor);
+        }
+        _visualColorPopup.PlacementTarget = btn;
+        _visualColorPopup.IsOpen = true;
+    }
+
+    private void VisualColorPicker_SelectedColorChanged(object sender, HandyControl.Data.FunctionEventArgs<Color> e)
+    {
+        if (!_visualColorPopup.IsOpen || string.IsNullOrEmpty(_activeVisualColorProperty)) return;
+        // 拖动配色板时实时预览，但不写入磁盘
+        _vm.VisualSettingsViewModel.SetPreviewColor(_activeVisualColorProperty, e.Info);
+    }
+
+    private void VisualColorPicker_Confirmed(object sender, HandyControl.Data.FunctionEventArgs<Color> e)
+    {
+        _visualColorConfirmed = true;
+        _visualColorPopup.IsOpen = false;
+        if (string.IsNullOrEmpty(_activeVisualColorProperty)) return;
+        var prop = typeof(VisualSettingsViewModel).GetProperty(_activeVisualColorProperty);
+        prop?.SetValue(_vm.VisualSettingsViewModel, e.Info);
+        _vm.VisualSettingsViewModel.Save();
+    }
+
+    private void VisualColorPicker_Canceled(object sender, EventArgs e)
+    {
+        _visualColorConfirmed = false;
+        _visualColorPopup.IsOpen = false;
+    }
+
+    private void VisualColorPopup_Closed(object? sender, EventArgs e)
+    {
+        // 如果未点击确认/应用，则恢复原始颜色，不保存
+        if (!_visualColorConfirmed && !string.IsNullOrEmpty(_activeVisualColorProperty) && _originalVisualColor is Color orig)
+        {
+            _vm.VisualSettingsViewModel.SetPreviewColor(_activeVisualColorProperty, orig);
+        }
+        _activeVisualColorProperty = null;
+        _originalVisualColor = null;
+    }
+
+    private void SlotsTreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        // 多选由 SlotItem_MouseLeftButtonDown 精确接管，此处仅处理清空场景
+        if (e.NewValue is null)
+            _vm.SpineObjectTabViewModel.ClearSlotSelection();
+    }
+
+    private void SlotItem_MouseEnter(object sender, MouseEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: SlotViewModel slotVm })
+            _vm.SpineObjectTabViewModel.SetHoveredSlot(slotVm.SlotName);
+    }
+
+    private void SlotItem_MouseLeave(object sender, MouseEventArgs e)
+    {
+        _vm.SpineObjectTabViewModel.SetHoveredSlot(null);
+    }
+
+    private void SlotsTreeView_MouseLeave(object sender, MouseEventArgs e)
+    {
+        _vm.SpineObjectTabViewModel.SetHoveredSlot(null);
+    }
+
+    private void SlotItem_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: SlotViewModel slotVm }) return;
+        if (e.OriginalSource is DependencyObject dep &&
+            (dep.GetParent<ToggleButton>(true) is not null || dep.GetParent<TextBox>(true) is not null))
+            return;
+
+        if (e.ClickCount == 2)
+        {
+            _pendingReselectSlot = null;
+            slotVm.BeginEdit();
+            e.Handled = true;
+            return;
+        }
+
+        bool isCtrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
+        bool isShift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+
+        if (!isCtrl && !isShift && slotVm.IsMultiSelected)
+        {
+            // 已选中项按下时不立即清除多选，等待松开且移动 < 10px 才重新单选，方便直接按住批量拖动
+            _pendingReselectSlot = slotVm;
+            return;
+        }
+
+        _pendingReselectSlot = null;
+        _vm.SpineObjectTabViewModel.SelectSlot(slotVm, isCtrl, isShift);
+    }
+
+    private void SlotGroupItem_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2 && sender is FrameworkElement { DataContext: SlotGroupViewModel groupVm })
+        {
+            groupVm.BeginEdit();
+            e.Handled = true;
+        }
+    }
+
+    private void SlotMenuItem_CreateGroup_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { DataContext: SlotViewModel slotVm })
+        {
+            if (!slotVm.IsMultiSelected)
+                _vm.SpineObjectTabViewModel.SelectSlot(slotVm, false, false);
+            _vm.SpineObjectTabViewModel.CreateSlotGroupWithSelection([slotVm]);
+        }
+        else
+        {
+            _vm.SpineObjectTabViewModel.CreateSlotGroupWithSelection();
+        }
+    }
+
+    private void SlotMenuItem_Rename_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { DataContext: SlotViewModel slotVm })
+            slotVm.BeginEdit();
+    }
+
+    private void SlotGroupMenuItem_Rename_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { DataContext: SlotGroupViewModel groupVm })
+            groupVm.BeginEdit();
+    }
+
+    private void SlotGroupMenuItem_Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { DataContext: SlotGroupViewModel groupVm })
+            _vm.SpineObjectTabViewModel.DeleteSlotGroup(groupVm);
+    }
+
+    private void SlotInlineEditTextBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (sender is not TextBox tb) return;
+        if (e.Key == Key.Enter)
+        {
+            if (tb.DataContext is SlotViewModel slotVm) slotVm.CommitEdit();
+            else if (tb.DataContext is SlotGroupViewModel groupVm) groupVm.CommitEdit();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            if (tb.DataContext is SlotViewModel slotVm) slotVm.CancelEdit();
+            else if (tb.DataContext is SlotGroupViewModel groupVm) groupVm.CancelEdit();
+            e.Handled = true;
+        }
+    }
+
+    private void SlotInlineEditTextBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is not TextBox tb) return;
+        if (tb.DataContext is SlotViewModel slotVm) slotVm.CommitEdit();
+        else if (tb.DataContext is SlotGroupViewModel groupVm) groupVm.CommitEdit();
+    }
+
+    private void SlotInlineEditTextBox_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (sender is TextBox tb && tb.IsVisible)
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                tb.Focus();
+                tb.SelectAll();
+            }, DispatcherPriority.Input);
+        }
+    }
+
+    private void SlotsTreeView_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _didSlotDrag = false;
+        _pendingReselectSlot = null;
+        if (e.OriginalSource is DependencyObject dep)
+        {
+            // 点击 ToggleButton 或正在编辑的 TextBox 时不触发拖拽
+            if (dep.GetParent<ToggleButton>(true) is not null || dep.GetParent<TextBox>(true) is not null)
+            {
+                _slotDragSourceData = null;
+                return;
+            }
+            var tvi = dep.GetParent<TreeViewItem>(true);
+            _slotDragSourceData = tvi?.DataContext;
+            _slotDragStartPoint = e.GetPosition(null);
+        }
+    }
+
+    private void SlotsTreeView_MouseMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed || _slotDragSourceData is null) return;
+
+        var diff = _slotDragStartPoint - e.GetPosition(null);
+        double dist = Math.Sqrt(diff.X * diff.X + diff.Y * diff.Y);
+        if (dist < 10.0)
+            return;
+
+        _didSlotDrag = true;
+        _pendingReselectSlot = null;
+        var data = _slotDragSourceData;
+        _slotDragSourceData = null;
+        DragDrop.DoDragDrop(_slotsTreeView, data, DragDropEffects.Move);
+    }
+
+    private void SlotsTreeView_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (_pendingReselectSlot is not null && !_didSlotDrag)
+        {
+            bool isCtrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
+            bool isShift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+            var diff = _slotDragStartPoint - e.GetPosition(null);
+            double dist = Math.Sqrt(diff.X * diff.X + diff.Y * diff.Y);
+            if (!isCtrl && !isShift && dist < 10.0)
+            {
+                _vm.SpineObjectTabViewModel.SelectSlot(_pendingReselectSlot, false, false);
+            }
+        }
+        _pendingReselectSlot = null;
+        _slotDragSourceData = null;
+        _didSlotDrag = false;
+    }
+
+    private void SlotsTreeView_DragOver(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(typeof(SlotViewModel)) ||
+            e.Data.GetDataPresent(typeof(SlotGroupViewModel)))
+        {
+            e.Effects = DragDropEffects.Move;
+        }
+        else
+        {
+            e.Effects = DragDropEffects.None;
+        }
+        e.Handled = true;
+    }
+
+    private void SlotsTreeView_Drop(object sender, DragEventArgs e)
+    {
+        var hit = _slotsTreeView.InputHitTest(e.GetPosition(_slotsTreeView)) as DependencyObject;
+        var targetTvi = hit?.GetParent<TreeViewItem>(true);
+        var targetData = targetTvi?.DataContext;
+
+        if (e.Data.GetDataPresent(typeof(SlotViewModel)))
+        {
+            var srcSlot = (SlotViewModel)e.Data.GetData(typeof(SlotViewModel))!;
+            var toMove = srcSlot.IsMultiSelected
+                ? _vm.SpineObjectTabViewModel.GetSelectedSlots()
+                : [srcSlot];
+            if (toMove.Count == 0) toMove.Add(srcSlot);
+
+            if (targetData is SlotGroupViewModel targetGroup)
+            {
+                _vm.SpineObjectTabViewModel.MoveSlotsToGroup(toMove, targetGroup);
+            }
+            else if (targetData is SlotViewModel targetSlot)
+            {
+                _vm.SpineObjectTabViewModel.MoveSlotsToGroup(toMove, targetSlot.ParentGroup);
+            }
+            else
+            {
+                // 拖放到空白处 -> 批量移出分组回到顶层
+                _vm.SpineObjectTabViewModel.MoveSlotsToGroup(toMove, null);
+            }
+            e.Handled = true;
+        }
+        else if (e.Data.GetDataPresent(typeof(SlotGroupViewModel)))
+        {
+            var srcGroup = (SlotGroupViewModel)e.Data.GetData(typeof(SlotGroupViewModel))!;
+            if (targetData is SlotGroupViewModel dstGroup)
+            {
+                _vm.SpineObjectTabViewModel.MoveGroup(srcGroup, dstGroup);
+            }
+            else if (targetData is SlotViewModel targetSlot && targetSlot.ParentGroup is not null)
+            {
+                _vm.SpineObjectTabViewModel.MoveGroup(srcGroup, targetSlot.ParentGroup);
+            }
+            e.Handled = true;
+        }
+    }
+
+    #endregion
 
     private async void DebugMenuItem_Click(object sender, RoutedEventArgs e)
     {

@@ -100,13 +100,23 @@ namespace SpineViewer.ViewModels.Main
         private void ListViewSelectionChanged_Execute(IList? args)
         {
             if (args is null) return;
+            SpineObjectModel? fallback = null;
             lock (_spineObjectModels.Lock)
             {
-                // XXX: 此处顺序是按用户的选择顺序, 而不是列表顺序, 但是对后续操作没有区别
                 var selectedItems = args.Cast<SpineObjectModel>().ToArray();
+                if (selectedItems.Length == 0 && _spineObjectModels.Count > 0)
+                {
+                    fallback = _spineObjectModels.FirstOrDefault(m => m.IsShown) ?? _spineObjectModels[0];
+                    selectedItems = [fallback];
+                }
                 foreach (var it in _spineObjectModels.Except(selectedItems)) it.IsSelected = false;
                 foreach (var it in selectedItems) it.IsSelected = true;
                 _vmMain.SpineObjectTabViewModel.SelectedObjects = selectedItems;
+            }
+            if (fallback is not null)
+            {
+                Application.Current.Dispatcher.BeginInvoke(() =>
+                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, fallback)));
             }
         }
 
@@ -180,6 +190,7 @@ namespace SpineViewer.ViewModels.Main
             reporter.Total = totalCount;
             reporter.Done = 0;
             reporter.ProgressText = $"[0/{totalCount}]";
+            SpineObjectModel? firstLoaded = null;
             for (int i = 0; i < totalCount; i++)
             {
                 if (ct.IsCancellationRequested) break;
@@ -187,16 +198,31 @@ namespace SpineViewer.ViewModels.Main
                 var skelPath = paths[i];
                 reporter.ProgressText = $"[{i}/{totalCount}] {skelPath}";
 
-                if (InsertSpineObject(skelPath))
+                bool isFirst = firstLoaded is null;
+                if (InsertSpineObject(skelPath, "", isFirst, false, out var inserted))
+                {
+                    if (isFirst) firstLoaded = inserted;
                     success++;
+                }
                 else
+                {
                     error++;
+                }
 
                 reporter.Done = i + 1;
                 reporter.ProgressText = $"[{i + 1}/{totalCount}] {skelPath}";
                 _vmMain.ProgressValue = (i + 1f) / totalCount;
             }
             _vmMain.ProgressState = TaskbarItemProgressState.None;
+
+            if (firstLoaded is not null)
+            {
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
+                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, firstLoaded));
+                });
+            }
 
             if (error > 0)
                 _logger.Warn("Batch load {0} successfully, {1} failed", success, error);
@@ -210,11 +236,17 @@ namespace SpineViewer.ViewModels.Main
         /// 安全地在列表头添加一个模型, 发生错误会输出日志
         /// </summary>
         /// <returns>是否添加成功</returns>
-        private bool InsertSpineObject(string skelPath, string? atlasPath = "")
+        private bool InsertSpineObject(string skelPath, string? atlasPath = "", bool isShown = true, bool selectAfterInsert = true)
+            => InsertSpineObject(skelPath, atlasPath, isShown, selectAfterInsert, out _);
+
+        private bool InsertSpineObject(string skelPath, string? atlasPath, bool isShown, bool selectAfterInsert, out SpineObjectModel? insertedModel)
         {
+            insertedModel = null;
             try
             {
                 var sp = new SpineObjectModel(skelPath, atlasPath);
+                sp.IsShown = isShown;
+                insertedModel = sp;
                 lock (_spineObjectModels.Lock)
                 {
                     _spineObjectModels.Insert(0, sp);
@@ -245,18 +277,21 @@ namespace SpineViewer.ViewModels.Main
                     }
                 }
 
-                if (Application.Current.Dispatcher.CheckAccess())
+                if (selectAfterInsert)
                 {
-                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
-                    RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, sp));
-                }
-                else
-                {
-                    Application.Current.Dispatcher.Invoke(() =>
+                    if (Application.Current.Dispatcher.CheckAccess())
                     {
                         RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
                         RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, sp));
-                    });
+                    }
+                    else
+                    {
+                        Application.Current.Dispatcher.Invoke(() =>
+                        {
+                            RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Reset));
+                            RequestSelectionChanging?.Invoke(this, new(NotifyCollectionChangedAction.Add, sp));
+                        });
+                    }
                 }
                 return true;
             }

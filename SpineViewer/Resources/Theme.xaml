@@ -86,20 +86,26 @@
         <Setter Property="StrokeThickness" Value="20"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=TabItem}, Path=IsSelected}" Value="True">
-                <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
+                <Setter Property="Stroke" Value="White"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
 
     <Style x:Key="MyTabItemHeaderContainerStyle" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}"/>
-        <Setter Property="Margin" Value="-8 -3 -8 -3"/>
-        <Setter Property="Padding" Value="10 5"/>
+        <Setter Property="Background" Value="#E7E9F2"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <Setter Property="Margin" Value="-8 -2 -8 -2"/>
+        <Setter Property="Padding" Value="8 6"/>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}"/>
+                <Setter Property="Background" Value="#DCE0EE"/>
             </Trigger>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=TabItem}, Path=IsSelected}" Value="True">
+                <Setter Property="Background" Value="#1B1E2B"/>
+                <Setter Property="BorderBrush" Value="#7C5CFF"/>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

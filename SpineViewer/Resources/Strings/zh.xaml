@@ -5,6 +5,42 @@
     <s:String x:Key="Str_File">文件</s:String>
     <s:String x:Key="Str_Tool">工具</s:String>
     <s:String x:Key="Str_Download">下载</s:String>
+    <s:String x:Key="Str_Info">信息</s:String>
+    <s:String x:Key="Str_LogWindow">加载日志信息</s:String>
+    <s:String x:Key="Str_ShowFps">悬浮显示 FPS</s:String>
+    <s:String x:Key="Str_ShowMemory">悬浮显示内存消耗</s:String>
+    <s:String x:Key="Str_ShowHudOverlay">悬浮显示画布与缩放信息</s:String>
+    <s:String x:Key="Str_Playback">播放</s:String>
+    <s:String x:Key="Str_ResetSpeed">重置速度 (1.00x)</s:String>
+    <s:String x:Key="Str_Mirror">镜像</s:String>
+    <s:String x:Key="Str_VisualSettings">配色设置</s:String>
+    <s:String x:Key="Str_MeshLineSettings">网格线条 (Meshes)</s:String>
+    <s:String x:Key="Str_MeshNodeSettings">网格节点圆 (Nodes)</s:String>
+    <s:String x:Key="Str_MeshHullSettings">网格轮廓 (MeshHulls - 顶层)</s:String>
+    <s:String x:Key="Str_SlotHighlightSettings">图层悬停与选中高亮</s:String>
+    <s:String x:Key="Str_Color">颜色</s:String>
+    <s:String x:Key="Str_Opacity">透明度</s:String>
+    <s:String x:Key="Str_Thickness">粗度</s:String>
+    <s:String x:Key="Str_ShowNodes">显示节点圆</s:String>
+    <s:String x:Key="Str_NodeDiameter">圆直径</s:String>
+    <s:String x:Key="Str_OutlineThickness">描边粗度</s:String>
+    <s:String x:Key="Str_OutlineColor">描边颜色</s:String>
+    <s:String x:Key="Str_FillColor">填充颜色</s:String>
+    <s:String x:Key="Str_HoverOutlineColor">悬停描边颜色</s:String>
+    <s:String x:Key="Str_HoverOutlineThickness">悬停描边粗度</s:String>
+    <s:String x:Key="Str_SelectedFillColor">选中填充颜色</s:String>
+    <s:String x:Key="Str_SelectedOutlineColor">选中描边颜色</s:String>
+    <s:String x:Key="Str_SelectedOutlineThickness">选中描边粗度</s:String>
+    <s:String x:Key="Str_ResetDefaults">恢复默认配色</s:String>
+    <s:String x:Key="Str_NewGroup">新建分组</s:String>
+    <s:String x:Key="Str_DeleteGroup">删除分组</s:String>
+    <s:String x:Key="Str_Rename">重命名</s:String>
+    <s:String x:Key="Str_Hide">隐藏</s:String>
+    <s:String x:Key="Str_HideAllSlots">全部隐藏</s:String>
+    <s:String x:Key="Str_ShowAllSlots">全部显示</s:String>
+    <s:String x:Key="Str_HiddenSlotsCount">已隐藏 {0} / {1}</s:String>
+    <s:String x:Key="Str_SelectedMeshSettings">选中图层网格线条 (Selected Mesh)</s:String>
+    <s:String x:Key="Str_SelectedMeshNodeSettings">选中图层网格节点 (Selected Nodes)</s:String>
     <s:String x:Key="Str_Help">帮助</s:String>
     <s:String x:Key="Str_Wiki">使用文档</s:String>
     <s:String x:Key="Str_DownloadFFmpeg">前往下载 FFmpeg</s:String>
@@ -109,6 +145,9 @@
     <s:String x:Key="Str_TrackAlphaTooltip">取值范围 0-1，与图像混合类似，可以控制高索引轨道在低索引轨道中的动画混合比例</s:String>
 
     <s:String x:Key="Str_Debug">调试</s:String>
+    <s:String x:Key="Str_NearestShort">像素采样</s:String>
+    <s:String x:Key="Str_AbsSizeShort">绝对大小</s:String>
+    <s:String x:Key="Str_AbsoluteDebugSize">绝对大小 (不随缩放)</s:String>
     <s:String x:Key="Str_DebugTexture">Texture</s:String>
     <s:String x:Key="Str_DebugBounds">Bounds</s:String>
     <s:String x:Key="Str_DebugBones">Bones</s:String>
@@ -141,6 +180,7 @@
     <s:String x:Key="Str_LogHitSlots">输出命中检测结果的插槽名称</s:String>
     <s:String x:Key="Str_LogHitSlotsTooltip">启用后将会在日志框内输出每一次点击操作命中的模型和插槽情况</s:String>
     <s:String x:Key="Str_ShowAxis">显示坐标轴</s:String>
+    <s:String x:Key="Str_ShowCheckerboard">棋盘格背景</s:String>
     <s:String x:Key="Str_BackgroundColor">背景颜色</s:String>
     <s:String x:Key="Str_BackgroundImagePath">背景图片路径</s:String>
     <s:String x:Key="Str_BackgroundImageMode">背景图片模式</s:String>
@@ -193,6 +233,9 @@
     <s:String x:Key="Str_ResetViewTooltip">重置视区位置与缩放; Ctrl+0</s:String>
     
     <!-- 日志框 -->
+    <s:String x:Key="Str_AnimationMix">动画混合</s:String>
+    <s:String x:Key="Str_MixPlay">混合播放</s:String>
+    <s:String x:Key="Str_Clear">清除</s:String>
     <s:String x:Key="Str_ClearLog">清除日志</s:String>
 
     <!-- 日志框下方附加信息 -->

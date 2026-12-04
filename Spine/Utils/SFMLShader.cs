@@ -50,9 +50,57 @@ namespace Spine.Utils
         public static Shader? VertexAlphaPma { get; }
 
         /// <summary>
+        /// 基于纹理透明度轮廓的精细描边与填充着色器（与 SpineLove EX 一致，不遮挡透明区域后的图层）
+        /// </summary>
+        private const string FRAGMENT_SlotHighlight =
+            "uniform sampler2D t;" +
+            "uniform vec2 texSize;" +
+            "uniform float outlinePx;" +
+            "uniform vec4 outlineColor;" +
+            "uniform vec4 fillColor;" +
+            "uniform float alphaThreshold;" +
+            "void main() {" +
+            "  vec2 uv = gl_TexCoord[0].xy;" +
+            "  float a = texture2D(t, uv).a;" +
+            "  if (outlinePx > 0.0 && texSize.x > 0.0 && texSize.y > 0.0) {" +
+            "    vec2 stepUv = vec2(outlinePx / texSize.x, outlinePx / texSize.y);" +
+            "    float minN = 1.0;" +
+            "    float maxN = 0.0;" +
+            "    vec2 offs[8];" +
+            "    offs[0] = vec2(-1.0,  0.0);" +
+            "    offs[1] = vec2( 1.0,  0.0);" +
+            "    offs[2] = vec2( 0.0, -1.0);" +
+            "    offs[3] = vec2( 0.0,  1.0);" +
+            "    offs[4] = vec2(-0.707, -0.707);" +
+            "    offs[5] = vec2( 0.707, -0.707);" +
+            "    offs[6] = vec2(-0.707,  0.707);" +
+            "    offs[7] = vec2( 0.707,  0.707);" +
+            "    for (int i = 0; i < 8; i++) {" +
+            "      float na = texture2D(t, uv + offs[i] * stepUv).a;" +
+            "      minN = min(minN, na);" +
+            "      maxN = max(maxN, na);" +
+            "    }" +
+            "    if ((a >= alphaThreshold && minN < alphaThreshold) || (a < alphaThreshold && maxN >= alphaThreshold)) {" +
+            "      gl_FragColor = vec4(outlineColor.rgb * outlineColor.a, outlineColor.a);" +
+            "      return;" +
+            "    }" +
+            "  }" +
+            "  if (a >= alphaThreshold && fillColor.a > 0.0) {" +
+            "    gl_FragColor = vec4(fillColor.rgb * fillColor.a, fillColor.a);" +
+            "    return;" +
+            "  }" +
+            "  discard;" +
+            "}";
+
+        /// <summary>
         /// 反预乘着色器, 用于得到正确透明度的非预乘画面
         /// </summary>
         public static Shader? InversePma { get; }
+
+        /// <summary>
+        /// 基于纹理透明度轮廓的精细描边与填充着色器
+        /// </summary>
+        public static Shader? SlotHighlight { get; }
 
         /// <summary>
         /// 加载 Shader, 可能会存在异常导致着色器加载失败, 会在日志中输出信息
@@ -64,6 +112,7 @@ namespace Spine.Utils
                 VertexAlpha = Shader.FromString(null, null, FRAGMENT_VertexAlpha);
                 VertexAlphaPma = Shader.FromString(null, null, FRAGMENT_VertexAlphaPma);
                 InversePma = Shader.FromString(null, null, FRAGMENT_InvPma);
+                SlotHighlight = Shader.FromString(null, null, FRAGMENT_SlotHighlight);
             }
             catch (Exception ex)
             {
