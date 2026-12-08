@@ -26,6 +26,18 @@ namespace Spine
         }.ToFrozenDictionary();
 
         /// <summary>
+        /// 根据常用 skel 和 atlas 文件后缀返回 skel 文件路径对应的 atlas 文件路径
+        /// </summary>
+        /// <exception cref="InvalidOperationException">未匹配到任何 skel 后缀时</exception>
+        public static string GetPossibleAtlasPath(string skelPath)
+        {
+            var (skelSuffix, atlasSuffix) = PossibleSuffixMapping.First(kv => skelPath.EndsWith(kv.Key, StringComparison.OrdinalIgnoreCase));
+            var basePath = skelPath.Substring(0, skelPath.Length - skelSuffix.Length);
+            var atlasPath = basePath + atlasSuffix;
+            return atlasPath;
+        }
+
+        /// <summary>
         /// 日志器
         /// </summary>
         private static readonly Logger _logger = LogManager.GetCurrentClassLogger();
@@ -63,9 +75,7 @@ namespace Spine
                 {
                     try
                     {
-                        var (skelSuffix, atlasSuffix) = PossibleSuffixMapping.First(kv => skelPath.EndsWith(kv.Key, StringComparison.OrdinalIgnoreCase));
-                        var basePath = skelPath.Substring(0, skelPath.Length - skelSuffix.Length);
-                        atlasPath = basePath + atlasSuffix;
+                        atlasPath = GetPossibleAtlasPath(skelPath);
                     }
                     catch (InvalidOperationException)
                     {
