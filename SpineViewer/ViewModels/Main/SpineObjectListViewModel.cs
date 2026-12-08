@@ -144,6 +144,10 @@ namespace SpineViewer.ViewModels.Main
                             validPaths.Add(file);
                     }
                 }
+                else
+                {
+                    _logger.Warn("Ignore non-existent path: '{0}'", path);
+                }
             }
 
             if (validPaths.Count > 1)
