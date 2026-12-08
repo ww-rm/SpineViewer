@@ -25,50 +25,34 @@ namespace SpineViewer.Services
         /// <summary>
         /// 下载文件至本地
         /// </summary>
-        public static async Task<bool> DownloadAsync(string url, string path, CancellationToken ct = default)
+        public static async Task DownloadAsync(string url, string path, CancellationToken ct = default)
         {
+            var client = GetClient();
+
+            using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
+
+            response.EnsureSuccessStatusCode();
+
+            var directory = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(directory))
+                Directory.CreateDirectory(directory);
+
+            var tempPath = path + ".download";
+
             try
             {
-                var client = GetClient();
-
-                using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct);
-
-                response.EnsureSuccessStatusCode();
-
-                var directory = Path.GetDirectoryName(path);
-                if (!string.IsNullOrEmpty(directory))
-                    Directory.CreateDirectory(directory);
-
-                var tempPath = path + ".download";
-
-                try
+                await using var input = await response.Content.ReadAsStreamAsync(ct);
+                await using (var output = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
                 {
-                    await using var input = await response.Content.ReadAsStreamAsync(ct);
-                    await using (var output = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
-                    {
-                        await input.CopyToAsync(output, ct);
-                        await output.FlushAsync(ct);
-                    }
-                    File.Move(tempPath, path, true);
+                    await input.CopyToAsync(output, ct);
+                    await output.FlushAsync(ct);
                 }
-                finally
-                {
-                    if (File.Exists(tempPath))
-                        File.Delete(tempPath);
-                }
-
-                return true;
+                File.Move(tempPath, path, true);
             }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            finally
             {
-                return false;
-            }
-            catch (Exception ex)
-            {
-                _logger.Debug(ex.ToString());
-                _logger.Error("Failed to download {0} to {1}, {2}", url, path, ex.Message);
-
-                return false;
+                if (File.Exists(tempPath))
+                    File.Delete(tempPath);
             }
         }
 
