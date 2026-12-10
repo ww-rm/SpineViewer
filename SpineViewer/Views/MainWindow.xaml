@@ -1438,16 +1438,38 @@
                             <Border Grid.Row="2" Name="_loggerBoxContainer">
                                 <Border x:Name="_loggerBoxPanel">
                                     <DockPanel>
-                                        <StatusBar DockPanel.Dock="Bottom" DataContext="{Binding SFMLRendererViewModel}">
+                                        <StatusBar DockPanel.Dock="Bottom" Padding="5 0">
+                                            <StatusBar.ItemContainerStyle>
+                                                <Style TargetType="{x:Type StatusBarItem}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                </Style>
+                                            </StatusBar.ItemContainerStyle>
+
                                             <StatusBarItem>
-                                                <TextBlock Foreground="{DynamicResource PrimaryTextBrush}">
-                                                    <TextBlock.Text>
-                                                        <MultiBinding Converter="{StaticResource StrFmtCvter}" ConverterParameter="Str_RealTimeFps">
-                                                            <Binding Path="RealTimeFps"/>
-                                                            <Binding Path="WallpaperRealTimeFps"/>
-                                                        </MultiBinding>
-                                                    </TextBlock.Text>
-                                                </TextBlock>
+                                                <Grid HorizontalAlignment="Stretch">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <CheckBox Grid.Column="0"
+                                                              DataContext="{Binding SpineObjectListViewModel}"
+                                                              Content="{DynamicResource Str_QuickPreviewMode}"
+                                                              ToolTip="{DynamicResource Str_QuickPreviewModeTooltip}"
+                                                              IsChecked="{Binding QuickPreviewMode}"/>
+
+                                                    <TextBlock Grid.Column="1" 
+                                                               DataContext="{Binding SFMLRendererViewModel}"
+                                                               Foreground="{DynamicResource PrimaryTextBrush}" 
+                                                               VerticalAlignment="Center">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource StrFmtCvter}" ConverterParameter="Str_RealTimeFps">
+                                                                <Binding Path="RealTimeFps"/>
+                                                                <Binding Path="WallpaperRealTimeFps"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </Grid>
                                             </StatusBarItem>
                                         </StatusBar>
                                         <RichTextBox x:Name="_loggerRichTextBox" Grid.Row="2" Style="{StaticResource MyLogRichTextBoxStyle}">

@@ -159,11 +159,12 @@ namespace SpineViewer.ViewModels
         /// <summary>
         /// 打开工作区
         /// </summary>
-        public RelayCommand Cmd_OpenWorkspace => _cmd_OpenWorkspace ??= new(OpenWorkspace_Execute);
+        public RelayCommand Cmd_OpenWorkspace => _cmd_OpenWorkspace ??= new(OpenWorkspace_Execute, () => !_spineObjectListViewModel.QuickPreviewMode);
         private RelayCommand? _cmd_OpenWorkspace;
 
         private void OpenWorkspace_Execute()
         {
+            if (_spineObjectListViewModel.QuickPreviewMode) return;
             if (!DialogService.ShowOpenJsonDialog(out var fileName)) return;
             if (JsonHelper.Deserialize<WorkspaceModel>(fileName, out var obj))
             {
@@ -174,11 +175,12 @@ namespace SpineViewer.ViewModels
         /// <summary>
         /// 保存工作区
         /// </summary>
-        public RelayCommand Cmd_SaveWorkspace => _cmd_SaveWorkspace ??= new(SaveWorkspace_Execute);
+        public RelayCommand Cmd_SaveWorkspace => _cmd_SaveWorkspace ??= new(SaveWorkspace_Execute, () => !_spineObjectListViewModel.QuickPreviewMode);
         private RelayCommand? _cmd_SaveWorkspace;
 
         private void SaveWorkspace_Execute()
         {
+            if (_spineObjectListViewModel.QuickPreviewMode) return;
             string fileName = "workspace.jcfg";
             if (!DialogService.ShowSaveJsonDialog(ref fileName)) return;
             JsonHelper.Serialize(Workspace, fileName);

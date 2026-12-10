@@ -339,12 +339,17 @@ namespace SpineViewer.ViewModels.Assets
             // 选中单个目录时显示该目录下所有文件项
             if (!CommandCanExecute.OnlyOne(args))
             {
+                // 预览图和快速预览对象
                 _vmMain.AssetsPreviewViewModel.PreviewImage = null;
+                _vmMain.SpineObjectListViewModel.SetQuickPreviewSpineObject(null);
                 return;
             }
 
             var item = (TItem)args[0]!;
+
+            // 预览图和快速预览处理
             _vmMain.AssetsPreviewViewModel.PreviewImage = item.PreviewImage;
+            _vmMain.SpineObjectListViewModel.SetQuickPreviewSpineObject(item.LocalFullPath);
         });
         private RelayCommand<IList?>? _cmd_AssetsItemSelectionChanged;
 
@@ -358,13 +363,16 @@ namespace SpineViewer.ViewModels.Assets
         );
         private RelayCommand<IList?>? _cmd_RefreshRepoItems;
 
-        public override RelayCommand<IList?> Cmd_ImportSelectedAssets => _cmd_ImportSelectedAssets ??= new(ImportSelectedAssets_Execute, CommandCanExecute.AtLeastOne);
+        public override RelayCommand<IList?> Cmd_ImportSelectedAssets => _cmd_ImportSelectedAssets ??= new(
+            ImportSelectedAssets_Execute,
+            args => !_vmMain.SpineObjectListViewModel.QuickPreviewMode && CommandCanExecute.AtLeastOne(args)
+        );
         private RelayCommand<IList?>? _cmd_ImportSelectedAssets;
 
         private void ImportSelectedAssets_Execute(IList? args)
         {
-            if (!CommandCanExecute.AtLeastOne(args))
-                return;
+            if (_vmMain.SpineObjectListViewModel.QuickPreviewMode) return;
+            if (!CommandCanExecute.AtLeastOne(args)) return;
 
             var items = GetItems(args);
 

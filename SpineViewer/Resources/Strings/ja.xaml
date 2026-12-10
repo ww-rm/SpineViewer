@@ -172,7 +172,7 @@
     <s:String x:Key="Str_GetGitHubAssetsReposTitle">リポジトリを取得</s:String>
     <s:String x:Key="Str_CopyGitHubAssetsRepos">クリップボードにコピー</s:String>
     <s:String x:Key="Str_EditGitHubAssetsRepoTitle">GitHubリソースリポジトリ情報を編集</s:String>
-    <s:String x:Key="Str_DownloadGitHubAssetsTitle">ダウンロード</s:String>
+    <s:String x:Key="Str_DownloadGitHubAssets">ダウンロード</s:String>
     <s:String x:Key="Str_DownloadGitHubAssetsTitle">アセットをダウンロード</s:String>
 
     <!-- 生成预览图弹窗文本 -->
@@ -196,6 +196,8 @@
     <s:String x:Key="Str_ClearLog">ログをクリア</s:String>
 
     <!-- 日志框下方附加信息 -->
+    <s:String x:Key="Str_QuickPreviewMode">クイックプレビューモード</s:String>
+    <s:String x:Key="Str_QuickPreviewModeTooltip" xml:space="preserve">一時的な切り替え設定です。切り替えるとモデルリストがクリアされます。&#x0A;有効にすると、アセットライブラリ内のファイルをクリックするだけでモデルが読み込まれ、アニメーションをプレビューできます。モデルリストの変更は内部で管理されます。</s:String>
     <s:String x:Key="Str_RealTimeFps">リアルタイムFPS：{0:F1}/{1:F1}</s:String>
 
     <!-- 弹窗文本 -->
