@@ -66,13 +66,11 @@ namespace SpineViewer.ViewModels.Assets
         {
             get
             {
+                if (!File.Exists(PreviewFilePath))
+                    return null;
                 try
                 {
                     return WpfExtension.LoadWebpWithAlpha(PreviewFilePath);
-                }
-                catch (FileNotFoundException)
-                {
-                    return null;
                 }
                 catch (DirectoryNotFoundException) 
                 {

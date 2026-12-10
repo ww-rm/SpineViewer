@@ -8,103 +8,85 @@
 
 [中文](README.md) | [English](README.en.md)
 
-Spine 文件查看&导出程序, 同时也是支持 Spine 的动态壁纸程序.
+SpineViewer 是一款面向 Spine 骨骼动画的桌面查看、预览和导出工具，也支持将实时画面投影到桌面作为动态壁纸。
 
-![previewer](https://github.com/user-attachments/assets/697ae86f-ddf0-445d-951c-cf04f5206e40)
+界面支持中文、English 和日本語，并提供 Windows 与 Linux 命令行工具 `SpineViewerCLI`。
 
-https://github.com/user-attachments/assets/37b6b730-088a-4352-827a-c338127a16f0
+![SpineViewer 软件预览](https://github.com/user-attachments/assets/bc5941f1-3ea9-465d-8f43-8afb1d4f7179)
 
-## 功能
+## 核心功能
 
-- 支持多版本 spine 文件 (`2.1.x; 3.4.x - 4.2.x`)
-- 支持列表式多骨骼查看和渲染层级管理
-- 支持导入时无重叠排列
-- 支持聚焦和居中选中模型
-- 支持多轨道动画/皮肤组设置
-- 支持调试渲染
-- 支持画面/模型/轨道时间倍速设置
-- 支持设置轨道 Alpha 混合参数
-- 支持单帧/动图/视频文件导出
-- 支持 PSD 多图层格式导出
-- 支持 FFmpeg 自定义导出
-- 支持非 PNG 格式的纹理图片格式
-- 支持开机自启常驻动态壁纸
-- ......
+- 支持 Spine `2.1.x`、`3.4.x` 至 `4.2.x` 骨骼文件
+- 支持多模型导入、批量选择、动画轨道、皮肤、插槽可见性和渲染参数调整
+- 支持画面缩放、平移、旋转、调试渲染和模型居中或聚焦
+- 支持本地资源目录和 GitHub 资源库浏览、下载及预览图管理
+- 支持工作区保存与恢复，也可设置开机后自动加载
+- 支持桌面投影动态壁纸、托盘常驻和主题、语言切换
+- 支持导出单帧、帧序列、GIF、APNG、WebP、MP4、WebM、MKV、MOV、PSD 等格式
+- 支持自定义 FFmpeg 参数和物理效果、预乘 Alpha、Mipmap 等渲染选项
 
 ## 安装
 
-前往 [Release](https://github.com/ww-rm/SpineViewer/releases) 界面下载压缩包.
+前往 [GitHub Releases](https://github.com/ww-rm/SpineViewer/releases) 下载压缩包：
 
-软件需要安装依赖框架 [.NET 桌面运行时 8.0.x](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0).
+- `SpineViewer-vX.Y.Z.zip`：Windows 桌面程序与 CLI，需要 `.NET 8 Desktop Runtime`
+- `SpineViewer-vX.Y.Z-SelfContained.zip`：Windows 桌面程序与 CLI，可独立运行
+- `SpineViewerCLI-vX.Y.Z-Linux-SelfContained.zip`：Linux x64 命令行工具，可独立运行
 
-也可以下载带有 `SelfContained` 后缀的压缩包, 可以独立运行.
+解压后运行：
 
-导出 GIF/MP4 等动图/视频格式需要在本地安装 ffmpeg 命令行, 并且添加至环境变量, [点击前往 FFmpeg-Windows 下载页面](https://ffmpeg.org/download.html#build-windows), 也可以点这个下载最新版本 [ffmpeg-release-full.7z](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z).
+- Windows：`SpineViewer.exe`
+- Linux：解压目录中的 `SpineViewerCLI`
 
-## 修改显示语言
+Windows 桌面版需要安装 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)。导出 GIF、MP4 等格式时，还需要安装 FFmpeg 并加入系统 `PATH`：
 
-本项目目前支持以下界面显示语言:
+- [FFmpeg 官方下载页面](https://ffmpeg.org/download.html#build-windows)
+- [FFmpeg Windows Full Build](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z)
 
-- `ZH` (中文)
-- `EN` (English)
-- `JA` (日本語)
+## 基本使用
 
-可以通过窗口菜单的 "文件" -> "首选项..." -> "语言", 选择你需要的语言并确认修改.
+1. 将 `.skel`、`.json` 或包含骨骼资源的目录拖入左侧模型面板，或使用右键菜单添加。
+2. 在模型面板调整皮肤、动画轨道、插槽、缩放和其他渲染参数。
+3. 在右侧预览画面播放动画并调整视图。
+4. 在模型右键菜单中选择导出格式。
 
-## 使用方法
+### 界面操作
 
-### 基本介绍
+- 左键选择或拖拽模型；按住 `Ctrl` 可多选。
+- 右键拖动整个画面；滚轮缩放画面。
+- 按住 `Ctrl` 缩放选中模型；按住 `Shift` 切换缩放步长。
+- 双击模型列表项可聚焦模型。
+- 可通过状态栏控制播放、停止、重启、逐帧和全屏。
+- `Ctrl+0` 可重置预览视图。
 
-程序大致是左右布局, 左侧是功能面板, 右侧是画面.
+### 资源与工作区
 
-左侧有三个子面板, 分别是:
+**本地资源**面板用于管理本地资源目录、浏览模型、生成预览图和直接导入模型。**GitHub 资源**面板用于浏览和下载在线资源库，可在首选项中配置代理和 GitHub 令牌。
 
-- **模型**. 该面板记录导入并进行渲染的模型列表, 可以在这个面板设置与模型渲染相关的参数和渲染顺序, 以及一些与模型有关的功能.
-- **浏览**. 该面板用于预览指定文件夹的内容, 并没有真正导入文件到程序. 在该面板可以为模型生成 webp 格式的预览图, 或者导入选中的模型.
-- **画面**. 该面板用于设置右侧预览画面的参数.
+通过 **文件 → 保存工作区** 可保存当前画面和模型配置，通过 **文件 → 打开工作区** 可恢复。首选项也可以设置开机自启并自动加载指定工作区。
 
-绝大部分按钮或者标签或者输入框都可以通过鼠标指针悬停来获取帮助文本.
+### 桌面动态壁纸
 
-### 骨骼导入
+调整好模型与画面参数后，可通过托盘菜单或首选项启用 **桌面投影**。启用后可独立设置投影帧率；关闭窗口时也可选择最小化到托盘。
 
-可以直接拖放/粘贴需要导入的骨骼文件/目录到模型面板.
+## 内容导出
 
-或者在浏览面板内右键菜单导入选中项.
+在模型列表中右键选择 **导出**，支持：
 
-### 内容调整
+| 类型 | 格式 |
+| --- | --- |
+| 静态画面 | PNG、JPG、WebP |
+| 帧序列 | PNG |
+| 动图 | GIF、WebP、APNG |
+| 视频 | MP4、WebM、MKV、MOV |
+| 图层文件 | PSD |
+| 自定义 | FFmpeg 格式、编码器、像素格式、码率和滤镜 |
 
-模型面板支持右键菜单以及部分快捷键, 并且可以多选进行模型参数的批量调整.
+可配置背景、边距、分辨率、固定视区、动画时长、帧率、播放速度、皮肤、插槽和物理预热等参数。可选择合并选中模型单独导出，或逐个导出。
 
-预览画面除了使用面板进行参数设置外, 支持部分鼠标动作:
+## 命令行工具
 
-- 左键可以选择和拖拽模型, 按下 `Ctrl` 键可以实现多选, 与左侧列表选择是联动的.
-- 右键对整体画面进行拖动.
-- 滚轮进行画面缩放, 按住 `Ctrl` 可以对选中的模型进行批量缩放, `Shift` 可以切换缩放倍数.
-- 仅渲染选中模式, 在该模式下, 预览画面仅包含被选中的模型, 并且只能通过左侧列表改变选中状态.
-
-预览画面下方按钮支持对画面时间进行调整, 可以当作一个简易的播放器.
-
-### 内容导出
-
-在模型列表里, 右键单击选中的模型, 弹出菜单里可以对选中项执行导出操作.
-
-导出有以下几个关键参数:
-
-- 输出文件夹. 这个参数某些时候可选, 当不提供时, 则将输出产物输出到每个模型各自的模型文件夹, 否则输出产物全部输出到提供的输出文件夹.
-- 导出单个. 默认是每个模型独立导出, 即对模型列表进行批量操作, 如果选择仅导出单个, 那么被导出的所有模型将在同一个画面上被渲染, 输出产物只有一份.
-- 自动分辨率. 该模式会忽略预览画面的分辨率和视区参数, 导出产物的分辨率与被导出内容的实际大小一致, 如果是动图或者视频则会与完整显示动画的必需大小一致.
-
-### 动态壁纸
-
-动态壁纸通过桌面投影实现, 可以将当前预览画面上的内容实时投影至桌面.
-
-在程序首选项或者托盘图标右键菜单中可以进行桌面投影的启用与否, 模型和画面参数调整完成后, 可以将当前参数保存为工作区文件, 方便之后恢复该配置.
-
-如果希望开机自启常驻壁纸, 也可以在首选项中启用开机自启, 并且设置启动后需要加载的工作区文件.
-
-### 命令行工具
-
-项目附带一个纯命令行工具 `SpineViewerCLI`, 目前支持对单个模型执行一些简单操作, 例如参数值查询以及导出等, 并且 Release 界面提供 Windows 和 Linux 多平台二进制文件.
+`SpineViewerCLI` 支持查询、终端预览和导出：
 
 ```bash
 $ SpineViewerCLI -h
@@ -125,9 +107,21 @@ Commands:
   export <skel>   Export single model
 ```
 
-### 更多
+## 从源码构建
 
-更为详细的使用方法和说明见 [Wiki](https://github.com/ww-rm/SpineViewer/wiki), 有使用上的问题或者 BUG 可以提个 [Issue](https://github.com/ww-rm/SpineViewer/issues).
+要求：
+
+- Windows 10/11 x64
+- Visual Studio 2022，包含 `.NET 桌面开发` 工作负载
+- .NET 8 SDK
+
+贡献指南请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，更新记录请阅读 [CHANGELOG.md](CHANGELOG.md)。
+
+## 帮助与反馈
+
+- 详细说明：[Wiki](https://github.com/ww-rm/SpineViewer/wiki)
+- 使用问题或反馈：[提交 Issue](https://github.com/ww-rm/SpineViewer/issues)
+- 大多数控件悬停时可查看提示信息
 
 ## Acknowledgements
 

@@ -87,7 +87,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="2.5*"/>
+                        <ColumnDefinition Width="3.5*"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- 功能页容器 -->
@@ -336,7 +336,7 @@
                                                     </Grid>
 
                                                     <!-- skel 文件路径 -->
-                                                    <Grid>
+                                                    <!--<Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
                                                             <ColumnDefinition Width="*"/>
@@ -346,10 +346,10 @@
                                                              Text="{Binding SkelPath, Mode=OneWay}" 
                                                              IsReadOnly="True"
                                                              ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}"/>
-                                                    </Grid>
+                                                    </Grid>-->
 
                                                     <!-- atlas 文件路径 -->
-                                                    <Grid>
+                                                    <!--<Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
                                                             <ColumnDefinition Width="*"/>
@@ -359,15 +359,8 @@
                                                              Text="{Binding AtlasPath, Mode=OneWay}" 
                                                              IsReadOnly="True"
                                                              ToolTip="{Binding Text, RelativeSource={RelativeSource Mode=Self}}"/>
-                                                    </Grid>
-                                                </StackPanel>
-                                            </ScrollViewer>
-                                        </TabItem>
+                                                    </Grid>-->
 
-                                        <!-- 渲染属性页 -->
-                                        <TabItem Header="{DynamicResource Str_Render}">
-                                            <ScrollViewer Style="{StaticResource MyVerticalScrollViewerBaseStyle}">
-                                                <StackPanel Grid.IsSharedSizeScope="True">
                                                     <!-- 显示 -->
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
@@ -395,9 +388,7 @@
                                                             <ColumnDefinition Width="*"/>
                                                         </Grid.ColumnDefinitions>
                                                         <Label Content="{DynamicResource Str_Physics}"/>
-                                                        <ComboBox Grid.Column="1" 
-                                                              SelectedValue="{Binding Physics}" 
-                                                              ItemsSource="{x:Static res:EnumValues.Enum_Physics}"/>
+                                                        <ComboBox Grid.Column="1" SelectedValue="{Binding Physics}" ItemsSource="{x:Static res:EnumValues.Enum_Physics}"/>
                                                     </Grid>
 
                                                     <!-- 时间因子 -->
@@ -409,14 +400,7 @@
                                                         <Label Content="{DynamicResource Str_TimeScale}" ToolTip="{DynamicResource Str_TimeScaleTootltip}"/>
                                                         <TextBox Grid.Column="1" Text="{Binding TimeScale}" ToolTip="{DynamicResource Str_TimeScaleTootltip}"/>
                                                     </Grid>
-                                                </StackPanel>
-                                            </ScrollViewer>
-                                        </TabItem>
 
-                                        <!-- 变换属性页 -->
-                                        <TabItem Header="{DynamicResource Str_Transform}">
-                                            <ScrollViewer Style="{StaticResource MyVerticalScrollViewerBaseStyle}">
-                                                <StackPanel Grid.IsSharedSizeScope="True">
                                                     <!-- 缩放 -->
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
@@ -1454,16 +1438,38 @@
                             <Border Grid.Row="2" Name="_loggerBoxContainer">
                                 <Border x:Name="_loggerBoxPanel">
                                     <DockPanel>
-                                        <StatusBar DockPanel.Dock="Bottom" DataContext="{Binding SFMLRendererViewModel}">
+                                        <StatusBar DockPanel.Dock="Bottom" Padding="5 0">
+                                            <StatusBar.ItemContainerStyle>
+                                                <Style TargetType="{x:Type StatusBarItem}">
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                </Style>
+                                            </StatusBar.ItemContainerStyle>
+
                                             <StatusBarItem>
-                                                <TextBlock Foreground="{DynamicResource PrimaryTextBrush}">
-                                                    <TextBlock.Text>
-                                                        <MultiBinding Converter="{StaticResource StrFmtCvter}" ConverterParameter="Str_RealTimeFps">
-                                                            <Binding Path="RealTimeFps"/>
-                                                            <Binding Path="WallpaperRealTimeFps"/>
-                                                        </MultiBinding>
-                                                    </TextBlock.Text>
-                                                </TextBlock>
+                                                <Grid HorizontalAlignment="Stretch">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <CheckBox Grid.Column="0"
+                                                              DataContext="{Binding SpineObjectListViewModel}"
+                                                              Content="{DynamicResource Str_QuickPreviewMode}"
+                                                              ToolTip="{DynamicResource Str_QuickPreviewModeTooltip}"
+                                                              IsChecked="{Binding QuickPreviewMode}"/>
+
+                                                    <TextBlock Grid.Column="1" 
+                                                               DataContext="{Binding SFMLRendererViewModel}"
+                                                               Foreground="{DynamicResource PrimaryTextBrush}" 
+                                                               VerticalAlignment="Center">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource StrFmtCvter}" ConverterParameter="Str_RealTimeFps">
+                                                                <Binding Path="RealTimeFps"/>
+                                                                <Binding Path="WallpaperRealTimeFps"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </Grid>
                                             </StatusBarItem>
                                         </StatusBar>
                                         <RichTextBox x:Name="_loggerRichTextBox" Grid.Row="2" Style="{StaticResource MyLogRichTextBoxStyle}">

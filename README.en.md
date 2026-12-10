@@ -1,128 +1,92 @@
 # [SpineViewer](https://github.com/ww-rm/SpineViewer)
 
 [![Build and Release](https://github.com/ww-rm/SpineViewer/actions/workflows/dotnet-release.yml/badge.svg)](https://github.com/ww-rm/SpineViewer/actions/workflows/dotnet-release.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/ww-rm/SpineViewer?logo=github\&logoColor=959da5\&label=Release\&labelColor=3f4850)](https://github.com/ww-rm/SpineViewer/releases)
-[![Downloads](https://img.shields.io/github/downloads/ww-rm/SpineViewer/total?logo=github\&logoColor=959da5\&label=Downloads\&labelColor=3f4850)](https://github.com/ww-rm/SpineViewer/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/ww-rm/SpineViewer?logo=github&logoColor=959da5&label=Release&labelColor=3f4850)](https://github.com/ww-rm/SpineViewer/releases)
+[![Downloads](https://img.shields.io/github/downloads/ww-rm/SpineViewer/total?logo=github&logoColor=959da5&label=Downloads&labelColor=3f4850)](https://github.com/ww-rm/SpineViewer/releases)
 
 ![Languages](https://img.shields.io/badge/Languages-中文%20%7C%20English%20%7C%20日本語-blue)
 
 [中文](README.md) | [English](README.en.md)
 
-Spine file viewer & exporter, also a dynamic wallpaper program supporting Spine animations.
+SpineViewer is a desktop viewing, previewing, and exporting tool for Spine skeleton animations. It can also project the live preview to the desktop as a dynamic wallpaper.
 
-![previewer](https://github.com/user-attachments/assets/697ae86f-ddf0-445d-951c-cf04f5206e40)
+The interface supports Chinese, English, and Japanese, and a `SpineViewerCLI` command-line tool is available for Windows and Linux.
 
-[https://github.com/user-attachments/assets/37b6b730-088a-4352-827a-c338127a16f0](https://github.com/user-attachments/assets/37b6b730-088a-4352-827a-c338127a16f0)
+![SpineViewer application preview](https://github.com/user-attachments/assets/bc5941f1-3ea9-465d-8f43-8afb1d4f7179)
 
----
+## Core Features
 
-## Features
-
-- Supports multiple Spine file versions (`2.1.x; 3.4.x - 4.2.-`)
-- List-based multi-skeleton view with rendering order management
-- Supports non-overlapping arrangement on import
-- Supports focusing on and centering selected models
-- Supports multi-track animations and skins settings
-- Debug rendering support
-- Frame rate / model / track time scale adjustment
-- Track alpha blending control
-- Export single frame / GIF / video
-- Export PSD files with multiple layers
-- Custom export via FFmpeg
-- Supports non-PNG texture formats
-- Desktop dynamic wallpaper with auto-start support
-- ......
-
----
+- Supports Spine `2.1.x`, `3.4.x` through `4.2.x` skeleton files
+- Supports importing multiple models and batch selection, animation tracks, skins, slot visibility, and render settings
+- Supports canvas zooming, panning, rotation, debug rendering, and model centering or focusing
+- Supports local asset directories and GitHub asset repository browsing, downloading, and preview-image management
+- Supports saving and restoring workspaces, and optionally loading a workspace automatically at startup
+- Supports desktop projection, tray-mode operation, theme switching, and language switching
+- Supports exporting a single frame, frame sequences, GIF, APNG, WebP, MP4, WebM, MKV, MOV, PSD, and more
+- Supports custom FFmpeg parameters, physics effects, premultiplied alpha, mipmaps, and other rendering options
 
 ## Installation
 
-Download the compressed package from the [Releases](https://github.com/ww-rm/SpineViewer/releases) page.
+Download the archive from [GitHub Releases](https://github.com/ww-rm/SpineViewer/releases):
 
-The program requires the [.NET Desktop Runtime 8.0.x](https://dotnet.microsoft.com/download/dotnet/8.0) to be installed.
+- `SpineViewer-vX.Y.Z.zip`: Windows desktop application and CLI; requires `.NET 8 Desktop Runtime`
+- `SpineViewer-vX.Y.Z-SelfContained.zip`: Windows desktop application and CLI; can run independently
+- `SpineViewerCLI-vX.Y.Z-Linux-SelfContained.zip`: Linux x64 command-line tool; can run independently
 
-You can also download packages with the `SelfContained` suffix, which can run independently without additional installations.
+Extract the archive and run:
 
-Exporting GIF/MP4 or other animated/video formats requires **ffmpeg** installed locally and added to the system PATH. Download [FFmpeg for Windows](https://ffmpeg.org/download.html#build-windows) or the latest full build [ffmpeg-release-full.7z](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z).
+- Windows: `SpineViewer.exe`
+- Linux: `SpineViewerCLI` in the extracted directory
 
----
+The Windows desktop application requires [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Exporting GIF, MP4, and other formats also requires FFmpeg to be installed and available in the system `PATH`:
 
-## Changing Display Language
+- [FFmpeg official download page](https://ffmpeg.org/download.html#build-windows)
+- [FFmpeg Windows full build](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z)
 
-Currently, the program supports the following interface languages:
+## Basic Usage
 
-- `ZH` (Chinese)
-- `EN` (English)
-- `JA` (Japanese)
+1. Drag `.skel`, `.json`, or a directory containing skeleton assets into the **Models** panel on the left, or use the context menu to add them.
+2. Adjust skins, animation tracks, slots, scale, and other rendering parameters in the Models panel.
+3. Play animations and adjust the view in the preview area on the right.
+4. Right-click a model and select an export format.
 
-Change the language via the menu: **File → Preferences… → Language**, then confirm.
+### Interface Controls
 
----
+- Left-click to select or drag models; hold `Ctrl` for multiple selection.
+- Right-click and drag to move the entire canvas; use the mouse wheel to zoom.
+- Hold `Ctrl` to scale selected models; hold `Shift` to switch zoom increments.
+- Double-click a model in the list to focus it.
+- Use the status bar controls to play, stop, restart, advance frame by frame, or enter fullscreen.
+- Press `Ctrl+0` to reset the preview view.
 
-## Usage
+### Assets and Workspaces
 
-### Overview
+The **Local Assets** panel manages local asset directories, browses models, generates preview images, and imports models directly. The **GitHub Assets** panel browses and downloads online asset repositories. A proxy or GitHub token can be configured in Preferences.
 
-The program uses a left-right layout: the left panel contains controls, the right panel displays the preview.
+Use **File → Save Workspace** to save the current canvas and model configuration, and **File → Open Workspace** to restore it. Preferences can also enable startup launch and automatically load a specified workspace.
 
-The left panel contains three sub-panels:
+### Desktop Dynamic Wallpaper
 
-- **Models**: Lists imported and rendered models. Set model parameters, rendering order, and other model-related functions here.
-- **Browser**: Preview files in a folder without actually importing them. Generate WebP previews or import selected models.
-- **Canvas**: Set parameters for the right-side preview display.
+After adjusting the models and canvas, enable **Desktop Projection** through the tray menu or Preferences. An independent projection frame-rate limit can be set. The window can also be minimized to the tray instead of closed.
 
-Most buttons, labels, or input fields show help text on hover.
+## Exporting Content
 
----
+Right-click the model list and select **Export** to use:
 
-### Importing Skeletons
+| Type | Formats |
+| --- | --- |
+| Single frame | PNG, JPG, WebP |
+| Frame sequence | PNG |
+| Animation | GIF, WebP, APNG |
+| Video | MP4, WebM, MKV, MOV |
+| Layered file | PSD |
+| Custom | FFmpeg format, encoder, pixel format, bitrate, and filters |
 
-Drag-and-drop or paste skeleton files/folders directly into the **Models** panel.
+Available settings include background, margins, resolution, fixed view, animation duration, frame rate, playback speed, skins, slots, and physics warm-up. Selected models can be combined into one export or exported individually.
 
-Alternatively, use the right-click menu in the **Browser** panel to import selected items.
+## Command-Line Tool
 
----
-
-### Adjusting Content
-
-The **Models** panel supports right-click menus, some hotkeys, and batch editing via multi-selection.
-
-Mouse interactions in the preview panel:
-
-- **Left click**: select and drag models. Hold `Ctrl` for multi-selection (synchronized with the model list).
-- **Right click**: drag the entire canvas.
-- **Mouse wheel**: zoom in/out. Hold `Ctrl` to scale selected models together, use `Shift` to switch zoom factor.
-- **Render selected only**: preview only the selected models, selection can only be changed via the left panel.
-
-Playback controls below the preview allow time adjustment, acting as a simple player.
-
----
-
-### Exporting Content
-
-Right-click on models in the list to access export options.
-
-Key export parameters:
-
-- **Output folder**: Optional. If not provided, outputs go to each model’s folder. Otherwise, all outputs go to the specified folder.
-- **Single export**: Default exports each model separately. If enabled, all selected models are rendered together in one output.
-- **Auto resolution**: Ignores preview canvas resolution; exported resolution matches the actual size of content. For animations or videos, ensures full display of the animation.
-
----
-
-### Dynamic Wallpaper
-
-The dynamic wallpaper projects the current preview content to the desktop in real time.
-
-Enable or disable via program preferences or the tray icon menu. Save workspace files to preserve model and canvas settings.
-
-Auto-start with Windows can also be enabled, along with loading a specific workspace on startup.
-
----
-
-### Command-line Tool
-
-The project includes a CLI tool `SpineViewerCLI` for simple operations on a single model (querying parameters, exporting, etc.). Windows and Linux binaries are provided in Releases.
+`SpineViewerCLI` supports querying, terminal preview, and exporting:
 
 ```bash
 $ SpineViewerCLI -h
@@ -143,14 +107,21 @@ Commands:
   export <skel>   Export single model
 ```
 
----
+## Building from Source
 
-### More
+Requirements:
 
-Detailed instructions and usage guides can be found in the [Wiki](https://github.com/ww-rm/SpineViewer/wiki).
-Report issues or bugs via [GitHub Issues](https://github.com/ww-rm/SpineViewer/issues).
+- Windows 10/11 x64
+- Visual Studio 2022 with the `.NET desktop development` workload
+- .NET 8 SDK
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [CHANGELOG.md](CHANGELOG.md) for update history.
+
+## Help and Feedback
+
+- Detailed documentation: [Wiki](https://github.com/ww-rm/SpineViewer/wiki)
+- Usage issues or feedback: [Submit an Issue](https://github.com/ww-rm/SpineViewer/issues)
+- Most controls show tooltip when hovered
 
 ## Acknowledgements
 
@@ -164,6 +135,6 @@ Report issues or bugs via [GitHub Issues](https://github.com/ww-rm/SpineViewer/i
 
 ---
 
-*If you like this project, please give it a :star: and share it with others! :\)*
+*If you like this project, please give it a :star: and share it with more people! :\)*
 
 [![Star History Chart](https://api.star-history.com/chart?repos=ww-rm/spineviewer&type=date&legend=bottom-right)](https://www.star-history.com/?repos=ww-rm%2Fspineviewer&type=date&legend=bottom-right)

@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Spine;
+using Spine.Utils;
 using SpineViewer.Extensions;
 using SpineViewer.Models;
 using SpineViewer.Resources;
@@ -277,7 +279,135 @@ namespace SpineViewer.ViewModels.Assets.GitHub
 
         private void DownloadAssetsTask(List<GitHubAssetsItemViewModel> items, IProgressReporter reporter, CancellationToken ct)
         {
-            _logger.Error("TODO: download {0} items", items.Count);
+            int totalCount = items.Count;
+            int success = 0;
+            int error = 0;
+
+            int totalFilesCount = totalCount; // 含 skel 在内的所有需要下载的文件数, 随下载过程动态计算
+            int successFiles = 0;
+            int errorFiles = 0;
+
+            _vmMain.ProgressState = TaskbarItemProgressState.Normal;
+            _vmMain.ProgressValue = 0;
+
+            reporter.Total = totalCount;
+            reporter.Done = 0;
+            reporter.ProgressText = $"[0/{totalCount}]";
+            for (int i = 0; i < totalCount; i++)
+            {
+                if (ct.IsCancellationRequested) break;
+
+                var skelItem = items[i];
+                var repo = skelItem.Repo;
+
+                reporter.Done = i;
+                _vmMain.ProgressValue = (float)i / totalCount;
+
+                // 下载 skel 文件
+                reporter.ProgressText = $"[{i + 1}/{totalCount}] {skelItem.FileName}";
+                try
+                {
+                    DownloadService.DownloadAsync(skelItem.GitHubRawUrl, skelItem.LocalFullPath, ct).Wait(ct);
+                    success++;
+                    successFiles++;
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    // skel 下载失败则算整个项下载失败, 否则算部分成功, 不记录 error
+                    error++;
+                    errorFiles++;
+
+                    _logger.Debug(ex.ToString());
+                    _logger.Error("Failed to download skel file '{0}', {1}", skelItem.GitHubRawUrl, ex.Message);
+
+                    continue;
+                }
+
+                // 查找 atlas 文件项
+                var atlasRelativePath = SpineObject.GetPossibleAtlasPath(skelItem.RelativePath);
+                if(!repo.AllItems.TryGetValue(atlasRelativePath, out var atlasItem))
+                {
+                    error++;
+                    errorFiles++;
+
+                    _logger.Warn("Atlas file '{0}' not found in '{1}'", atlasRelativePath, repo.RepoKey);
+                    continue;
+                }
+
+                // 下载 atlas 文件
+                reporter.ProgressText = $"[{i + 1}/{totalCount}] {skelItem.FileName} -> {atlasItem.FileName}";
+                totalFilesCount++;
+                try
+                {
+                    DownloadService.DownloadAsync(atlasItem.GitHubRawUrl, atlasItem.LocalFullPath, ct).Wait(ct);
+                    successFiles++;
+                }
+                catch (TaskCanceledException)
+                {
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    errorFiles++;
+
+                    _logger.Debug(ex.ToString());
+                    _logger.Error("Failed to download atlas file '{0}', {1}", atlasItem.GitHubRawUrl, ex.Message);
+
+                    continue;
+                }
+
+                // 解析 pages 文件名
+                var pageFileNames = AtlasHelper.GetPageNames(atlasItem.LocalFullPath);
+                if (pageFileNames.Count <= 0)
+                {
+                    _logger.Warn("No pages found in atlas '{0}'", atlasItem.LocalFullPath);
+                    continue;
+                }
+
+                // 下载所有的 pages 文件
+                foreach (var pageName in pageFileNames)
+                {
+                    var pageRelativePath = Path.Combine(Path.GetDirectoryName(atlasItem.RelativePath), pageName);
+                    if(!repo.AllItems.TryGetValue(pageRelativePath, out var pageItem))
+                    {
+                        _logger.Warn("Page file '{0}' not found in '{1}'", pageRelativePath, repo.RepoKey);
+                        continue;
+                    }
+
+                    reporter.ProgressText = $"[{i + 1}/{totalCount}] {skelItem.FileName} -> {pageItem.FileName}";
+                    totalFilesCount++;
+                    try
+                    {
+                        DownloadService.DownloadAsync(pageItem.GitHubRawUrl, pageItem.LocalFullPath, ct).Wait(ct);
+                        successFiles++;
+                    }
+                    catch (TaskCanceledException)
+                    {
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        errorFiles++;
+
+                        _logger.Debug(ex.ToString());
+                        _logger.Error("Failed to download page file '{0}', {1}", pageItem.GitHubRawUrl, ex.Message);
+
+                        continue;
+                    }
+                }
+            }
+            reporter.Done = totalCount;
+            _vmMain.ProgressValue = 1;
+            _vmMain.ProgressState = TaskbarItemProgressState.None;
+
+            if (errorFiles > 0)
+                _logger.Warn("{0}/{1} skel downloaded fully, {2}/{3} files downloaded successfully", success, totalCount, successFiles, totalFilesCount);
+            else
+                _logger.Info("{0} skel downloaded successfully", success);
         }
     }
 }

@@ -252,7 +252,7 @@ namespace SpineViewer.ViewModels.Main
                 {
                     if (!File.Exists(v))
                     {
-                        _logger.Warn("Omit non-existed background image path, {0}", v);
+                        _logger.Warn("Ignore non-existent background image path, {0}", v);
                         return;
                     }
                     SFML.Graphics.Texture tex = null;

@@ -121,11 +121,87 @@ namespace SpineViewer.ViewModels.Main
         private bool _avoidOverlapWhenAdding = false;
 
         /// <summary>
+        /// 是否启用快速预览模式, 切换模式会清空模型列表, 快速预览模式下模型列表被内部接管
+        /// </summary>
+        public bool QuickPreviewMode
+        {
+            get => _quickPreviewMode;
+            set
+            {
+                if (!SetProperty(ref _quickPreviewMode, value))
+                    return;
+
+                // 切换预览模式则清空列表
+                lock (_spineObjectModels.Lock)
+                {
+                    foreach (var sp in _spineObjectModels) sp.Dispose();
+                    _spineObjectModels.Clear();
+                }
+
+                // 更新受快速预览模式影响可用性的命令状态
+                Cmd_AddSpineObject.NotifyCanExecuteChanged();
+                Cmd_RemoveSpineObject.NotifyCanExecuteChanged();
+                Cmd_RemoveAllSpineObject.NotifyCanExecuteChanged();
+                Cmd_AddSpineObjectFromClipboard.NotifyCanExecuteChanged();
+                Cmd_ReloadSpineObject.NotifyCanExecuteChanged();
+
+                _vmMain.Cmd_OpenWorkspace.NotifyCanExecuteChanged();
+                _vmMain.Cmd_SaveWorkspace.NotifyCanExecuteChanged();
+
+                _vmMain.LocalAssetsViewModel.Cmd_ImportSelectedAssets.NotifyCanExecuteChanged();
+                _vmMain.GitHubAssetsViewModel.Cmd_ImportSelectedAssets.NotifyCanExecuteChanged();
+            }
+        }
+        private bool _quickPreviewMode;
+
+        /// <summary>
+        /// 设置快速预览模型, 可传入 null 来清除对象
+        /// </summary>
+        public void SetQuickPreviewSpineObject(string? path)
+        {
+            if (!_quickPreviewMode)
+                return;
+
+            // 先清空
+            lock (_spineObjectModels.Lock)
+            {
+                foreach (var sp in _spineObjectModels) sp.Dispose();
+                _spineObjectModels.Clear();
+            }
+
+            // 再添加唯一对象
+            if (path is null)
+                return;
+
+            if (!File.Exists(path))
+            {
+                _logger.Warn("Skel file not found: '{0}', preview ignored", path);
+                return;
+            }
+
+            InsertSpineObject(path);
+
+            // 快速预览下自动调整画面聚焦到预览的模型
+            lock (_spineObjectModels.Lock)
+            {
+                if (_spineObjectModels.Count >= 1)
+                    FocusSpineObject_Execute(_spineObjectModels);
+            }
+        }
+
+        /// <summary>
         /// 从路径列表添加对象
         /// </summary>
         /// <param name="paths">可以是文件和文件夹</param>
         public void AddSpineObjectFromFileList(IEnumerable<string> paths)
         {
+            // 快速预览模式禁止外部添加模型
+            if (_quickPreviewMode)
+            {
+                _logger.Info("Skip adding spine objects in quick preview mode");
+                return;
+            }
+
             List<string> validPaths = [];
             foreach (var path in paths)
             {
@@ -143,6 +219,10 @@ namespace SpineViewer.ViewModels.Main
                         if (SpineObject.PossibleSuffixMapping.Keys.Any(lowerPath.EndsWith))
                             validPaths.Add(file);
                     }
+                }
+                else
+                {
+                    _logger.Warn("Ignore non-existent path: '{0}'", path);
                 }
             }
 
@@ -271,7 +351,7 @@ namespace SpineViewer.ViewModels.Main
         /// <summary>
         /// 计算最合适添加模型的中心坐标位置
         /// </summary>
-        public Point ComputeBestAddingPosition(Rect[] existedBounds, Rect newBound)
+        private Point ComputeBestAddingPosition(Rect[] existedBounds, Rect newBound)
         {
             // 视图中心
             float centerX = _vmMain.SFMLRendererViewModel.CenterX;
@@ -330,11 +410,17 @@ namespace SpineViewer.ViewModels.Main
         /// <summary>
         /// 弹窗添加单模型命令
         /// </summary>
-        public RelayCommand Cmd_AddSpineObject => _cmd_AddSpineObject ??= new(AddSpineObject_Execute);
+        public RelayCommand Cmd_AddSpineObject => _cmd_AddSpineObject ??= new(
+            AddSpineObject_Execute, 
+            () => !_quickPreviewMode
+        );
         private RelayCommand? _cmd_AddSpineObject;
 
         private void AddSpineObject_Execute()
         {
+            if (_quickPreviewMode)
+                return;
+
             if (!DialogService.ShowOpenFileDialog(out var skelFileName, AppResource.Str_OpenSkelFileTitle))
                 return;
             if (!DialogService.ShowOpenFileDialog(out var atlasFileName, AppResource.Str_OpenAtlasFileTitle))
@@ -346,12 +432,15 @@ namespace SpineViewer.ViewModels.Main
         /// <summary>
         /// 移除给定模型
         /// </summary>
-        public RelayCommand<IList?> Cmd_RemoveSpineObject => _cmd_RemoveSpineObject ??= new(RemoveSpineObject_Execute, CommandCanExecute.AtLeastOne);
+        public RelayCommand<IList?> Cmd_RemoveSpineObject => _cmd_RemoveSpineObject ??= new(
+            RemoveSpineObject_Execute, 
+            args => !_quickPreviewMode && CommandCanExecute.AtLeastOne(args)
+        );
         private RelayCommand<IList?>? _cmd_RemoveSpineObject;
 
         private void RemoveSpineObject_Execute(IList? args)
         {
-            if (!CommandCanExecute.AtLeastOne(args)) return;
+            if (_quickPreviewMode || !CommandCanExecute.AtLeastOne(args)) return;
 
             if (args!.Count > 1)
             {
@@ -373,12 +462,15 @@ namespace SpineViewer.ViewModels.Main
         /// <summary>
         /// 移除全部模型
         /// </summary>
-        public RelayCommand<IList?> Cmd_RemoveAllSpineObject => _cmd_RemoveAllSpineObject ??= new(RemoveAllSpineObject_Execute, CommandCanExecute.AtLeastOne);
+        public RelayCommand<IList?> Cmd_RemoveAllSpineObject => _cmd_RemoveAllSpineObject ??= new(
+            RemoveAllSpineObject_Execute,
+            args => !_quickPreviewMode && CommandCanExecute.AtLeastOne(args)
+        );
         private RelayCommand<IList?>? _cmd_RemoveAllSpineObject;
 
         private void RemoveAllSpineObject_Execute(IList? args)
         {
-            if (!CommandCanExecute.AtLeastOne(args)) return;
+            if (_quickPreviewMode || !CommandCanExecute.AtLeastOne(args)) return;
 
             if (!MessagePopupService.OKCancel(string.Format(AppResource.Str_RemoveItemsQuest, args!.Count)))
                 return;
@@ -394,24 +486,30 @@ namespace SpineViewer.ViewModels.Main
         /// <summary>
         /// 从剪贴板文件列表添加模型
         /// </summary>
-        public RelayCommand Cmd_AddSpineObjectFromClipboard => _cmd_AddSpineObjectFromClipboard ??= new(AddSpineObjectFromClipboard_Execute);
+        public RelayCommand Cmd_AddSpineObjectFromClipboard => _cmd_AddSpineObjectFromClipboard ??= new(
+            AddSpineObjectFromClipboard_Execute,
+            () => !_quickPreviewMode
+        );
         private RelayCommand? _cmd_AddSpineObjectFromClipboard;
 
         private void AddSpineObjectFromClipboard_Execute()
         {
-            if (!Clipboard.ContainsFileDropList()) return;
+            if (_quickPreviewMode || !Clipboard.ContainsFileDropList()) return;
             AddSpineObjectFromFileList(Clipboard.GetFileDropList().Cast<string>().ToArray());
         }
 
         /// <summary>
         /// 重新加载模型
         /// </summary>
-        public RelayCommand<IList?> Cmd_ReloadSpineObject => _cmd_ReloadSpineObject ??= new(ReloadSpineObject_Execute, CommandCanExecute.AtLeastOne);
+        public RelayCommand<IList?> Cmd_ReloadSpineObject => _cmd_ReloadSpineObject ??= new(
+            ReloadSpineObject_Execute,
+            args => !_quickPreviewMode && CommandCanExecute.AtLeastOne(args)
+        );
         private RelayCommand<IList?>? _cmd_ReloadSpineObject;
 
         private void ReloadSpineObject_Execute(IList? args)
         {
-            if (!CommandCanExecute.AtLeastOne(args)) return;
+            if (_quickPreviewMode || !CommandCanExecute.AtLeastOne(args)) return;
 
             if (args!.Count <= 1)
             {
@@ -699,6 +797,9 @@ namespace SpineViewer.ViewModels.Main
 
         #region 工作区参数实现
 
+        /// <summary>
+        /// 获取/设置已加载的模型列表 (工作区格式)
+        /// </summary>
         public List<SpineObjectWorkspaceConfigModel> LoadedSpineObjects
         {
             get
@@ -721,6 +822,13 @@ namespace SpineViewer.ViewModels.Main
 
         private void AddSpineObjectFromWorkspaceList(List<SpineObjectWorkspaceConfigModel> models)
         {
+            // 快速预览模式禁止外部添加模型
+            if (_quickPreviewMode)
+            {
+                _logger.Info("Skip adding spine objects in quick preview mode");
+                return;
+            }
+
             lock (_spineObjectModels.Lock)
             {
                 var spines = _spineObjectModels.ToArray();

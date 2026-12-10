@@ -272,7 +272,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Label Content="{DynamicResource Str_Proxy}" ToolTip="{DynamicResource Str_ProxyTooltip}"/>
-                                <hc:TextBox Grid.Column="1" Text="{Binding AppProxyUri}" 
+                                <hc:TextBox Grid.Column="1" Text="{Binding AppProxyUri, TargetNullValue=''}" 
                                             ToolTip="{DynamicResource Str_ProxyTooltip}" 
                                             hc:InfoElement.Placeholder="{DynamicResource Str_ProxyPlaceholder}"/>
                             </Grid>
