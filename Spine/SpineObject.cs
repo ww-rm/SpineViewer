@@ -1025,10 +1025,12 @@ namespace Spine
             if (_disposed) return;
             if (disposing)
             {
+                // XXX: 快速预览模式下, 当列表快速切换预览对象时, 高频触发 SFMLVertexBuffer.Dispose 方法时
+                // 有概率导致程序卡死后直接退出, 稳定复现, 但是经过测试此处不主动 Dispose 并未造成内存泄漏, 故注释掉
                 _data.Dispose();
-                _triangleVertices.Dispose();
-                _lineVertices.Dispose();
-                _rectLineVertices.Dispose();
+                //_triangleVertices.Dispose();
+                //_lineVertices.Dispose();
+                //_rectLineVertices.Dispose();
                 _circlePointShape.Dispose();
             }
             _disposed = true;
