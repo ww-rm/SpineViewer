@@ -98,6 +98,11 @@ namespace SpineRuntime43 {
 			sequence = new Sequence(other.sequence);
 		}
 
+		/// <summary>
+		/// <c>vertexOffsets = this.GetOffsets(slot.appliedPose)</c>
+		/// </summary>
+		public void ComputeWorldVertices(Slot slot, float[] worldVertices, int offset, int stride = 2) => ComputeWorldVertices(slot, GetOffsets(slot.appliedPose), worldVertices, offset, stride);
+
 		/// <summary><para>
 		/// Transforms the attachment's four vertices to world coordinates. If the attachment has a <see cref="Sequence"/> the region may
 		/// be changed.</para>

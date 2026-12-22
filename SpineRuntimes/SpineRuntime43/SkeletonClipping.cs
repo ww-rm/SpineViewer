@@ -50,6 +50,11 @@ namespace SpineRuntime43 {
 
 		public bool IsClipping { get { return clipAttachment != null; } }
 
+		/// <summary>
+		/// ͬ<c>skeleton = slot.skeleton</c>
+		/// </summary>
+		public int ClipStart(Slot slot, ClippingAttachment clip) => ClipStart(slot.skeleton, slot, clip);
+
 		public int ClipStart (Skeleton skeleton, Slot slot, ClippingAttachment clip) {
 			if (clipAttachment != null) return 0;
 			clipAttachment = clip;

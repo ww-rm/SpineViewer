@@ -84,6 +84,11 @@ namespace SpineRuntime43 {
 			worldVerticesLength = other.worldVerticesLength;
 		}
 
+		/// <summary>
+		/// <c>skeleton = slot.skeleton</c>
+		/// </summary>
+		public void ComputeWorldVertices(Slot slot, float[] worldVertices) => ComputeWorldVertices(slot.skeleton, slot, worldVertices);
+
 		public void ComputeWorldVertices (Skeleton skeleton, Slot slot, float[] worldVertices) {
 			ComputeWorldVertices(skeleton, slot, 0, worldVerticesLength, worldVertices, 0);
 		}
