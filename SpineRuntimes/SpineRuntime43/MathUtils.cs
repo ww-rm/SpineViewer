@@ -30,6 +30,7 @@
 //#define USE_FAST_SIN_COS_ATAN2_APPROXIMATIONS
 
 using System;
+using System.Runtime.CompilerServices;
 
 namespace SpineRuntime43 {
 	public static class MathUtils {
@@ -102,48 +103,53 @@ namespace SpineRuntime43 {
 			return y < 0f ? atan - PI : atan;
 		}
 #else
-		/// <summary>Returns the sine of a given angle in radians.</summary>
-		static public float Sin (float radians) {
-			return (float)Math.Sin(radians);
+        /// <summary>Returns the sine of a given angle in radians.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float Sin (float radians) {
+			return MathF.Sin(radians);
 		}
 
 		/// <summary>Returns the cosine of a given angle in radians.</summary>
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		static public float Cos (float radians) {
-			return (float)Math.Cos(radians);
+			return MathF.Cos(radians);
 		}
 
-		/// <summary>Returns the sine of a given angle in degrees.</summary>
-		static public float SinDeg (float degrees) {
-			return (float)Math.Sin(degrees * DegRad);
+        /// <summary>Returns the sine of a given angle in degrees.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float SinDeg (float degrees) {
+			return MathF.Sin(degrees * DegRad);
 		}
 
-		/// <summary>Returns the cosine of a given angle in degrees.</summary>
-		static public float CosDeg (float degrees) {
-			return (float)Math.Cos(degrees * DegRad);
+        /// <summary>Returns the cosine of a given angle in degrees.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float CosDeg (float degrees) {
+			return MathF.Cos(degrees * DegRad);
+		}
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float Atan2Deg (float y, float x) {
+			return MathF.Atan2(y, x) * RadDeg;
 		}
 
 
-		static public float Atan2Deg (float y, float x) {
-			return (float)Math.Atan2(y, x) * RadDeg;
-		}
-
-
-		/// <summary>Returns the atan2 using Math.Atan2.</summary>
-		static public float Atan2 (float y, float x) {
-			return (float)Math.Atan2(y, x);
+        /// <summary>Returns the atan2 using Math.Atan2.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float Atan2 (float y, float x) {
+			return MathF.Atan2(y, x);
 		}
 #endif
 		static public float Cbrt (float x) {
-			return x < 0f ? -(float)Math.Pow(-x, 1.0 / 3.0) : (float)Math.Pow(x, 1.0 / 3.0);
+			return x < 0f ? -MathF.Pow(-x, 1.0f / 3.0f) : MathF.Pow(x, 1.0f / 3.0f);
 		}
 
-		static public float Clamp (float value, float min, float max) {
-			if (value < min) return min;
-			if (value > max) return max;
-			return value;
-		}
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        static public float Clamp(float value, float min, float max)
+        {
+            return Math.Clamp(value, min, max);
+        }
 
-		static public float Clamp01 (float value) {
+        static public float Clamp01 (float value) {
 			if (value < 0) return 0;
 			if (value > 1) return 1;
 			return value;
@@ -154,10 +160,10 @@ namespace SpineRuntime43 {
 		}
 
 		static public float RandomTriangle (float min, float max, float mode) {
-			float u = (float)random.NextDouble();
+			float u = random.NextSingle();
 			float d = max - min;
-			if (u <= (mode - min) / d) return min + (float)Math.Sqrt(u * d * (mode - min));
-			return max - (float)Math.Sqrt((1 - u) * d * (max - mode));
+			if (u <= (mode - min) / d) return min + MathF.Sqrt(u * d * (mode - min));
+			return max - MathF.Sqrt((1 - u) * d * (max - mode));
 		}
 	}
 }
