@@ -13,7 +13,7 @@ using Spine.Interfaces.Attachments;
 
 namespace Spine.Implementations.V43
 {
-    [SpineImplementation(4, 2)]
+    [SpineImplementation(4, 3)]
     internal sealed class SpineObjectData43 : SpineObjectData
     {
         private readonly Atlas? _atlas = null;
