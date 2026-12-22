@@ -21,7 +21,8 @@ namespace Spine.Implementations
         SpineRuntime38.TextureLoader,
         SpineRuntime40.TextureLoader,
         SpineRuntime41.TextureLoader,
-        SpineRuntime42.TextureLoader
+        SpineRuntime42.TextureLoader,
+        SpineRuntime43.TextureLoader
     {
         private static readonly Logger _logger = LogManager.GetCurrentClassLogger();
 
@@ -466,6 +467,51 @@ namespace Spine.Implementations
                 case SpineRuntime42.TextureFilter.MipMapLinearNearest:
                 case SpineRuntime42.TextureFilter.MipMapNearestLinear:
                 case SpineRuntime42.TextureFilter.MipMapLinearLinear:
+                    texture.Smooth = true;
+                    texture.GenerateMipmap();
+                    break;
+            }
+
+            if (ForceNearest) texture.Smooth = false;
+            if (ForceMipmap) texture.GenerateMipmap();
+
+            page.rendererObject = texture;
+
+            // 有些旧的 atlas 会省略 size 行, 这时需要在读取纹理时赋值
+            if (page.width <= 0 || page.height <= 0)
+            {
+                var texSize = texture.Size;
+                page.width = (int)texSize.X;
+                page.height = (int)texSize.Y;
+            }
+        }
+
+        public virtual void Load(SpineRuntime43.AtlasPage page, string path)
+        {
+            var texture = ReadTexture(path);
+            if (texture == null)
+                return;
+
+            if (page.magFilter == SpineRuntime43.TextureFilter.Linear)
+            {
+                texture.Smooth = true;
+            }
+            if (page.uWrap == SpineRuntime43.TextureWrap.Repeat && page.vWrap == SpineRuntime43.TextureWrap.Repeat)
+            {
+                texture.Repeated = true;
+            }
+            switch (page.minFilter)
+            {
+                case SpineRuntime43.TextureFilter.Linear:
+                    texture.Smooth = true;
+                    break;
+                case SpineRuntime43.TextureFilter.MipMap:
+                case SpineRuntime43.TextureFilter.MipMapNearestNearest:
+                    texture.GenerateMipmap();
+                    break;
+                case SpineRuntime43.TextureFilter.MipMapLinearNearest:
+                case SpineRuntime43.TextureFilter.MipMapNearestLinear:
+                case SpineRuntime43.TextureFilter.MipMapLinearLinear:
                     texture.Smooth = true;
                     texture.GenerateMipmap();
                     break;

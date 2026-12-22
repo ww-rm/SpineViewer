@@ -40,5 +40,6 @@
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime40\SpineRuntime40.csproj" />
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime41\SpineRuntime41.csproj" />
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime42\SpineRuntime42.csproj" />
+      <ProjectReference Include="..\SpineRuntimes\SpineRuntime43\SpineRuntime43.csproj" />
     </ItemGroup>
 </Project>
