@@ -27,6 +27,7 @@ namespace Spine
         public static readonly SpineVersion V40 = new(typeof(SpineRuntime40.Skeleton));
         public static readonly SpineVersion V41 = new(typeof(SpineRuntime41.Skeleton));
         public static readonly SpineVersion V42 = new(typeof(SpineRuntime42.Skeleton));
+        public static readonly SpineVersion V43 = new(typeof(SpineRuntime43.Skeleton));
 
         /// <summary>
         /// 所有可用的版本
