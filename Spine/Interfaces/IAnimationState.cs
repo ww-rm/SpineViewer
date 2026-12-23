@@ -60,9 +60,9 @@ namespace Spine.Interfaces
         public void Apply(ISkeleton skeleton);
 
         /// <summary>
-        /// 获取指定轨道当前播放条目, 可能返回 null
+        /// 获取指定轨道当前播放条目，可能返回 null。
         /// </summary>
-        public ITrackEntry? GetCurrent(int index);
+        public ITrackEntry? GetTrack(int index);
 
         /// <summary>
         /// 清除指定轨道

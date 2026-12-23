@@ -185,14 +185,14 @@ namespace Spine
                     case IRegionAttachment regionAttachment:
                         _ = regionAttachment.ComputeWorldVertices(self, ref vertices);
                         triangles = regionAttachment.Triangles;
-                        uvs = regionAttachment.UVs;
-                        tex = regionAttachment.RendererObject;
+                        uvs = regionAttachment.GetUVs(self);
+                        tex = regionAttachment.GetRendererObject(self);
                         break;
                     case IMeshAttachment meshAttachment:
                         _ = meshAttachment.ComputeWorldVertices(self, ref vertices);
                         triangles = meshAttachment.Triangles;
-                        uvs = meshAttachment.UVs;
-                        tex = meshAttachment.RendererObject;
+                        uvs = meshAttachment.GetUVs(self);
+                        tex = meshAttachment.GetRendererObject(self);
                         break;
                     default:
                         return false;

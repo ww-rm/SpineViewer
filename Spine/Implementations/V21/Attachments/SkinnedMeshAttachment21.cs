@@ -35,9 +35,9 @@ namespace Spine.Implementations.V21.Attachments
         public float B { get => _o.B; set => _o.B = value; }
         public float A { get => _o.A; set => _o.A = value; }
 
-        public SFML.Graphics.Texture RendererObject => (SFML.Graphics.Texture)((AtlasRegion)_o.RendererObject).page.rendererObject;
+        public SFML.Graphics.Texture GetRendererObject(ISlot slot) => (SFML.Graphics.Texture)((AtlasRegion)_o.RendererObject).page.rendererObject;
 
-        public float[] UVs => _o.UVs ?? _o.RegionUVs;
+        public float[] GetUVs(ISlot slot) => _o.UVs ?? _o.RegionUVs;
 
         public int[] Triangles => _o.Triangles;
 
