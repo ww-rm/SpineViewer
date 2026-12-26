@@ -22,7 +22,7 @@ namespace Spine.Implementations.V43
         public bool Active => _o.Active;
         public float Length => _o.Data.Length;
         public float WorldX => _o.Pose.WorldX;
-        public float WorldY => _o.Pose.WorldX;
+        public float WorldY => _o.Pose.WorldY;
         public float A => _o.Pose.A;
         public float B => _o.Pose.B;
         public float C => _o.Pose.C;
