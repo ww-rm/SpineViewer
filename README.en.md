@@ -16,7 +16,7 @@ The interface supports Chinese, English, and Japanese, and a `SpineViewerCLI` co
 
 ## Core Features
 
-- Supports Spine `2.1.x`, `3.4.x` through `4.2.x` skeleton files
+- Supports Spine `2.1.x`, `3.4.x` through `4.3.x` skeleton files
 - Supports importing multiple models and batch selection, animation tracks, skins, slot visibility, and render settings
 - Supports canvas zooming, panning, rotation, debug rendering, and model centering or focusing
 - Supports local asset directories and GitHub asset repository browsing, downloading, and preview-image management
