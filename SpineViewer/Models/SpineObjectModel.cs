@@ -230,7 +230,7 @@ namespace SpineViewer.Models
 
         public string? GetAnimation(int index)
         {
-            lock (_lock) return _spineObject.AnimationState.GetCurrent(index)?.Animation.Name;
+            lock (_lock) return _spineObject.AnimationState.GetTrack(index)?.Animation.Name;
         }
 
         /// <summary>
@@ -245,7 +245,7 @@ namespace SpineViewer.Models
                 if (_spineObject.Data.AnimationsByName.ContainsKey(name))
                 {
                     // 需要记录之前的轨道属性值并还原
-                    if (_spineObject.AnimationState.GetCurrent(index) is ITrackEntry entry)
+                    if (_spineObject.AnimationState.GetTrack(index) is ITrackEntry entry)
                     {
                         lastTimeScale = entry.TimeScale;
                         lastAlpha = entry.Alpha;
@@ -265,14 +265,14 @@ namespace SpineViewer.Models
 
         public float GetTrackTimeScale(int index)
         {
-            lock (_lock) return _spineObject.AnimationState.GetCurrent(index)?.TimeScale ?? 1;
+            lock (_lock) return _spineObject.AnimationState.GetTrack(index)?.TimeScale ?? 1;
         }
 
         public void SetTrackTimeScale(int index, float scale)
         {
             lock (_lock)
             {
-                if (_spineObject.AnimationState.GetCurrent(index) is ITrackEntry entry)
+                if (_spineObject.AnimationState.GetTrack(index) is ITrackEntry entry)
                 {
                     entry.TimeScale = Math.Clamp(scale, 0.01f, 100f);
                 }
@@ -281,14 +281,14 @@ namespace SpineViewer.Models
 
         public float GetTrackAlpha(int index)
         {
-            lock (_lock) return _spineObject.AnimationState.GetCurrent(index)?.Alpha ?? 1;
+            lock (_lock) return _spineObject.AnimationState.GetTrack(index)?.Alpha ?? 1;
         }
 
         public void SetTrackAlpha(int index, float alpha)
         {
             lock (_lock)
             {
-                if (_spineObject.AnimationState.GetCurrent(index) is ITrackEntry entry)
+                if (_spineObject.AnimationState.GetTrack(index) is ITrackEntry entry)
                 {
                     entry.Alpha = Math.Clamp(alpha, 0f, 1f);
                 }

@@ -22,6 +22,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpineRuntime42", "SpineRuntimes\SpineRuntime42\SpineRuntime42.csproj", "{1D96AAF6-AB7B-8050-4C7E-03431778628F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SpineRuntimes", "SpineRuntimes", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		SpineRuntimes\README.md = SpineRuntimes\README.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{9FA3D6BD-1EC1-3BA5-80CB-CE02773A58D5}"
 	ProjectSection(SolutionItems) = preProject
@@ -45,6 +48,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpineRuntime34", "SpineRuntimes\SpineRuntime34\SpineRuntime34.csproj", "{348605F7-3FF4-1DE0-4B91-7AEFE7BC5C55}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PsdWriter", "PsdWriter\PsdWriter.csproj", "{0D4EDF29-EE06-BC70-92D2-11B3ED6654E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpineRuntime43", "SpineRuntimes\SpineRuntime43\SpineRuntime43.csproj", "{24EE0CCA-4F39-992A-D082-2E3C7C89141F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -112,6 +117,10 @@ Global
 		{0D4EDF29-EE06-BC70-92D2-11B3ED6654E7}.Debug|x64.Build.0 = Debug|x64
 		{0D4EDF29-EE06-BC70-92D2-11B3ED6654E7}.Release|x64.ActiveCfg = Release|x64
 		{0D4EDF29-EE06-BC70-92D2-11B3ED6654E7}.Release|x64.Build.0 = Release|x64
+		{24EE0CCA-4F39-992A-D082-2E3C7C89141F}.Debug|x64.ActiveCfg = Debug|x64
+		{24EE0CCA-4F39-992A-D082-2E3C7C89141F}.Debug|x64.Build.0 = Debug|x64
+		{24EE0CCA-4F39-992A-D082-2E3C7C89141F}.Release|x64.ActiveCfg = Release|x64
+		{24EE0CCA-4F39-992A-D082-2E3C7C89141F}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -126,6 +135,7 @@ Global
 		{1D96AAF6-AB7B-8050-4C7E-03431778628F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{D3B9B1A7-A393-1431-C546-C2E75F0AC48D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{348605F7-3FF4-1DE0-4B91-7AEFE7BC5C55} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{24EE0CCA-4F39-992A-D082-2E3C7C89141F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5A2E5CD1-A083-41D8-9621-30945603AEAA}

@@ -18,7 +18,8 @@ namespace Spine.Implementations
         SpineRuntime38.Attachments.AttachmentLoader,
         SpineRuntime40.AttachmentLoader,
         SpineRuntime41.AttachmentLoader,
-        SpineRuntime42.AttachmentLoader
+        SpineRuntime42.AttachmentLoader,
+        SpineRuntime43.AttachmentLoader
     {
         /// <summary>
         /// 默认的全局空附件加载器
@@ -81,5 +82,12 @@ namespace Spine.Implementations
         public SpineRuntime42.RegionAttachment NewRegionAttachment(SpineRuntime42.Skin skin, string name, string path, SpineRuntime42.Sequence sequence) => new(name);
         public SpineRuntime42.PointAttachment NewPointAttachment(SpineRuntime42.Skin skin, string name) => new(name);
         public SpineRuntime42.ClippingAttachment NewClippingAttachment(SpineRuntime42.Skin skin, string name) => new(name);
+
+        public SpineRuntime43.BoundingBoxAttachment NewBoundingBoxAttachment(SpineRuntime43.Skin skin, string placeholder, string name) => new(name);
+        public SpineRuntime43.MeshAttachment NewMeshAttachment(SpineRuntime43.Skin skin, string placeholder, string name, string path, SpineRuntime43.Sequence sequence) => new(name, sequence);
+        public SpineRuntime43.PathAttachment NewPathAttachment(SpineRuntime43.Skin skin, string placeholder, string name) => new(name);
+        public SpineRuntime43.RegionAttachment NewRegionAttachment(SpineRuntime43.Skin skin, string placeholder, string name, string path, SpineRuntime43.Sequence sequence) => new(name, sequence);
+        public SpineRuntime43.PointAttachment NewPointAttachment(SpineRuntime43.Skin skin, string placeholder, string name) => new(name);
+        public SpineRuntime43.ClippingAttachment NewClippingAttachment(SpineRuntime43.Skin skin, string placeholder, string name) => new(name);
     }
 }

@@ -540,26 +540,26 @@ namespace Spine
                         worldVertices = _worldVertices;
                         triangles = regionAttachment.Triangles;
                         trianglesLength = triangles.Length;
-                        uvs = regionAttachment.UVs;
+                        uvs = regionAttachment.GetUVs(slot);
                         tintR *= regionAttachment.R;
                         tintG *= regionAttachment.G;
                         tintB *= regionAttachment.B;
                         tintA *= regionAttachment.A;
 
                         // NOTE: RenderObject 的获取要在 ComputeWorldVertices 发生之后, 否则可能存在某些 Region 尚未被赋值产生 null 引用报错
-                        texture = regionAttachment.RendererObject;
+                        texture = regionAttachment.GetRendererObject(slot);
                         break;
                     case IMeshAttachment meshAttachment:
                         worldVerticesLength = meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
                         worldVertices = _worldVertices;
                         triangles = meshAttachment.Triangles;
                         trianglesLength = triangles.Length;
-                        uvs = meshAttachment.UVs;
+                        uvs = meshAttachment.GetUVs(slot);
                         tintR *= meshAttachment.R;
                         tintG *= meshAttachment.G;
                         tintB *= meshAttachment.B;
                         tintA *= meshAttachment.A;
-                        texture = meshAttachment.RendererObject;
+                        texture = meshAttachment.GetRendererObject(slot);
                         break;
                     case IClippingAttachment clippingAttachment:
                         _clippingForTexDraw.ClipStart(slot, clippingAttachment);
@@ -925,26 +925,26 @@ namespace Spine
                         worldVertices = _worldVertices;
                         triangles = regionAttachment.Triangles;
                         trianglesLength = triangles.Length;
-                        uvs = regionAttachment.UVs;
+                        uvs = regionAttachment.GetUVs(slot);
                         tintR *= regionAttachment.R;
                         tintG *= regionAttachment.G;
                         tintB *= regionAttachment.B;
                         tintA *= regionAttachment.A;
 
                         // NOTE: RenderObject 的获取要在 ComputeWorldVertices 发生之后, 否则可能存在某些 Region 尚未被赋值产生 null 引用报错
-                        states.Texture = regionAttachment.RendererObject;
+                        states.Texture = regionAttachment.GetRendererObject(slot);
                         break;
                     case IMeshAttachment meshAttachment:
                         worldVerticesLength = meshAttachment.ComputeWorldVertices(slot, ref _worldVertices);
                         worldVertices = _worldVertices;
                         triangles = meshAttachment.Triangles;
                         trianglesLength = triangles.Length;
-                        uvs = meshAttachment.UVs;
+                        uvs = meshAttachment.GetUVs(slot);
                         tintR *= meshAttachment.R;
                         tintG *= meshAttachment.G;
                         tintB *= meshAttachment.B;
                         tintA *= meshAttachment.A;
-                        states.Texture = meshAttachment.RendererObject;
+                        states.Texture = meshAttachment.GetRendererObject(slot);
                         break;
                     case IClippingAttachment clippingAttachment:
                         _clippingForIterDraw.ClipStart(slot, clippingAttachment);

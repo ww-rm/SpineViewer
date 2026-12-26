@@ -11,7 +11,7 @@
         <BaseOutputPath>$(SolutionDir)out</BaseOutputPath>
         <OutputPath>$(BaseOutputPath)\$(Configuration)\$(PlatformTarget)</OutputPath>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-        <Version>0.17.0</Version>
+        <Version>0.17.1</Version>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -40,5 +40,6 @@
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime40\SpineRuntime40.csproj" />
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime41\SpineRuntime41.csproj" />
       <ProjectReference Include="..\SpineRuntimes\SpineRuntime42\SpineRuntime42.csproj" />
+      <ProjectReference Include="..\SpineRuntimes\SpineRuntime43\SpineRuntime43.csproj" />
     </ItemGroup>
 </Project>

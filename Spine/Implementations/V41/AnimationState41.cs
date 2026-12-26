@@ -191,7 +191,7 @@ namespace Spine.Implementations.V41
 
         public IEnumerable<ITrackEntry?> IterTracks() => _o.Tracks.Select(t => t is null ? null : GetTrackEntry(t));
 
-        public ITrackEntry? GetCurrent(int index) { var t = _o.GetCurrent(index); return t is null ? null : GetTrackEntry(t); }
+        public ITrackEntry? GetTrack(int index) { var t = _o.GetCurrent(index); return t is null ? null : GetTrackEntry(t); }
 
         public void ClearTrack(int index) => _o.ClearTrack(index);
 

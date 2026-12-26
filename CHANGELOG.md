@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v0.17.1
+
+- 增加 spine v4.3 版本适配
+- 修改 Spine 库中部分接口
+
 ## v0.17.0
 
 - 增加 GitHub 资源库面板
