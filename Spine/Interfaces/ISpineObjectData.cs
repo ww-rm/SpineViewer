@@ -48,5 +48,25 @@ namespace Spine.Interfaces
         /// 默认的动画过渡时长
         /// </summary>
         public float DefaultMix { get; set; }
+
+        /// <summary>
+        /// 创建 skeleton
+        /// </summary>
+        public ISkeleton CreateSkeleton();
+
+        /// <summary>
+        /// 创建 animationState
+        /// </summary>
+        public IAnimationState CreateAnimationState();
+
+        /// <summary>
+        /// 创建 skeletonClipping
+        /// </summary>
+        public ISkeletonClipping CreateSkeletonClipping();
+
+        /// <summary>
+        /// 创建空皮肤
+        /// </summary>
+        public ISkin CreateSkin(string name);
     }
 }
