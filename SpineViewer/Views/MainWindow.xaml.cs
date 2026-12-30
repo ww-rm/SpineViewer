@@ -108,6 +108,11 @@ public partial class MainWindow : Window
         var exStyle = User32.GetWindowLong(handle, User32.GWL_EXSTYLE) | User32.WS_EX_TOOLWINDOW;
         User32.SetWindowLong(handle, User32.GWL_STYLE, style);
         User32.SetWindowLong(handle, User32.GWL_EXSTYLE, exStyle);
+        
+        if (!Dwmapi.EnableBlurBehindWindow(_wallpaperRenderWindow.SystemHandle))
+        {
+            _logger.Warn("Failed to enable transparent wallpaper mode");
+        }
 
         DataContext = _vm = new(_renderPanel, _wallpaperRenderWindow);
 
@@ -930,11 +935,11 @@ public partial class MainWindow : Window
     #endregion
 
 
-    private async void DebugMenuItem_Click(object sender, RoutedEventArgs e)
+    private void DebugMenuItem_Click(object sender, RoutedEventArgs e)
     {
 #if DEBUG
-        var c = GitHubService.GetClient();
-        var r = await c.Repository.Get("ww-rm", "SpineViewer");
+        var a = new int[3] { 1, 2, 3 };
+        var c = Array.IndexOf(a, null);
 
 
 #endif
