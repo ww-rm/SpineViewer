@@ -146,6 +146,9 @@ namespace SpineViewer.Models
         private uint _wallpaperMaxFps = 30;
 
         [ObservableProperty]
+        private bool _wallpaperUseBackgroundColor;
+
+        [ObservableProperty]
         private bool _closeToTray;
 
         [ObservableProperty]

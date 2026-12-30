@@ -348,6 +348,15 @@
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
                                 <Label Content="{DynamicResource Str_CloseToTray}"/>
                                 <ToggleButton Grid.Column="1" IsChecked="{Binding CloseToTray}"/>
                             </Grid>

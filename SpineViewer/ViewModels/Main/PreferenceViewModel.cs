@@ -141,6 +141,7 @@ namespace SpineViewer.ViewModels.Main
                     MaxParallelism = MaxParallelism,
                     WallpaperView = WallpaperView,
                     WallpaperMaxFps = WallpaperMaxFps,
+                    WallpaperUseBackgroundColor = WallpaperUseBackgroundColor,
                     CloseToTray = CloseToTray,
                     AutoRun = AutoRun,
                     AutoRunWorkspaceConfigPath = AutoRunWorkspaceConfigPath,
@@ -184,6 +185,7 @@ namespace SpineViewer.ViewModels.Main
                 MaxParallelism = value.MaxParallelism;
                 WallpaperView = value.WallpaperView;
                 WallpaperMaxFps = value.WallpaperMaxFps;
+                WallpaperUseBackgroundColor = value.WallpaperUseBackgroundColor;
                 CloseToTray = value.CloseToTray;
                 AutoRun = value.AutoRun;
                 AutoRunWorkspaceConfigPath = value.AutoRunWorkspaceConfigPath;
@@ -382,6 +384,12 @@ namespace SpineViewer.ViewModels.Main
         {
             get => _vmMain.SFMLRendererViewModel.WallpaperMaxFps;
             set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperMaxFps, value, v => _vmMain.SFMLRendererViewModel.WallpaperMaxFps = v);
+        }
+
+        public bool WallpaperUseBackgroundColor
+        {
+            get => _vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor;
+            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor, value, v => _vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor = v);
         }
 
         public bool CloseToTray

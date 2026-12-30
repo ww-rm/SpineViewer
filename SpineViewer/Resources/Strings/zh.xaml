@@ -134,6 +134,8 @@
     <s:String x:Key="Str_WallpaperView">桌面投影</s:String>
     <s:String x:Key="Str_WallpaperMaxFps">桌面投影最大帧率</s:String>
     <s:String x:Key="Str_WallpaperMaxFpsTooltip">桌面投影的最大帧率，设置为 0 时则无帧率限制</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColor">桌面投影使用背景颜色</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColorTooltip">启用后，桌面投影使用预览面板上的背景颜色而不是透明背景</s:String>
     <s:String x:Key="Str_RenderSelectedOnly">仅渲染选中</s:String>
     <s:String x:Key="Str_HighlightSelectedModel">突出显示选中模型</s:String>
     <s:String x:Key="Str_HighlightSelectedModelTooltip">为选中模型绘制一个半透明背景</s:String>

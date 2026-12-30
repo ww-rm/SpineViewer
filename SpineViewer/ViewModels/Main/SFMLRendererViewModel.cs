@@ -166,12 +166,6 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(_renderer.MaxFps, value, v => _renderer.MaxFps = value);
         }
 
-        public uint WallpaperMaxFps
-        {
-            get => _wallpaperRenderer.MaxFps;
-            set => SetProperty(_wallpaperRenderer.MaxFps, value, v => _wallpaperRenderer.MaxFps = value);
-        }
-
         /// <summary>
         /// 逻辑帧内最大并行计算度, -1 使用 <see cref="Environment.ProcessorCount"/> - 1, 0 关闭并行.
         /// </summary>
@@ -193,12 +187,6 @@ namespace SpineViewer.ViewModels.Main
 
         private float _accumFpsTime;
         private int _accumFpsCount;
-
-        public float WallpaperRealTimeFps => _wallpaperRealTimeFps;
-        private float _wallpaperRealTimeFps;
-
-        private int _accumWallpaperFpsCount;
-        private readonly object _accumWallpaperFpsCountLock = new();
 
         public float Speed
         {
@@ -309,16 +297,6 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(ref _highlightSelectedModel, value);
         }
         private bool _highlightSelectedModel = true;
-
-        /// <summary>
-        /// 启用桌面投影
-        /// </summary>
-        public bool WallpaperView
-        {
-            get => _wallpaperView;
-            set => SetProperty(ref _wallpaperView, value);
-        }
-        private bool _wallpaperView;
 
         public bool IsUpdating
         {
@@ -722,6 +700,40 @@ namespace SpineViewer.ViewModels.Main
             _accumFpsCount++;
         }
 
+        #region WallpaperView
+
+        /// <summary>
+        /// 启用桌面投影
+        /// </summary>
+        public bool WallpaperView
+        {
+            get => _wallpaperView;
+            set => SetProperty(ref _wallpaperView, value);
+        }
+        private bool _wallpaperView;
+
+        public uint WallpaperMaxFps
+        {
+            get => _wallpaperRenderer.MaxFps;
+            set => SetProperty(_wallpaperRenderer.MaxFps, value, v => _wallpaperRenderer.MaxFps = value);
+        }
+
+        public float WallpaperRealTimeFps => _wallpaperRealTimeFps;
+        private float _wallpaperRealTimeFps;
+
+        private int _accumWallpaperFpsCount;
+        private readonly object _accumWallpaperFpsCountLock = new();
+
+        /// <summary>
+        /// 桌面壁纸是否使用背景颜色而不是透明背景
+        /// </summary>
+        public bool WallpaperUseBackgroundColor
+        {
+            get => _wallpaperUseBackgroundColor;
+            set => _wallpaperUseBackgroundColor = value;
+        }
+        private bool _wallpaperUseBackgroundColor;
+
         private void WallpaperRenderTask()
         {
             try
@@ -740,7 +752,7 @@ namespace SpineViewer.ViewModels.Main
                     _wallpaperRenderer.SetView(view);
 
                     // 清除背景
-                    _wallpaperRenderer.Clear(_backgroundColor);
+                    _wallpaperRenderer.Clear(_wallpaperUseBackgroundColor ? _backgroundColor : SFML.Graphics.Color.Transparent);
 
                     // 渲染背景
                     lock (_bgLock)
@@ -792,6 +804,8 @@ namespace SpineViewer.ViewModels.Main
                 _wallpaperRenderer.SetActive(false);
             }
         }
+
+        #endregion
 
         public RendererWorkspaceConfigModel WorkspaceConfig
         {
