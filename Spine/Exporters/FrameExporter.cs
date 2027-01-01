@@ -30,7 +30,7 @@ namespace Spine.Exporters
                         _format = value;
                         break;
                     default:
-                        _logger.Warn("Omit unsupported exporter format: {0}", value);
+                        _logger.Warn("Ignore unsupported exporter format: {0}", value);
                         break;
                 }
             }

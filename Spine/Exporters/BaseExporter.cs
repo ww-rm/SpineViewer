@@ -116,7 +116,7 @@ namespace Spine.Exporters
                 value.Y = value.Y >> 1 << 1;
                 if (value.X <= 0 || value.Y <= 0)
                 {
-                    _logger.Warn("Omit invalid exporter resolution: {0}", value);
+                    _logger.Warn("Ignore invalid exporter resolution: {0}", value);
                     return;
                 }
                 _resolution = value;

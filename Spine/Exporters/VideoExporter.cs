@@ -66,7 +66,7 @@ namespace Spine.Exporters
             {
                 if (value < 0)
                 {
-                    _logger.Warn("Omit invalid duration: {0}", value);
+                    _logger.Warn("Ignore invalid duration: {0}", value);
                     return;
                 }
                 _duration = value;
@@ -84,7 +84,7 @@ namespace Spine.Exporters
             {
                 if (value <= 0)
                 {
-                    _logger.Warn("Omit invalid fps: {0}", value);
+                    _logger.Warn("Ignore invalid fps: {0}", value);
                     return;
                 }
                 _fps = value;
@@ -99,7 +99,7 @@ namespace Spine.Exporters
             {
                 if (_speed <= 0)
                 {
-                    _logger.Warn("Omit invalid speed: {0}", value);
+                    _logger.Warn("Ignore invalid speed: {0}", value);
                     return;
                 }
                 _speed = value;
