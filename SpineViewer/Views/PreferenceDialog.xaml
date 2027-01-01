@@ -289,9 +289,98 @@
                                                 ShowEyeButton="True"
                                                 hc:InfoElement.Placeholder="{DynamicResource Str_GitHubTokenPlaceholder}"/>
                             </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_AssetsDownloadDirectory}"/>
+                                <DockPanel Grid.Column="1">
+                                    <Button DockPanel.Dock="Right"
+                                            Content="..."
+                                            Command="{Binding Cmd_SelectAssetsDownloadDirectory}"/>
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding AssetsDownloadDirectory}"/>
+                                </DockPanel>
+                            </Grid>
                         </StackPanel>
                     </GroupBox>
 
+                    <GroupBox Header="{DynamicResource Str_WallpaperPreference}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_WallpaperView}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding WallpaperView}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_WallpaperMaxFps}" ToolTip="{DynamicResource Str_WallpaperMaxFpsTooltip}"/>
+                                <TextBox Grid.Column="1" Text="{Binding WallpaperMaxFps}"  ToolTip="{DynamicResource Str_WallpaperMaxFpsTooltip}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_EnableMouseTracker}" ToolTip="{DynamicResource Str_EnableMouseTrackerTooltip}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding EnableMouseTracker}" ToolTip="{DynamicResource Str_EnableMouseTrackerTooltip}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_CloseToTray}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding CloseToTray}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_AutoRun}"/>
+                                <ToggleButton Grid.Column="1" IsChecked="{Binding AutoRun}"/>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{DynamicResource Str_AutoRunWorkspaceConfigPath}" 
+                                       ToolTip="{DynamicResource Str_AutoRunWorkspaceConfigPathTooltip}"/>
+                                <DockPanel Grid.Column="1" IsEnabled="{Binding AutoRun}">
+                                    <Button DockPanel.Dock="Right" 
+                                            Content="..." 
+                                            Command="{Binding Cmd_SelectAutoRunWorkspaceConfigPath}"/>
+                                    <TextBox Grid.Column="1" Text="{Binding AutoRunWorkspaceConfigPath}" 
+                                             ToolTip="{DynamicResource Str_AutoRunWorkspaceConfigPathTooltip}"/>
+                                </DockPanel>
+                            </Grid>
+                        </StackPanel>
+                    </GroupBox>
+                    
                     <GroupBox Header="{DynamicResource Str_AppPreference}">
                         <StackPanel>
                             <Grid>
@@ -325,67 +414,7 @@
                                 <TextBox Grid.Column="1" Text="{Binding MaxParallelism}"  ToolTip="{DynamicResource Str_MaxParallelismTooltip}"/>
                             </Grid>
 
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_WallpaperView}"/>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding WallpaperView}"/>
-                            </Grid>
-
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_WallpaperMaxFps}" ToolTip="{DynamicResource Str_WallpaperMaxFpsTooltip}"/>
-                                <TextBox Grid.Column="1" Text="{Binding WallpaperMaxFps}"  ToolTip="{DynamicResource Str_WallpaperMaxFpsTooltip}"/>
-                            </Grid>
-
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding WallpaperUseBackgroundColor}" ToolTip="{DynamicResource Str_WallpaperUseBackgroundColorTooltip}"/>
-                            </Grid>
-
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_CloseToTray}"/>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding CloseToTray}"/>
-                            </Grid>
-
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_AutoRun}"/>
-                                <ToggleButton Grid.Column="1" IsChecked="{Binding AutoRun}"/>
-                            </Grid>
                             
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_AutoRunWorkspaceConfigPath}"
-                                       ToolTip="{DynamicResource Str_AutoRunWorkspaceConfigPathTooltip}"/>
-                                <DockPanel Grid.Column="1" IsEnabled="{Binding AutoRun}">
-                                    <Button DockPanel.Dock="Right"
-                                            Content="..."
-                                            Command="{Binding Cmd_SelectAutoRunWorkspaceConfigPath}"/>
-                                    <TextBox Grid.Column="1"
-                                             Text="{Binding AutoRunWorkspaceConfigPath}"
-                                             ToolTip="{DynamicResource Str_AutoRunWorkspaceConfigPathTooltip}"/>
-                                </DockPanel>
-                            </Grid>
 
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -396,20 +425,6 @@
                                 <ToggleButton Grid.Column="1" IsChecked="{Binding AssociateFileSuffix}"/>
                             </Grid>
 
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="LabelCol"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Label Content="{DynamicResource Str_AssetsDownloadDirectory}"/>
-                                <DockPanel Grid.Column="1">
-                                    <Button DockPanel.Dock="Right"
-                                            Content="..."
-                                            Command="{Binding Cmd_SelectAssetsDownloadDirectory}"/>
-                                    <TextBox Grid.Column="1"
-                                             Text="{Binding AssetsDownloadDirectory}"/>
-                                </DockPanel>
-                            </Grid>
                         </StackPanel>
                     </GroupBox>
                 </StackPanel>

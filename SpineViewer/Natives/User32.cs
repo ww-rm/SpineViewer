@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace SpineViewer.Natives
 {
@@ -258,6 +257,21 @@ namespace SpineViewer.Natives
         [DllImport("user32.dll", SetLastError = true)]
         private static extern int GetClassName(nint hWnd, StringBuilder lpClassName, int nMaxCount);
 
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool GetCursorPos(out POINT lpPoint);
+
+        public static bool GetMouseScreenPosition(out int x, out int y)
+        {
+            if (GetCursorPos(out POINT point))
+            {
+                x = point.x;
+                y = point.y;
+                return true;
+            }
+            x = y = 0;
+            return false;
+        }
+
         public static string GetWindowClassName(nint hWnd)
         {
             var sb = new StringBuilder(256);
@@ -353,22 +367,44 @@ namespace SpineViewer.Natives
             return false;
         }
 
-        public static bool GetPrimaryScreenResolution(out uint width, out uint height)
+        public static bool GetPrimaryScreenRect(out int left, out int top, out int right, out int bottom)
         {
             nint hMon = MonitorFromWindow(nint.Zero, MONITOR_DEFAULTTOPRIMARY);
 
             var mi = new MONITORINFOEX { cbSize = (uint)Marshal.SizeOf<MONITORINFOEX>() };
             if (GetMonitorInfo(hMon, ref mi))
             {
-                int widthPx = mi.rcMonitor.Right - mi.rcMonitor.Left;
-                int heightPx = mi.rcMonitor.Bottom - mi.rcMonitor.Top;
-                width = (uint)widthPx;
-                height = (uint)heightPx;
+                left = mi.rcMonitor.Left;
+                top = mi.rcMonitor.Top;
+                right = mi.rcMonitor.Right;
+                bottom = mi.rcMonitor.Bottom;
+                return true;
+            }
+            left = top = right = bottom = 0;
+            return false;
+        }
+
+        public static bool GetPrimaryScreenResolution(out uint width, out uint height)
+        {
+            if (GetPrimaryScreenRect(out var left, out var top, out var right, out var bottom))
+            {
+                width = (uint)(right - left);
+                height = (uint)(bottom - top);
                 return true;
             }
             width = height = 0;
             return false;
         }
+
+        //public static int GetMonitorCount()
+        //{
+        //    throw new NotImplementedException();
+        //}
+
+        //public static bool GetScreenRect(int index, out int left, out int top, out int right, out int bottom)
+        //{
+        //    throw new NotImplementedException();
+        //}
 
         public static IEnumerable<nint> EnumDirectChildWindow(nint parent)
         {

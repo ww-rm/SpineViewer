@@ -458,6 +458,9 @@ public partial class MainWindow : Window
                     return;
                 }
 
+                // XXX: 目前仅支持设置在主屏幕上, 即 left-top 坐标为 (0, 0) 的那个显示器
+                // 投影窗口设置为桌面子窗口, 位置默认位于 (0, 0), 只需调整大小与主屏幕相同
+
                 User32.GetPrimaryScreenResolution(out var sw, out var sh);
                 _vm.SFMLRendererViewModel.SetResolution(sw, sh);
 

@@ -99,28 +99,6 @@ namespace SpineViewer.Models
 
         #region 网络连接选项
 
-        [ObservableProperty]
-        private Uri? _appProxyUri;
-
-        public string? GitHubToken
-        {
-            get => _gitHubToken;
-            set => SetProperty(ref _gitHubToken, value?.Trim());
-        }
-        private string? _gitHubToken;
-
-        #endregion
-
-        #region 应用程序选项
-
-        public RelayCommand Cmd_SelectAutoRunWorkspaceConfigPath => _cmd_SelectAutoRunWorkspaceConfigPath ??= new(() =>
-        {
-            if (!DialogService.ShowOpenJsonDialog(out var fileName))
-                return;
-            AutoRunWorkspaceConfigPath = fileName;
-        });
-        private RelayCommand? _cmd_SelectAutoRunWorkspaceConfigPath;
-
         public RelayCommand Cmd_SelectAssetsDownloadDirectory => _cmd_SelectAssetsDownloadDirectory ??= new(() =>
         {
             if (!DialogService.ShowOpenFolderDialog(out var folderName))
@@ -131,13 +109,29 @@ namespace SpineViewer.Models
         private RelayCommand? _cmd_SelectAssetsDownloadDirectory;
 
         [ObservableProperty]
-        private AppLanguage _appLanguage;
+        private Uri? _appProxyUri;
+
+        public string? GitHubToken
+        {
+            get => _gitHubToken;
+            set => SetProperty(ref _gitHubToken, value?.Trim());
+        }
+        private string? _gitHubToken;
 
         [ObservableProperty]
-        private AppSkin _appSkin;
+        private string? _assetsDownloadDirectory;
 
-        [ObservableProperty]
-        private int _maxParallelism;
+        #endregion
+
+        #region 桌面投影选项
+
+        public RelayCommand Cmd_SelectAutoRunWorkspaceConfigPath => _cmd_SelectAutoRunWorkspaceConfigPath ??= new(() =>
+        {
+            if (!DialogService.ShowOpenJsonDialog(out var fileName))
+                return;
+            AutoRunWorkspaceConfigPath = fileName;
+        });
+        private RelayCommand? _cmd_SelectAutoRunWorkspaceConfigPath;
 
         [ObservableProperty]
         private bool _wallpaperView;
@@ -149,6 +143,9 @@ namespace SpineViewer.Models
         private bool _wallpaperUseBackgroundColor;
 
         [ObservableProperty]
+        private bool _enableMouseTracker = true;
+
+        [ObservableProperty]
         private bool _closeToTray;
 
         [ObservableProperty]
@@ -157,11 +154,21 @@ namespace SpineViewer.Models
         [ObservableProperty]
         private string? _autoRunWorkspaceConfigPath;
 
-        [ObservableProperty]
-        private bool _associateFileSuffix;
+        #endregion
+
+        #region 应用程序选项
 
         [ObservableProperty]
-        private string? _assetsDownloadDirectory;
+        private AppLanguage _appLanguage;
+
+        [ObservableProperty]
+        private AppSkin _appSkin;
+
+        [ObservableProperty]
+        private int _maxParallelism;
+
+        [ObservableProperty]
+        private bool _associateFileSuffix;
 
         #endregion
     }
