@@ -128,18 +128,7 @@
     <s:String x:Key="Str_CenterY">中心点纵坐标</s:String>
     <s:String x:Key="Str_Zoom">缩放</s:String>
     <s:String x:Key="Str_Rotation">旋转（角度）</s:String>
-    <s:String x:Key="Str_MaxFps">最大帧率</s:String>
-    <s:String x:Key="Str_MaxFpsTooltip">预览画面的最大帧率，设置为 0 时则无帧率限制</s:String>
     <s:String x:Key="Str_PlaySpeed">播放速度</s:String>
-    <s:String x:Key="Str_WallpaperView">桌面投影</s:String>
-    <s:String x:Key="Str_WallpaperMaxFps">桌面投影最大帧率</s:String>
-    <s:String x:Key="Str_WallpaperMaxFpsTooltip">桌面投影的最大帧率，设置为 0 时则无帧率限制</s:String>
-    <s:String x:Key="Str_RenderSelectedOnly">仅渲染选中</s:String>
-    <s:String x:Key="Str_HighlightSelectedModel">突出显示选中模型</s:String>
-    <s:String x:Key="Str_HighlightSelectedModelTooltip">为选中模型绘制一个半透明背景</s:String>
-    <s:String x:Key="Str_HitTestLevel">命中检测准确度等级</s:String>
-    <s:String x:Key="Str_LogHitSlots">输出命中检测结果的插槽名称</s:String>
-    <s:String x:Key="Str_LogHitSlotsTooltip">启用后将会在日志框内输出每一次点击操作命中的模型和插槽情况</s:String>
     <s:String x:Key="Str_ShowAxis">显示坐标轴</s:String>
     <s:String x:Key="Str_BackgroundColor">背景颜色</s:String>
     <s:String x:Key="Str_BackgroundImagePath">背景图片路径</s:String>
@@ -310,6 +299,14 @@
     <s:String x:Key="Str_AvoidOverlapWhenAdding">添加时避免重叠</s:String>
 
     <s:String x:Key="Str_RendererPreference">预览画面选项</s:String>
+    <s:String x:Key="Str_RenderSelectedOnly">仅渲染选中</s:String>
+    <s:String x:Key="Str_HighlightSelectedModel">突出显示选中模型</s:String>
+    <s:String x:Key="Str_HighlightSelectedModelTooltip">为选中模型绘制一个半透明背景</s:String>
+    <s:String x:Key="Str_HitTestLevel">命中检测准确度等级</s:String>
+    <s:String x:Key="Str_LogHitSlots">输出命中检测结果的插槽名称</s:String>
+    <s:String x:Key="Str_LogHitSlotsTooltip">启用后将会在日志框内输出每一次点击操作命中的模型和插槽情况</s:String>
+    <s:String x:Key="Str_MaxFps">最大帧率</s:String>
+    <s:String x:Key="Str_MaxFpsTooltip">预览画面的最大帧率，设置为 0 时则无帧率限制</s:String>
 
     <s:String x:Key="Str_NetworkPreference">网络连接选项</s:String>
     <s:String x:Key="Str_Proxy">网络代理</s:String>
@@ -317,17 +314,26 @@
     <s:String x:Key="Str_ProxyPlaceholder">例：http://127.0.0.1:10809</s:String>
     <s:String x:Key="Str_GitHubToken">GitHub 令牌</s:String>
     <s:String x:Key="Str_GitHubTokenPlaceholder">使用 GitHub 令牌可以有效改善访问速率限制</s:String>
+    <s:String x:Key="Str_AssetsDownloadDirectory">资源下载目录</s:String>
+
+    <s:String x:Key="Str_WallpaperPreference">桌面投影选项</s:String>
+    <s:String x:Key="Str_WallpaperView">桌面投影</s:String>
+    <s:String x:Key="Str_WallpaperMaxFps">桌面投影最大帧率</s:String>
+    <s:String x:Key="Str_WallpaperMaxFpsTooltip">桌面投影的最大帧率，设置为 0 时则无帧率限制</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColor">桌面投影使用背景颜色</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColorTooltip">启用后，桌面投影使用预览面板上的背景颜色而不是透明背景</s:String>
+    <s:String x:Key="Str_EnableMouseTracker">启用鼠标跟随</s:String>
+    <s:String x:Key="Str_EnableMouseTrackerTooltip">启用后桌面投影会在一定范围内跟随鼠标晃动</s:String>
+    <s:String x:Key="Str_CloseToTray">关闭时最小化至托盘图标</s:String>
+    <s:String x:Key="Str_AutoRun">开机自启</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPath">自启动加载工作区文件</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPathTooltip">设置程序开机自启后自动加载的工作区配置文件，仅在启用开机自启时生效</s:String>
 
     <s:String x:Key="Str_AppPreference">应用程序选项</s:String>
     <s:String x:Key="Str_Language">语言</s:String>
     <s:String x:Key="Str_AppSkin">皮肤</s:String>
     <s:String x:Key="Str_MaxParallelism">最大并行数</s:String>
     <s:String x:Key="Str_MaxParallelismTooltip">更新模型时使用的最大并行任务数。0 表示禁用并行计算，-1 表示使用可用逻辑处理器数减一。</s:String>
-    <s:String x:Key="Str_CloseToTray">关闭时最小化至托盘图标</s:String>
-    <s:String x:Key="Str_AutoRun">开机自启</s:String>
-    <s:String x:Key="Str_AutoRunWorkspaceConfigPath">自启动加载工作区文件</s:String>
-    <s:String x:Key="Str_AutoRunWorkspaceConfigPathTooltip">设置程序开机自启后自动加载的工作区配置文件，仅在启用开机自启时生效</s:String>
     <s:String x:Key="Str_AssociateFileSuffix">关联文件后缀</s:String>
-    <s:String x:Key="Str_AssetsDownloadDirectory">资源下载目录</s:String>
 
 </ResourceDictionary>

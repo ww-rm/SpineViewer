@@ -81,8 +81,6 @@ namespace SpineViewer.ViewModels.Exporters
 
                 if (_autoResolution) SetAutoResolutionAnimated(exporter, spines);
 
-                exporter.Duration = _duration;
-
                 if (_duration < 0)
                 {
                     // 如果时长是一个负数值则使用所有动画时长的最大值
@@ -91,7 +89,10 @@ namespace SpineViewer.ViewModels.Exporters
                     // 根据速度因子进行缩放, 保证动画完整性
                     exporter.Duration = duration / _speed;
                 }
-
+                else
+                {
+                    exporter.Duration = _duration;
+                }
 
                 exporter.ProgressReporter = (total, done, text) =>
                 {

@@ -128,18 +128,7 @@
     <s:String x:Key="Str_CenterY">Center Y</s:String>
     <s:String x:Key="Str_Zoom">Zoom</s:String>
     <s:String x:Key="Str_Rotation">Rotation (Degrees)</s:String>
-    <s:String x:Key="Str_MaxFps">Max FPS</s:String>
-    <s:String x:Key="Str_MaxFpsTooltip">Maximum frame rate of the preview. Set to 0 for no limit.</s:String>
     <s:String x:Key="Str_PlaySpeed">Playback Speed</s:String>
-    <s:String x:Key="Str_WallpaperView">Wallpaper View</s:String>
-    <s:String x:Key="Str_WallpaperMaxFps">Max FPS of Wallpaper View</s:String>
-    <s:String x:Key="Str_WallpaperMaxFpsTooltip">Maximum frame rate of the wallpaper view. Set to 0 for no limit.</s:String>
-    <s:String x:Key="Str_RenderSelectedOnly">Render Selected Only</s:String>
-    <s:String x:Key="Str_HighlightSelectedModel">Highlight Selected Model</s:String>
-    <s:String x:Key="Str_HighlightSelectedModelTooltip">Draw a semi-transparent background for the selected model</s:String>
-    <s:String x:Key="Str_HitTestLevel">Hit Test Accuracy Level</s:String>
-    <s:String x:Key="Str_LogHitSlots">Output Hit Test Slot Names</s:String>
-    <s:String x:Key="Str_LogHitSlotsTooltip">When enabled, the log box will output the model and slot information for each click hit test.</s:String>
     <s:String x:Key="Str_ShowAxis">Show Axis</s:String>
     <s:String x:Key="Str_BackgroundColor">Background Color</s:String>
     <s:String x:Key="Str_BackgroundImagePath">Background Image Path</s:String>
@@ -310,6 +299,14 @@
     <s:String x:Key="Str_AvoidOverlapWhenAdding">Avoid Overlap When Adding</s:String>
 
     <s:String x:Key="Str_RendererPreference">Preview Options</s:String>
+    <s:String x:Key="Str_RenderSelectedOnly">Render Selected Only</s:String>
+    <s:String x:Key="Str_HighlightSelectedModel">Highlight Selected Model</s:String>
+    <s:String x:Key="Str_HighlightSelectedModelTooltip">Draw a semi-transparent background for the selected model</s:String>
+    <s:String x:Key="Str_HitTestLevel">Hit Test Accuracy Level</s:String>
+    <s:String x:Key="Str_LogHitSlots">Output Hit Test Slot Names</s:String>
+    <s:String x:Key="Str_LogHitSlotsTooltip">When enabled, the log box will output the model and slot information for each click hit test.</s:String>
+    <s:String x:Key="Str_MaxFps">Max FPS</s:String>
+    <s:String x:Key="Str_MaxFpsTooltip">Maximum frame rate of the preview. Set to 0 for no limit.</s:String>
 
     <s:String x:Key="Str_NetworkPreference">Network Options</s:String>
     <s:String x:Key="Str_Proxy">Network Proxy</s:String>
@@ -317,17 +314,26 @@
     <s:String x:Key="Str_ProxyPlaceholder">Example: http://127.0.0.1:10809</s:String>
     <s:String x:Key="Str_GitHubToken">GitHub Token</s:String>
     <s:String x:Key="Str_GitHubTokenPlaceholder">Using a GitHub token can effectively improve rate limits.</s:String>
+    <s:String x:Key="Str_AssetsDownloadDirectory">Assets Download Directory</s:String>
+
+    <s:String x:Key="Str_WallpaperPreference">Wallpaper Options</s:String>
+    <s:String x:Key="Str_WallpaperView">Wallpaper View</s:String>
+    <s:String x:Key="Str_WallpaperMaxFps">Max FPS of Wallpaper View</s:String>
+    <s:String x:Key="Str_WallpaperMaxFpsTooltip">Maximum frame rate of the wallpaper view. Set to 0 for no limit.</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColor">Use Background Color for Desktop Wallpaper</s:String>
+    <s:String x:Key="Str_WallpaperUseBackgroundColorTooltip">When enabled, desktop wallpaper uses the background color from the preview panel instead of a transparent background.</s:String>
+    <s:String x:Key="Str_EnableMouseTracker">Enable Mouse Tracking</s:String>
+    <s:String x:Key="Str_EnableMouseTrackerTooltip">When enabled, the desktop projection will subtly follow mouse movements within a certain range.</s:String>
+    <s:String x:Key="Str_CloseToTray">Minimize to tray when closing</s:String>
+    <s:String x:Key="Str_AutoRun">Auto Start</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPath">Auto-load Workspace File on Startup</s:String>
+    <s:String x:Key="Str_AutoRunWorkspaceConfigPathTooltip">Specifies the workspace configuration file to be automatically loaded when the program starts with Windows startup. This takes effect only if auto-startup is enabled.</s:String>
 
     <s:String x:Key="Str_AppPreference">Application Options</s:String>
     <s:String x:Key="Str_Language">Language</s:String>
     <s:String x:Key="Str_AppSkin">Skin</s:String>
     <s:String x:Key="Str_MaxParallelism">Maximum Parallelism</s:String>
     <s:String x:Key="Str_MaxParallelismTooltip">Maximum number of parallel tasks used when updating models. 0 disables parallel processing. -1 uses the number of available logical processors minus one.</s:String>
-    <s:String x:Key="Str_CloseToTray">Minimize to tray when closing</s:String>
-    <s:String x:Key="Str_AutoRun">Auto Start</s:String>
-    <s:String x:Key="Str_AutoRunWorkspaceConfigPath">Auto-load Workspace File on Startup</s:String>
-    <s:String x:Key="Str_AutoRunWorkspaceConfigPathTooltip">Specifies the workspace configuration file to be automatically loaded when the program starts with Windows startup. This takes effect only if auto-startup is enabled.</s:String>
     <s:String x:Key="Str_AssociateFileSuffix">Associate File Extension</s:String>
-    <s:String x:Key="Str_AssetsDownloadDirectory">Assets Download Directory</s:String>
 
 </ResourceDictionary>

@@ -5,6 +5,7 @@ using NLog;
 using SFMLRenderer;
 using SpineViewer.Extensions;
 using SpineViewer.Models;
+using SpineViewer.Natives;
 using SpineViewer.Resources;
 using SpineViewer.Services;
 using SpineViewer.Utils;
@@ -76,7 +77,7 @@ namespace SpineViewer.ViewModels.Main
         private readonly object _bgLock = new();
 
         /// <summary>
-        /// 用于导出时可选包含背景, 不可长期持有或释放该对象
+        /// 用于渲染使用的内部背景对象属性, 调用方不可长期持有或释放该对象
         /// </summary>
         internal SFML.Graphics.Sprite? BackgroundImageSprite { get => _backgroundImageSprite; }
 
@@ -97,6 +98,10 @@ namespace SpineViewer.ViewModels.Main
             _axisVertices[1] = new(new(1e9f, 0), _axisColor);
             _axisVertices[2] = new(new(0, -1e9f), _axisColor);
             _axisVertices[3] = new(new(0, 1e9f), _axisColor);
+
+            // 默认设置在主屏幕范围
+            User32.GetPrimaryScreenRect(out var left, out var top, out var right, out var bottom);
+            _mouseTracker = new(left, top, right, bottom);
         }
 
         /// <summary>
@@ -166,12 +171,6 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(_renderer.MaxFps, value, v => _renderer.MaxFps = value);
         }
 
-        public uint WallpaperMaxFps
-        {
-            get => _wallpaperRenderer.MaxFps;
-            set => SetProperty(_wallpaperRenderer.MaxFps, value, v => _wallpaperRenderer.MaxFps = value);
-        }
-
         /// <summary>
         /// 逻辑帧内最大并行计算度, -1 使用 <see cref="Environment.ProcessorCount"/> - 1, 0 关闭并行.
         /// </summary>
@@ -193,12 +192,6 @@ namespace SpineViewer.ViewModels.Main
 
         private float _accumFpsTime;
         private int _accumFpsCount;
-
-        public float WallpaperRealTimeFps => _wallpaperRealTimeFps;
-        private float _wallpaperRealTimeFps;
-
-        private int _accumWallpaperFpsCount;
-        private readonly object _accumWallpaperFpsCountLock = new();
 
         public float Speed
         {
@@ -309,16 +302,6 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(ref _highlightSelectedModel, value);
         }
         private bool _highlightSelectedModel = true;
-
-        /// <summary>
-        /// 启用桌面投影
-        /// </summary>
-        public bool WallpaperView
-        {
-            get => _wallpaperView;
-            set => SetProperty(ref _wallpaperView, value);
-        }
-        private bool _wallpaperView;
 
         public bool IsUpdating
         {
@@ -722,13 +705,72 @@ namespace SpineViewer.ViewModels.Main
             _accumFpsCount++;
         }
 
+        #region WallpaperView
+
+        /// <summary>
+        /// 帧间隔计时器
+        /// </summary>
+        private readonly SFML.System.Clock _clock2 = new();
+
+        /// <summary>
+        /// 鼠标跟随状态记录
+        /// </summary>
+        private readonly MouseTracker _mouseTracker;
+
+        /// <summary>
+        /// 启用桌面投影
+        /// </summary>
+        public bool WallpaperView
+        {
+            get => _wallpaperView;
+            set => SetProperty(ref _wallpaperView, value);
+        }
+        private bool _wallpaperView;
+
+        public uint WallpaperMaxFps
+        {
+            get => _wallpaperRenderer.MaxFps;
+            set => SetProperty(_wallpaperRenderer.MaxFps, value, v => _wallpaperRenderer.MaxFps = value);
+        }
+
+        public float WallpaperRealTimeFps => _wallpaperRealTimeFps;
+        private float _wallpaperRealTimeFps;
+
+        private int _accumWallpaperFpsCount;
+        private readonly object _accumWallpaperFpsCountLock = new();
+
+        /// <summary>
+        /// 是否启用鼠标跟踪
+        /// </summary>
+        public bool EnableMouseTracker
+        {
+            get => _enableMouseTracker;
+            set => SetProperty(ref _enableMouseTracker, value);
+        }
+        private bool _enableMouseTracker = true;
+
+        /// <summary>
+        /// 桌面壁纸是否使用背景颜色而不是透明背景
+        /// </summary>
+        public bool WallpaperUseBackgroundColor
+        {
+            get => _wallpaperUseBackgroundColor;
+            set => _wallpaperUseBackgroundColor = value;
+        }
+        private bool _wallpaperUseBackgroundColor;
+
         private void WallpaperRenderTask()
         {
             try
             {
                 _wallpaperRenderer.SetActive(true);
+
+                float delta;
                 while (!_cancelToken?.IsCancellationRequested ?? false)
                 {
+                    delta = _clock2.ElapsedTime.AsSeconds();
+                    _clock2.Restart();
+
                     if (!_wallpaperView)
                     {
                         Thread.Sleep(10);
@@ -736,11 +778,26 @@ namespace SpineViewer.ViewModels.Main
                     }
 
                     // 同步视图
-                    using var view = _renderer.GetView();
+                    using var baseView = _renderer.GetView();
+                    using var view = new SFML.Graphics.View(baseView);
+
+                    if (_enableMouseTracker)
+                    {
+                        _mouseTracker.Update(delta);
+                        var src = _mouseTracker.Center;
+                        var tgt = _mouseTracker.Target;
+
+                        var srcPt = _wallpaperRenderer.MapPixelToCoords(new((int)src.X, (int)src.Y));
+                        var tgtPt = _wallpaperRenderer.MapPixelToCoords(new((int)tgt.X, (int)tgt.Y));
+                        var offset = tgtPt - srcPt;
+
+                        view.Center -= offset;
+                    }
+
                     _wallpaperRenderer.SetView(view);
 
                     // 清除背景
-                    _wallpaperRenderer.Clear(_backgroundColor);
+                    _wallpaperRenderer.Clear(_wallpaperUseBackgroundColor ? _backgroundColor : SFML.Graphics.Color.Transparent);
 
                     // 渲染背景
                     lock (_bgLock)
@@ -792,6 +849,8 @@ namespace SpineViewer.ViewModels.Main
                 _wallpaperRenderer.SetActive(false);
             }
         }
+
+        #endregion
 
         public RendererWorkspaceConfigModel WorkspaceConfig
         {

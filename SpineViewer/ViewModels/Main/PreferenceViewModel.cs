@@ -135,17 +135,20 @@ namespace SpineViewer.ViewModels.Main
 
                     AppProxyUri = AppProxyUri,
                     GitHubToken = GitHubToken,
+                    AssetsDownloadDirectory = AssetsDownloadDirectory,
+
+                    WallpaperView = WallpaperView,
+                    WallpaperMaxFps = WallpaperMaxFps,
+                    WallpaperUseBackgroundColor = WallpaperUseBackgroundColor,
+                    CloseToTray = CloseToTray,
+                    EnableMouseTracker = EnableMouseTracker,
+                    AutoRun = AutoRun,
+                    AutoRunWorkspaceConfigPath = AutoRunWorkspaceConfigPath,
 
                     AppLanguage = AppLanguage,
                     AppSkin = AppSkin,
                     MaxParallelism = MaxParallelism,
-                    WallpaperView = WallpaperView,
-                    WallpaperMaxFps = WallpaperMaxFps,
-                    CloseToTray = CloseToTray,
-                    AutoRun = AutoRun,
-                    AutoRunWorkspaceConfigPath = AutoRunWorkspaceConfigPath,
                     AssociateFileSuffix = AssociateFileSuffix,
-                    AssetsDownloadDirectory = AssetsDownloadDirectory,
                 };
             }
             set
@@ -178,17 +181,20 @@ namespace SpineViewer.ViewModels.Main
 
                 AppProxyUri = value.AppProxyUri;
                 GitHubToken = value.GitHubToken;
+                AssetsDownloadDirectory = value.AssetsDownloadDirectory;
+
+                WallpaperView = value.WallpaperView;
+                WallpaperMaxFps = value.WallpaperMaxFps;
+                WallpaperUseBackgroundColor = value.WallpaperUseBackgroundColor;
+                EnableMouseTracker = value.EnableMouseTracker;
+                CloseToTray = value.CloseToTray;
+                AutoRun = value.AutoRun;
+                AutoRunWorkspaceConfigPath = value.AutoRunWorkspaceConfigPath;
 
                 AppLanguage = value.AppLanguage;
                 AppSkin = value.AppSkin;
                 MaxParallelism = value.MaxParallelism;
-                WallpaperView = value.WallpaperView;
-                WallpaperMaxFps = value.WallpaperMaxFps;
-                CloseToTray = value.CloseToTray;
-                AutoRun = value.AutoRun;
-                AutoRunWorkspaceConfigPath = value.AutoRunWorkspaceConfigPath;
                 AssociateFileSuffix = value.AssociateFileSuffix;
-                AssetsDownloadDirectory = value.AssetsDownloadDirectory;
             }
         }
 
@@ -350,6 +356,58 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(GitHubService.Token, value, v => GitHubService.Token = v);
         }
 
+        public string AssetsDownloadDirectory
+        {
+            get => AssetsViewModel.AssetsDownloadDirectory;
+            set => SetProperty(AssetsViewModel.AssetsDownloadDirectory, value, v => AssetsViewModel.AssetsDownloadDirectory = v);
+        }
+
+        #endregion
+
+        #region 桌面投影选项
+
+        public bool WallpaperView
+        {
+            get => _vmMain.SFMLRendererViewModel.WallpaperView;
+            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperView, value, v => _vmMain.SFMLRendererViewModel.WallpaperView = v);
+        }
+
+        public uint WallpaperMaxFps
+        {
+            get => _vmMain.SFMLRendererViewModel.WallpaperMaxFps;
+            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperMaxFps, value, v => _vmMain.SFMLRendererViewModel.WallpaperMaxFps = v);
+        }
+
+        public bool WallpaperUseBackgroundColor
+        {
+            get => _vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor;
+            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor, value, v => _vmMain.SFMLRendererViewModel.WallpaperUseBackgroundColor = v);
+        }
+
+        public bool EnableMouseTracker
+        {
+            get => _vmMain.SFMLRendererViewModel.EnableMouseTracker;
+            set => SetProperty(_vmMain.SFMLRendererViewModel.EnableMouseTracker, value, v => _vmMain.SFMLRendererViewModel.EnableMouseTracker = v);
+        }
+
+        public bool CloseToTray
+        {
+            get => _vmMain.CloseToTray;
+            set => SetProperty(_vmMain.CloseToTray, value, v => _vmMain.CloseToTray = v);
+        }
+
+        public bool AutoRun
+        {
+            get => App.AutoRun;
+            set => SetProperty(App.AutoRun, value, v => App.AutoRun = v);
+        }
+
+        public string AutoRunWorkspaceConfigPath
+        {
+            get => _vmMain.AutoRunWorkspaceConfigPath;
+            set => SetProperty(_vmMain.AutoRunWorkspaceConfigPath, value, v => _vmMain.AutoRunWorkspaceConfigPath = v);
+        }
+
         #endregion
 
         #region 应用程序选项
@@ -372,46 +430,10 @@ namespace SpineViewer.ViewModels.Main
             set => SetProperty(_vmMain.SFMLRendererViewModel.MaxParallelism, value, v => _vmMain.SFMLRendererViewModel.MaxParallelism = v);
         }
 
-        public bool WallpaperView
-        {
-            get => _vmMain.SFMLRendererViewModel.WallpaperView;
-            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperView, value, v => _vmMain.SFMLRendererViewModel.WallpaperView = v);
-        }
-
-        public uint WallpaperMaxFps
-        {
-            get => _vmMain.SFMLRendererViewModel.WallpaperMaxFps;
-            set => SetProperty(_vmMain.SFMLRendererViewModel.WallpaperMaxFps, value, v => _vmMain.SFMLRendererViewModel.WallpaperMaxFps = v);
-        }
-
-        public bool CloseToTray
-        {
-            get => _vmMain.CloseToTray;
-            set => SetProperty(_vmMain.CloseToTray, value, v => _vmMain.CloseToTray = v);
-        }
-
-        public bool AutoRun
-        {
-            get => App.AutoRun;
-            set => SetProperty(App.AutoRun, value, v => App.AutoRun = v);
-        }
-
-        public string AutoRunWorkspaceConfigPath
-        {
-            get => _vmMain.AutoRunWorkspaceConfigPath;
-            set => SetProperty(_vmMain.AutoRunWorkspaceConfigPath, value, v => _vmMain.AutoRunWorkspaceConfigPath = v);
-        }
-
         public bool AssociateFileSuffix
         {
             get => App.AssociateFileSuffix;
             set => SetProperty(App.AssociateFileSuffix, value, v => App.AssociateFileSuffix = v);
-        }
-
-        public string AssetsDownloadDirectory
-        {
-            get => AssetsViewModel.AssetsDownloadDirectory;
-            set => SetProperty(AssetsViewModel.AssetsDownloadDirectory, value, v => AssetsViewModel.AssetsDownloadDirectory = v);
         }
 
         #endregion

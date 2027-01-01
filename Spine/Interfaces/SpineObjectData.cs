@@ -44,6 +44,13 @@ namespace Spine.Interfaces
         /// <param name="textureLoader">纹理加载器</param>
         public SpineObjectData(string skelPath, string? atlasPath, TextureLoader textureLoader) { }
 
+        /// <summary>
+        /// 释放纹理资源
+        /// </summary>
+        protected abstract void DisposeAtlas();
+
+        #region ISpineObjectData 接口实现
+
         public abstract string SkeletonVersion { get; }
 
         public abstract bool IsAtlasLoaded { get; }
@@ -58,31 +65,15 @@ namespace Spine.Interfaces
 
         public abstract float DefaultMix { get; set; }
 
-        /// <summary>
-        /// 释放纹理资源
-        /// </summary>
-        protected abstract void DisposeAtlas();
-
-        /// <summary>
-        /// 创建 skeleton
-        /// </summary>
-        /// <returns></returns>
         public abstract ISkeleton CreateSkeleton();
 
-        /// <summary>
-        /// 创建 animationState
-        /// </summary>
         public abstract IAnimationState CreateAnimationState();
 
-        /// <summary>
-        /// 创建 skeletonClipping
-        /// </summary>
         public abstract ISkeletonClipping CreateSkeletonClipping();
 
-        /// <summary>
-        /// 创建空皮肤
-        /// </summary>
         public abstract ISkin CreateSkin(string name);
+
+        #endregion
 
         #region IDispose 接口实现
 

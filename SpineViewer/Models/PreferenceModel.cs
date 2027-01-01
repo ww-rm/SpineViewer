@@ -99,6 +99,15 @@ namespace SpineViewer.Models
 
         #region 网络连接选项
 
+        public RelayCommand Cmd_SelectAssetsDownloadDirectory => _cmd_SelectAssetsDownloadDirectory ??= new(() =>
+        {
+            if (!DialogService.ShowOpenFolderDialog(out var folderName))
+                return;
+            AssetsDownloadDirectory = folderName;
+
+        });
+        private RelayCommand? _cmd_SelectAssetsDownloadDirectory;
+
         [ObservableProperty]
         private Uri? _appProxyUri;
 
@@ -109,9 +118,12 @@ namespace SpineViewer.Models
         }
         private string? _gitHubToken;
 
+        [ObservableProperty]
+        private string? _assetsDownloadDirectory;
+
         #endregion
 
-        #region 应用程序选项
+        #region 桌面投影选项
 
         public RelayCommand Cmd_SelectAutoRunWorkspaceConfigPath => _cmd_SelectAutoRunWorkspaceConfigPath ??= new(() =>
         {
@@ -121,14 +133,30 @@ namespace SpineViewer.Models
         });
         private RelayCommand? _cmd_SelectAutoRunWorkspaceConfigPath;
 
-        public RelayCommand Cmd_SelectAssetsDownloadDirectory => _cmd_SelectAssetsDownloadDirectory ??= new(() =>
-        {
-            if (!DialogService.ShowOpenFolderDialog(out var folderName))
-                return;
-            AssetsDownloadDirectory = folderName;
+        [ObservableProperty]
+        private bool _wallpaperView;
 
-        });
-        private RelayCommand? _cmd_SelectAssetsDownloadDirectory;
+        [ObservableProperty]
+        private uint _wallpaperMaxFps = 30;
+
+        [ObservableProperty]
+        private bool _wallpaperUseBackgroundColor;
+
+        [ObservableProperty]
+        private bool _enableMouseTracker = true;
+
+        [ObservableProperty]
+        private bool _closeToTray;
+
+        [ObservableProperty]
+        private bool _autoRun;
+
+        [ObservableProperty]
+        private string? _autoRunWorkspaceConfigPath;
+
+        #endregion
+
+        #region 应用程序选项
 
         [ObservableProperty]
         private AppLanguage _appLanguage;
@@ -140,25 +168,7 @@ namespace SpineViewer.Models
         private int _maxParallelism;
 
         [ObservableProperty]
-        private bool _wallpaperView;
-
-        [ObservableProperty]
-        private uint _wallpaperMaxFps = 30;
-
-        [ObservableProperty]
-        private bool _closeToTray;
-
-        [ObservableProperty]
-        private bool _autoRun;
-
-        [ObservableProperty]
-        private string? _autoRunWorkspaceConfigPath;
-
-        [ObservableProperty]
         private bool _associateFileSuffix;
-
-        [ObservableProperty]
-        private string? _assetsDownloadDirectory;
 
         #endregion
     }

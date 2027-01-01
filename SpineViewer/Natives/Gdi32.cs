@@ -25,5 +25,8 @@ namespace SpineViewer.Natives
 
         [DllImport("gdi32.dll", SetLastError = true)]
         public static extern bool DeleteObject(nint hObject);
+
+        [DllImport("gdi32.dll", SetLastError = true)]
+        public static extern nint CreateRectRgn(int left, int top, int right, int bottom);
     }
 }

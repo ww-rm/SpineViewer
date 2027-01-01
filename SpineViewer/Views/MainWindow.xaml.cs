@@ -108,6 +108,11 @@ public partial class MainWindow : Window
         var exStyle = User32.GetWindowLong(handle, User32.GWL_EXSTYLE) | User32.WS_EX_TOOLWINDOW;
         User32.SetWindowLong(handle, User32.GWL_STYLE, style);
         User32.SetWindowLong(handle, User32.GWL_EXSTYLE, exStyle);
+        
+        if (!Dwmapi.EnableBlurBehindWindow(_wallpaperRenderWindow.SystemHandle))
+        {
+            _logger.Warn("Failed to enable transparent wallpaper mode");
+        }
 
         DataContext = _vm = new(_renderPanel, _wallpaperRenderWindow);
 
@@ -452,6 +457,9 @@ public partial class MainWindow : Window
                     _logger.Error("Failed to enable wallpaper view, WorkerW not found");
                     return;
                 }
+
+                // XXX: 目前仅支持设置在主屏幕上, 即 left-top 坐标为 (0, 0) 的那个显示器
+                // 投影窗口设置为桌面子窗口, 位置默认位于 (0, 0), 只需调整大小与主屏幕相同
 
                 User32.GetPrimaryScreenResolution(out var sw, out var sh);
                 _vm.SFMLRendererViewModel.SetResolution(sw, sh);
@@ -930,11 +938,11 @@ public partial class MainWindow : Window
     #endregion
 
 
-    private async void DebugMenuItem_Click(object sender, RoutedEventArgs e)
+    private void DebugMenuItem_Click(object sender, RoutedEventArgs e)
     {
 #if DEBUG
-        var c = GitHubService.GetClient();
-        var r = await c.Repository.Get("ww-rm", "SpineViewer");
+        var a = new int[3] { 1, 2, 3 };
+        var c = Array.IndexOf(a, null);
 
 
 #endif
