@@ -32,7 +32,7 @@ namespace SpineViewer.Utils
             _size = new(width, height);
 
             _center = leftTop + _size / 2;
-            _targetSize = _size / 50;
+            _targetSize = _size / 100;
             _target = _center;
         }
 
