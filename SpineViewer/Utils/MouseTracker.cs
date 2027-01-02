@@ -66,6 +66,11 @@ namespace SpineViewer.Utils
         public float Velocity { get => _velocity; set => _velocity = MathF.Max(value, 0.01f); }
 
         /// <summary>
+        /// 偏移量, 等价于 <c><see cref="Target"/> - <see cref="Center"/></c>
+        /// </summary>
+        public Vector2 Offset { get => _target -  _center; }
+
+        /// <summary>
         /// 重置目标至中心点
         /// </summary>
         public void Reset()
