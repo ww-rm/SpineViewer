@@ -9,6 +9,7 @@ using SpineViewer.Services;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -64,6 +65,7 @@ namespace SpineViewer.ViewModels.Assets
             if (items.Count <= 1)
             {
                 var m = items[0];
+                var previewFilePath = m.PreviewFilePath;
                 try
                 {
                     using var sp = new SpineObject(m.LocalFullPath) { UsePma = PreviewPma };
@@ -75,12 +77,14 @@ namespace SpineViewer.ViewModels.Assets
                         BackgroundColor = SFML.Graphics.Color.Transparent,
                     };
                     SetAutoResolution(exporter, bounds);
-                    exporter.Export(m.PreviewFilePath, sp);
+
+                    Directory.CreateDirectory(Path.GetDirectoryName(previewFilePath));
+                    exporter.Export(previewFilePath, sp);
                 }
                 catch (Exception ex)
                 {
                     _logger.Debug(ex.ToString());
-                    _logger.Error("Failed to generate preview: {0}, {1}", m.PreviewFilePath, ex.Message);
+                    _logger.Error("Failed to generate preview for '{0}', {1}", m.LocalFullPath, ex.Message);
                 }
                 _logger.LogCurrentProcessMemoryUsage();
             }
@@ -117,6 +121,7 @@ namespace SpineViewer.ViewModels.Assets
                 if (ct.IsCancellationRequested) break;
 
                 var m = items[i];
+                var previewFilePath = m.PreviewFilePath;
                 reporter.ProgressText = $"[{i}/{totalCount}] {m.LocalFullPath}";
 
                 try
@@ -124,13 +129,15 @@ namespace SpineViewer.ViewModels.Assets
                     using var sp = new SpineObject(m.LocalFullPath) { UsePma = PreviewPma };
                     var bounds = sp.GetCurrentBounds();
                     SetAutoResolution(exporter, bounds);
-                    exporter.Export(m.PreviewFilePath, sp);
+
+                    Directory.CreateDirectory(Path.GetDirectoryName(previewFilePath));
+                    exporter.Export(previewFilePath, sp);
                     success++;
                 }
                 catch (Exception ex)
                 {
                     _logger.Debug(ex.ToString());
-                    _logger.Error("Failed to generate preview: {0}, {1}", m.PreviewFilePath, ex.Message);
+                    _logger.Error("Failed to generate preview for '{0}', {1}", m.LocalFullPath, ex.Message);
                     error++;
                 }
 

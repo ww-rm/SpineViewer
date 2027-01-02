@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media;
@@ -17,9 +18,14 @@ namespace SpineViewer.ViewModels.Assets
     public abstract class AssetsItemViewModel : ObservableObject, IExplorerOpenable
     {
         /// <summary>
+        /// 预览图的缓存目录
+        /// </summary>
+        public static readonly string PreviewsCacheDirectory = Path.Combine(App.CacheDirectory, "previews");
+
+        /// <summary>
         /// 缩略图文件名格式字符串, 需要一个参数
         /// </summary>
-        private const string PreviewFileNameFormat = ".{0}.preview.webp";
+        private const string PreviewFileNameFormat = "{0}.webp";
 
         protected static readonly Logger _logger = LogManager.GetCurrentClassLogger();
 
@@ -57,7 +63,21 @@ namespace SpineViewer.ViewModels.Assets
         /// <summary>
         /// 预览图路径
         /// </summary>
-        public string PreviewFilePath => Path.Combine(LocalDirectory, string.Format(PreviewFileNameFormat, _fileName));
+        public string PreviewFilePath
+        {
+            get
+            {
+                // 如果文件不存在则按空文件计算哈希
+                var content = File.Exists(LocalFullPath) ? File.ReadAllBytes(LocalFullPath) : [];
+                var hash = Convert.ToHexString(SHA1.HashData(content)).ToLowerInvariant();
+                return Path.Combine(
+                    PreviewsCacheDirectory,
+                    hash[..2],
+                    hash[2..4],
+                    string.Format(PreviewFileNameFormat, hash)
+                );
+            }
+        }
 
         /// <summary>
         /// 预览图
