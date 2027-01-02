@@ -181,7 +181,19 @@ namespace SpineViewer.ViewModels
         private void SaveWorkspace_Execute()
         {
             if (_spineObjectListViewModel.QuickPreviewMode) return;
-            string fileName = "workspace.jcfg";
+
+            var now = DateTime.Now.ToString("yyyyMMddHHmmss");
+            string fileName = $"workspace - {now}.jcfg";
+
+            // 取已加载模型列表的第一个模型作为文件名
+            lock (_spineObjectModels.Lock)
+            {
+                if (_spineObjectModels.Count > 0)
+                {
+                    fileName = $"{_spineObjectModels[0].Name} - {now}.jcfg";
+                }
+            }
+
             if (!DialogService.ShowSaveJsonDialog(ref fileName)) return;
             JsonHelper.Serialize(Workspace, fileName);
         }
