@@ -75,9 +75,12 @@ namespace SpineViewer.Models
             _slots = _spineObject.Skeleton.Slots.Select(v => v.Name).ToImmutableArray();
             _animations = _spineObject.Data.Animations.Select(v => v.Name).ToImmutableArray();
 
-            // 默认自带一个动画
+            // 默认自带一个时长大于 0 的动画
             if (_spineObject.Data.Animations.Length > 0)
-                _spineObject.AnimationState.SetAnimation(0, _spineObject.Data.Animations[0], true);
+            {
+                var defaultAnimation = _spineObject.Data.Animations.FirstOrDefault(v => v.Duration > 0, _spineObject.Data.Animations[0]);
+                _spineObject.AnimationState.SetAnimation(0, defaultAnimation, true);
+            }
         }
 
         /// <summary>
